@@ -1,0 +1,135 @@
+{
+  "dataset": "SQuAD v2 dev sample, 6 articles held out",
+  "n": 40,
+  "metrics": {
+    "llm_model": "gemma3:4b",
+    "answer_contains_gold": 0.9,
+    "citation_hit_rate": 0.8333,
+    "faithfulness": 0.6012,
+    "refusal_rate_out_of_corpus": 0.8,
+    "wrongful_refusal_rate_in_corpus": 0.0,
+    "latency_p50_s": 17.4,
+    "latency_p95_s": 54.8
+  },
+  "tables": {
+    "examples": [
+      {
+        "question": "Which direction did the disease first move in?",
+        "answer": "The disease first moved from Kaffa in the Crimea [3].",
+        "gold": [
+          "northwest",
+          "northwest across Europe"
+        ],
+        "best_entailment": [
+          0.969
+        ]
+      },
+      {
+        "question": "Who do clinical pharmacists work with much of the time?",
+        "answer": "Clinical pharmacists often collaborate with physicians and other healthcare professionals to improve pharmaceutical care [1]. They also review prescribed medications prior to dispensing and administra",
+        "gold": [
+          "physicians",
+          "physicians and other healthcare professionals"
+        ],
+        "best_entailment": [
+          0.826,
+          0.828
+        ]
+      },
+      {
+        "question": "The Amazon rainforest makes up what amount of Earth's rainforests?",
+        "answer": "The Amazon rainforest represents over half of the planet's remaining rainforests [1].",
+        "gold": [
+          "over half"
+        ],
+        "best_entailment": [
+          0.966
+        ]
+      },
+      {
+        "question": "In what town did Bill Aiken grow up?",
+        "answer": "Bill Aiken grew up in the neighboring town of Madera [1].",
+        "gold": [
+          "Madera"
+        ],
+        "best_entailment": [
+          0.001
+        ]
+      },
+      {
+        "question": "At what temperatures is O2 more soluble?",
+        "answer": "At 5 °C the solubility increases to 9.0 mL (50% more than at 25 °C) per liter for water and 7.2 mL (45% more) per liter for sea water [1].",
+        "gold": [
+          "lower",
+          "lower temperatures"
+        ],
+        "best_entailment": [
+          0.92
+        ]
+      },
+      {
+        "question": "Turtles and jellyfish can eat large quantities of what?",
+        "answer": "Turtles and jellyfish can eat large quantities of ctenophores [1].",
+        "gold": [
+          "ctenophores",
+          "ctenophores,"
+        ],
+        "best_entailment": [
+          0.993
+        ]
+      },
+      {
+        "question": "How many degrees south did the Amazon rainforest reach from 66-34 Mya?",
+        "answer": "The rainforest extended as far south as 45° [1].",
+        "gold": [
+          "45",
+          "45°"
+        ],
+        "best_entailment": [
+          0.982
+        ]
+      },
+      {
+        "question": "Besides combustion, for what other action did Mayow show nitroaereus responsible?",
+        "answer": "[1] From this he surmised that nitroaereus is consumed in both respiration and combustion.",
+        "gold": [
+          "respiration"
+        ],
+        "best_entailment": [
+          0.995
+        ]
+      },
+      {
+        "question": "What is the gauge of the Victorian rail lines?",
+        "answer": "The Victorian rail lines use several gauges [1]. They mainly use the 1,600 mm (5 ft 3 in) broad gauge, and some interstate trunk routes and branch lines in the west use the 1,435 mm (4 ft 8 1⁄2 in) st",
+        "gold": [
+          "1,600 mm",
+          "1,600 mm (5 ft 3 in) broad gauge"
+        ],
+        "best_entailment": [
+          0.124,
+          0.619,
+          0.154
+        ]
+      },
+      {
+        "question": "When Iqbal promoted ideas of greater Islamic political unity, what did he encourage ending?",
+        "answer": "Iqbal encouraged the shedding of nationalist differences [1].",
+        "gold": [
+          "nationalist differences"
+        ],
+        "best_entailment": [
+          0.079
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Requires Ollama. Faithfulness = NLI entailment of each answer sentence by the passages it cites.",
+    "Gold-containment is a strict string match, so it under-counts correct paraphrases."
+  ],
+  "suite": "rag_generation",
+  "title": "RAG answers — citations & faithfulness",
+  "ran_at": "2026-11-13T18:42:48+00:00",
+  "duration_s": 1107.2
+}

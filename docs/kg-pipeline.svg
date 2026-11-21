@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="Work Sans, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a1f14"/></marker>
+  </defs>
+  <rect width="1200" height="540" fill="#f4ecdc"/>
+  <text x="40" y="46" font-size="24" font-weight="800" fill="#2a1f14">Knowledge Graph: from documents to checked facts</text>
+  <text x="40" y="68" font-size="13.5" font-weight="600" fill="#6f5f48">Rules over a dependency parse, not a model guessing relations. Every edge keeps the sentence it came from.</text>
+  <text x="40" y="104" font-size="13" font-weight="800" fill="#6f5f48">1 · BUILD (once per document)</text>
+  <rect x="40" y="118" width="197" height="95" rx="5" fill="#6b4423"/>
+  <text x="138" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Upload</text>
+  <text x="138" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">PDF · TXT · MD</text>
+  <text x="138" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">or everything in the</text>
+  <text x="138" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">RAG knowledge base</text>
+  <line x1="239" y1="166" x2="268" y2="166" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="271" y="118" width="197" height="95" rx="5" fill="#ece1c8"/>
+  <text x="369" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Clean and split</text>
+  <text x="369" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">by paragraph, so a heading</text>
+  <text x="369" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">never joins two sentences</text>
+  <line x1="470" y1="166" x2="499" y2="166" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="502" y="118" width="197" height="95" rx="5" fill="#ece1c8"/>
+  <text x="600" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">spaCy parse</text>
+  <text x="600" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">tokens, entities, the</text>
+  <text x="600" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">dependency tree</text>
+  <line x1="700" y1="166" x2="729" y2="166" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="732" y="118" width="197" height="95" rx="5" fill="#c4931f"/>
+  <text x="831" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Resolve who is who</text>
+  <text x="831" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"we / our" → the filing company</text>
+  <text x="831" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"he / she / it" → nearest</text>
+  <text x="831" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">earlier mention</text>
+  <line x1="931" y1="166" x2="960" y2="166" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="963" y="118" width="197" height="95" rx="5" fill="#5f6d1f"/>
+  <text x="1062" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Triple rules</text>
+  <text x="1062" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">active · passive · apposition</text>
+  <text x="1062" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">prepositional · conjunction</text>
+  <text x="1062" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">both ends must be named things</text>
+  <text x="40" y="243" font-size="13" font-weight="800" fill="#6f5f48">2 · ENRICH AND MERGE</text>
+  <rect x="40" y="257" width="254" height="95" rx="5" fill="#ece1c8"/>
+  <text x="167" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Category</text>
+  <text x="167" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">acquisition · investment</text>
+  <text x="167" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">partnership · competition</text>
+  <text x="167" y="335" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">supply · leadership · launch</text>
+  <line x1="296" y1="304" x2="326" y2="304" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="328" y="257" width="254" height="95" rx="5" fill="#ece1c8"/>
+  <text x="456" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Year and amount</text>
+  <text x="456" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">read from the evidence</text>
+  <text x="456" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">sentence, not guessed</text>
+  <line x1="585" y1="304" x2="614" y2="304" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="617" y="257" width="254" height="95" rx="5" fill="#c4931f"/>
+  <text x="744" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Alias merging</text>
+  <text x="744" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"Apple Inc." = "Apple"</text>
+  <text x="744" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"Apple" ≠ "Apple Music"</text>
+  <line x1="874" y1="304" x2="902" y2="304" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="906" y="257" width="254" height="95" rx="5" fill="#5f6d1f"/>
+  <text x="1033" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Workspace graph</text>
+  <text x="1033" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">each edge: evidence + the</text>
+  <text x="1033" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">documents that support it</text>
+  <text x="1033" y="335" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">remove a file → its facts go</text>
+  <text x="40" y="382" font-size="13" font-weight="800" fill="#6f5f48">3 · USE</text>
+  <rect x="40" y="396" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="138" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Browse</text>
+  <text x="138" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">graph · filters</text>
+  <text x="138" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">deal feed</text>
+  <text x="138" y="474" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">what's new per upload</text>
+  <rect x="271" y="396" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="369" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Search and paths</text>
+  <text x="369" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">search a name</text>
+  <text x="369" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">neighbours</text>
+  <text x="369" y="474" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">shortest path</text>
+  <rect x="502" y="396" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="600" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Company profile</text>
+  <text x="600" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">who it bought, backed,</text>
+  <text x="600" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">partners with, competes with</text>
+  <rect x="732" y="396" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="831" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Ask</text>
+  <text x="831" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">rule-based intent, no model</text>
+  <text x="831" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">cited facts, or "not in the graph"</text>
+  <rect x="963" y="396" width="197" height="95" rx="5" fill="#6b4423"/>
+  <text x="1062" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Export</text>
+  <text x="1062" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">CSV</text>
+  <text x="1062" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">GraphML</text>
+</svg>

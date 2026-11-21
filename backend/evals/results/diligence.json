@@ -1,0 +1,44 @@
+{
+  "dataset": "Generated filing paragraphs (150 docs, 3 money statements + distractors each)",
+  "n": 150,
+  "metrics": {
+    "amount_extraction_f1": 1.0,
+    "amount_recall": 1.0,
+    "amount_precision": 1.0,
+    "amount_and_category_f1": 1.0,
+    "category_precision": 1.0,
+    "category_recall": 1.0
+  },
+  "tables": {
+    "per_category": {
+      "revenue": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "debt": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "liabilities": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "costs": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "notes": [
+    "Deterministic regex + context classifier (no LLM). Synthetic text, so real filings will score lower.",
+    "LLM-written risks/verdicts are not scored here — they have no ground truth."
+  ],
+  "suite": "diligence",
+  "title": "Diligence financial extraction",
+  "ran_at": "2026-11-13T17:10:06+00:00",
+  "duration_s": 0.3
+}

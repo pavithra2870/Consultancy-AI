@@ -1,0 +1,64 @@
+{
+  "dataset": "SQuAD v2.0 dev (answerable questions)",
+  "n": 300,
+  "metrics": {
+    "corpus_passages": 1204,
+    "hybrid_rerank_recall@5": 0.98,
+    "hybrid_rerank_mrr@10": 0.9367,
+    "best_config": "hybrid + rerank",
+    "hybrid_vs_dense_recall@5_delta": 0.05,
+    "rerank_vs_hybrid_mrr_delta": 0.0736
+  },
+  "tables": {
+    "ablation": {
+      "bm25": {
+        "recall@1": 0.8067,
+        "recall@3": 0.92,
+        "recall@5": 0.9433,
+        "recall@10": 0.9533,
+        "mrr@10": 0.8643,
+        "ndcg@10": 0.8865,
+        "latency_p50_ms": 1.8,
+        "latency_p95_ms": 4.5
+      },
+      "dense": {
+        "recall@1": 0.69,
+        "recall@3": 0.8667,
+        "recall@5": 0.8967,
+        "recall@10": 0.9367,
+        "mrr@10": 0.785,
+        "ndcg@10": 0.8226,
+        "latency_p50_ms": 14.4,
+        "latency_p95_ms": 18.9
+      },
+      "hybrid (RRF)": {
+        "recall@1": 0.7967,
+        "recall@3": 0.91,
+        "recall@5": 0.9467,
+        "recall@10": 0.98,
+        "mrr@10": 0.8631,
+        "ndcg@10": 0.8917,
+        "latency_p50_ms": 18.1,
+        "latency_p95_ms": 34.4
+      },
+      "hybrid + rerank": {
+        "recall@1": 0.9067,
+        "recall@3": 0.9667,
+        "recall@5": 0.98,
+        "recall@10": 0.98,
+        "mrr@10": 0.9367,
+        "ndcg@10": 0.9476,
+        "latency_p50_ms": 2142.9,
+        "latency_p95_ms": 2813.6
+      }
+    }
+  },
+  "notes": [
+    "Corpus: 1204 paragraphs from 35 articles; one gold paragraph per question.",
+    "MiniLM-L6 dense + BM25 → RRF(k=60) → ms-marco MiniLM cross-encoder over top-20."
+  ],
+  "suite": "rag_squad",
+  "title": "RAG retrieval — SQuAD v2",
+  "ran_at": "2026-11-13T17:45:09+00:00",
+  "duration_s": 766.6
+}

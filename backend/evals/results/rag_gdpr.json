@@ -1,0 +1,62 @@
+{
+  "dataset": "GDPR Q&A (GDPR.csv): 99 articles",
+  "n": 300,
+  "metrics": {
+    "law_chunks": 391,
+    "hybrid_rerank_article_hit@1": 0.8167,
+    "hybrid_rerank_article_hit@5": 0.9533,
+    "hybrid_rerank_mrr@10": 0.8741,
+    "hybrid_vs_dense_hit@5_delta": 0.1066
+  },
+  "tables": {
+    "ablation": {
+      "bm25": {
+        "recall@1": 0.7167,
+        "recall@3": 0.8667,
+        "recall@5": 0.8933,
+        "recall@10": 0.9433,
+        "mrr@10": 0.7958,
+        "ndcg@10": 0.8317,
+        "latency_p50_ms": 1.2,
+        "latency_p95_ms": 3.1
+      },
+      "dense": {
+        "recall@1": 0.56,
+        "recall@3": 0.7233,
+        "recall@5": 0.7867,
+        "recall@10": 0.8233,
+        "mrr@10": 0.6549,
+        "ndcg@10": 0.6963,
+        "latency_p50_ms": 21.3,
+        "latency_p95_ms": 29.0
+      },
+      "hybrid (RRF)": {
+        "recall@1": 0.65,
+        "recall@3": 0.81,
+        "recall@5": 0.8933,
+        "recall@10": 0.93,
+        "mrr@10": 0.744,
+        "ndcg@10": 0.7894,
+        "latency_p50_ms": 21.7,
+        "latency_p95_ms": 33.6
+      },
+      "hybrid + rerank": {
+        "recall@1": 0.8167,
+        "recall@3": 0.9267,
+        "recall@5": 0.9533,
+        "recall@10": 0.97,
+        "mrr@10": 0.8741,
+        "ndcg@10": 0.8979,
+        "latency_p50_ms": 1751.3,
+        "latency_p95_ms": 4292.8
+      }
+    }
+  },
+  "notes": [
+    "Gold = the article a question was written about; hits are compared at article level."
+  ],
+  "suite": "rag_gdpr",
+  "title": "RAG retrieval — GDPR articles",
+  "ran_at": "2026-11-13T17:32:22+00:00",
+  "duration_s": 710.8
+}

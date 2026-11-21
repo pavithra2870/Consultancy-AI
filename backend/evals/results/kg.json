@@ -1,0 +1,253 @@
+{
+  "dataset": "Hand-labelled sentences (30) + 12 entity-resolution pairs",
+  "n": 30,
+  "metrics": {
+    "triple_f1_strict": 0.7647,
+    "triple_precision_strict": 0.6842,
+    "triple_recall_strict": 0.8667,
+    "triple_f1_loose": 0.7647,
+    "triple_precision_loose": 0.6842,
+    "triple_recall_loose": 0.8667,
+    "entity_resolution_accuracy": 0.9167
+  },
+  "tables": {
+    "strict": {
+      "precision": 0.6842,
+      "recall": 0.8667,
+      "f1": 0.7647
+    },
+    "loose": {
+      "precision": 0.6842,
+      "recall": 0.8667,
+      "f1": 0.7647
+    },
+    "resolution": [
+      {
+        "a": "Apple Inc.",
+        "b": "Apple",
+        "expected_merge": true,
+        "merged": true
+      },
+      {
+        "a": "Microsoft Corporation",
+        "b": "Microsoft",
+        "expected_merge": true,
+        "merged": true
+      },
+      {
+        "a": "Tim Cook",
+        "b": "Cook",
+        "expected_merge": true,
+        "merged": true
+      },
+      {
+        "a": "Satya Nadella",
+        "b": "Nadella",
+        "expected_merge": true,
+        "merged": true
+      },
+      {
+        "a": "International Business Machines",
+        "b": "IBM",
+        "expected_merge": true,
+        "merged": true
+      },
+      {
+        "a": "Alphabet Inc.",
+        "b": "Alphabet",
+        "expected_merge": true,
+        "merged": true
+      },
+      {
+        "a": "Apple",
+        "b": "Apple Music",
+        "expected_merge": false,
+        "merged": false
+      },
+      {
+        "a": "Google",
+        "b": "Google Cloud",
+        "expected_merge": false,
+        "merged": false
+      },
+      {
+        "a": "Tim Cook",
+        "b": "Tim Hortons",
+        "expected_merge": false,
+        "merged": false
+      },
+      {
+        "a": "John Smith",
+        "b": "Jane Smith",
+        "expected_merge": false,
+        "merged": false
+      },
+      {
+        "a": "Amazon",
+        "b": "Amazon River",
+        "expected_merge": false,
+        "merged": false
+      },
+      {
+        "a": "Meta Platforms",
+        "b": "Meta",
+        "expected_merge": true,
+        "merged": false
+      }
+    ],
+    "misses": [
+      {
+        "sentence": "Samsung manufactures memory chips in South Korea.",
+        "gold": [
+          "Samsung",
+          "manufacture",
+          "South Korea"
+        ],
+        "pred": [
+          [
+            "Samsung",
+            "manufacture",
+            "memory chips"
+          ]
+        ]
+      },
+      {
+        "sentence": "Spotify acquired Podz in 2021.",
+        "gold": [
+          "Spotify",
+          "acquire",
+          "Podz"
+        ],
+        "pred": []
+      },
+      {
+        "sentence": "Instagram was acquired by Facebook.",
+        "gold": [
+          "Facebook",
+          "acquire",
+          "Instagram"
+        ],
+        "pred": []
+      },
+      {
+        "sentence": "Adobe announced Firefly.",
+        "gold": [
+          "Adobe",
+          "announce",
+          "Firefly"
+        ],
+        "pred": []
+      }
+    ],
+    "spurious": [
+      {
+        "sentence": "Tesla builds electric cars in Fremont.",
+        "pred": [
+          [
+            "Tesla",
+            "build",
+            "electric cars"
+          ]
+        ]
+      },
+      {
+        "sentence": "Amazon hired Andy Jassy as chief executive.",
+        "pred": [
+          [
+            "Amazon",
+            "hire as",
+            "chief executive"
+          ]
+        ]
+      },
+      {
+        "sentence": "Netflix competes with Disney in streaming.",
+        "pred": [
+          [
+            "Netflix",
+            "compete in",
+            "streaming"
+          ]
+        ]
+      },
+      {
+        "sentence": "Nvidia supplies chips to Microsoft.",
+        "pred": [
+          [
+            "Nvidia",
+            "supply",
+            "chips"
+          ]
+        ]
+      },
+      {
+        "sentence": "OpenAI released ChatGPT in November 2022.",
+        "pred": [
+          [
+            "OpenAI",
+            "release in",
+            "November"
+          ]
+        ]
+      },
+      {
+        "sentence": "Samsung manufactures memory chips in South Korea.",
+        "pred": [
+          [
+            "Samsung",
+            "manufacture",
+            "memory chips"
+          ]
+        ]
+      },
+      {
+        "sentence": "IBM sold its PC division to Lenovo.",
+        "pred": [
+          [
+            "IBM",
+            "sell",
+            "PC division"
+          ]
+        ]
+      },
+      {
+        "sentence": "The merger was approved by the European Commission.",
+        "pred": [
+          [
+            "the European Commission",
+            "approve",
+            "merger"
+          ]
+        ]
+      },
+      {
+        "sentence": "Tim Cook, CEO of Apple, spoke in Cupertino.",
+        "pred": [
+          [
+            "Tim Cook",
+            "speak in",
+            "Cupertino"
+          ]
+        ]
+      },
+      {
+        "sentence": "Jensen Huang, the CEO of Nvidia, announced a new chip.",
+        "pred": [
+          [
+            "Jensen Huang",
+            "announce",
+            "new chip"
+          ]
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Rule-based dependency extraction on en_core_web_sm; strict = subject+object+predicate lemma.",
+    "Single-sentence gold, so cross-sentence coreference is not exercised."
+  ],
+  "suite": "kg",
+  "title": "Knowledge graph — triples & entity resolution",
+  "ran_at": "2026-11-13T17:07:56+00:00",
+  "duration_s": 18.3
+}

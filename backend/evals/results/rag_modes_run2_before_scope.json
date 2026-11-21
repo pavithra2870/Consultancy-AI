@@ -1,0 +1,4085 @@
+{
+  "dataset": "3 PDFs, 39 questions (specific 15, whole 14, unanswerable 10)",
+  "n": 39,
+  "metrics": {
+    "llm_provider": "nvidia",
+    "llm_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "summary_chunks": 134,
+    "text_chunks": 687,
+    "summary_build_s": 95.4
+  },
+  "tables": {
+    "modes": [
+      {
+        "mode": "baseline",
+        "router": "on",
+        "specific_facts": 0.9,
+        "specific_all_correct": 0.867,
+        "specific_refused": 0.0,
+        "whole_topics": 0.512,
+        "whole_refused": 0.0,
+        "unanswerable_correct": 1.0,
+        "unanswerable_guessed": 0.0,
+        "latency_p50_s": 2.4,
+        "latency_p90_s": 4.0,
+        "whole_latency_p50_s": 2.1,
+        "model_calls_avg": 1.79,
+        "offline_answers": 0
+      },
+      {
+        "mode": "ladder",
+        "router": "on",
+        "specific_facts": 0.9,
+        "specific_all_correct": 0.867,
+        "specific_refused": 0.0,
+        "whole_topics": 0.488,
+        "whole_refused": 0.0,
+        "unanswerable_correct": 1.0,
+        "unanswerable_guessed": 0.0,
+        "latency_p50_s": 2.5,
+        "latency_p90_s": 3.7,
+        "whole_latency_p50_s": 2.0,
+        "model_calls_avg": 1.9,
+        "offline_answers": 0
+      },
+      {
+        "mode": "summaries",
+        "router": "on",
+        "specific_facts": 0.9,
+        "specific_all_correct": 0.867,
+        "specific_refused": 0.0,
+        "whole_topics": 0.736,
+        "whole_refused": 0.0,
+        "unanswerable_correct": 1.0,
+        "unanswerable_guessed": 0.0,
+        "latency_p50_s": 2.9,
+        "latency_p90_s": 4.4,
+        "whole_latency_p50_s": 3.0,
+        "model_calls_avg": 1.79,
+        "offline_answers": 0
+      },
+      {
+        "mode": "both",
+        "router": "on",
+        "specific_facts": 0.967,
+        "specific_all_correct": 0.933,
+        "specific_refused": 0.0,
+        "whole_topics": 0.724,
+        "whole_refused": 0.0,
+        "unanswerable_correct": 1.0,
+        "unanswerable_guessed": 0.0,
+        "latency_p50_s": 2.9,
+        "latency_p90_s": 5.3,
+        "whole_latency_p50_s": 2.7,
+        "model_calls_avg": 1.9,
+        "offline_answers": 0
+      },
+      {
+        "mode": "baseline",
+        "router": "off",
+        "specific_facts": 0.967,
+        "specific_all_correct": 0.933,
+        "specific_refused": 0.0,
+        "whole_topics": 0.468,
+        "whole_refused": 0.214,
+        "unanswerable_correct": 0.9,
+        "unanswerable_guessed": 0.1,
+        "latency_p50_s": 2.3,
+        "latency_p90_s": 3.2,
+        "whole_latency_p50_s": 2.4,
+        "model_calls_avg": 0.77,
+        "offline_answers": 0
+      },
+      {
+        "mode": "ladder",
+        "router": "off",
+        "specific_facts": 0.967,
+        "specific_all_correct": 0.933,
+        "specific_refused": 0.0,
+        "whole_topics": 0.645,
+        "whole_refused": 0.0,
+        "unanswerable_correct": 0.8,
+        "unanswerable_guessed": 0.2,
+        "latency_p50_s": 2.7,
+        "latency_p90_s": 7.1,
+        "whole_latency_p50_s": 2.7,
+        "model_calls_avg": 1.28,
+        "offline_answers": 0
+      },
+      {
+        "mode": "summaries",
+        "router": "off",
+        "specific_facts": 0.967,
+        "specific_all_correct": 0.933,
+        "specific_refused": 0.0,
+        "whole_topics": 0.449,
+        "whole_refused": 0.214,
+        "unanswerable_correct": 0.9,
+        "unanswerable_guessed": 0.1,
+        "latency_p50_s": 2.9,
+        "latency_p90_s": 4.2,
+        "whole_latency_p50_s": 3.1,
+        "model_calls_avg": 0.77,
+        "offline_answers": 0
+      },
+      {
+        "mode": "both",
+        "router": "off",
+        "specific_facts": 0.967,
+        "specific_all_correct": 0.933,
+        "specific_refused": 0.0,
+        "whole_topics": 0.625,
+        "whole_refused": 0.0,
+        "unanswerable_correct": 0.9,
+        "unanswerable_guessed": 0.1,
+        "latency_p50_s": 3.3,
+        "latency_p90_s": 7.7,
+        "whole_latency_p50_s": 3.2,
+        "model_calls_avg": 1.26,
+        "offline_answers": 0
+      }
+    ],
+    "per_question": [
+      {
+        "id": "S01",
+        "group": "specific",
+        "q": "In the quadcopter slides, which way does the positive z-axis of the inertial frame point?",
+        "baseline": "1.0 search 13.1s",
+        "ladder": "1.0 search 2.6s",
+        "summaries": "1.0 search 5.0s",
+        "both": "1.0 search 3.0s",
+        "baseline (no router)": "1.0 search 2.3s",
+        "ladder (no router)": "1.0 search 2.2s",
+        "summaries (no router)": "1.0 search 2.5s",
+        "both (no router)": "1.0 search 2.7s"
+      },
+      {
+        "id": "S02",
+        "group": "specific",
+        "q": "What are the three moments of inertia of a quadcopter?",
+        "baseline": "1.0 search 3.2s",
+        "ladder": "1.0 search 3.1s",
+        "summaries": "1.0 search 3.7s",
+        "both": "1.0 search 3.6s",
+        "baseline (no router)": "1.0 search 3.0s",
+        "ladder (no router)": "1.0 search 2.9s",
+        "summaries (no router)": "1.0 search 3.4s",
+        "both (no router)": "1.0 search 3.4s"
+      },
+      {
+        "id": "S03",
+        "group": "specific",
+        "q": "How many degrees of freedom does a quadcopter have?",
+        "baseline": "1.0 search 2.6s",
+        "ladder": "1.0 search 2.8s",
+        "summaries": "1.0 search 3.2s",
+        "both": "1.0 search 3.4s",
+        "baseline (no router)": "1.0 search 2.9s",
+        "ladder (no router)": "1.0 search 2.9s",
+        "summaries (no router)": "1.0 search 3.4s",
+        "both (no router)": "1.0 search 3.7s"
+      },
+      {
+        "id": "S04",
+        "group": "specific",
+        "q": "How much thrust do the propellers need to make a 35 kg drone hover?",
+        "baseline": "1.0 search 3.4s",
+        "ladder": "1.0 search 2.8s",
+        "summaries": "1.0 search 3.3s",
+        "both": "1.0 search 3.2s",
+        "baseline (no router)": "1.0 search 2.8s",
+        "ladder (no router)": "1.0 search 3.0s",
+        "summaries (no router)": "1.0 search 4.8s",
+        "both (no router)": "1.0 search 2.9s"
+      },
+      {
+        "id": "S05",
+        "group": "specific",
+        "q": "What does working memory store, according to the agents book?",
+        "baseline": "1.0 search 3.2s",
+        "ladder": "1.0 search 3.5s",
+        "summaries": "1.0 search 3.6s",
+        "both": "1.0 search 3.5s",
+        "baseline (no router)": "1.0 search 2.8s",
+        "ladder (no router)": "1.0 search 2.7s",
+        "summaries (no router)": "1.0 search 3.6s",
+        "both (no router)": "1.0 search 3.3s"
+      },
+      {
+        "id": "S06",
+        "group": "specific",
+        "q": "What are the two basic primitives of MCP?",
+        "baseline": "1.0 search 2.1s",
+        "ladder": "1.0 search 2.6s",
+        "summaries": "1.0 search 3.3s",
+        "both": "1.0 search 3.7s",
+        "baseline (no router)": "1.0 search 1.7s",
+        "ladder (no router)": "1.0 search 1.8s",
+        "summaries (no router)": "1.0 search 2.7s",
+        "both (no router)": "1.0 search 2.6s"
+      },
+      {
+        "id": "S07",
+        "group": "specific",
+        "q": "How many values does an embedding vector have in the agents book's example?",
+        "baseline": "1.0 search 2.4s",
+        "ladder": "1.0 search 3.8s",
+        "summaries": "1.0 search 2.6s",
+        "both": "1.0 search 2.7s",
+        "baseline (no router)": "1.0 search 2.2s",
+        "ladder (no router)": "1.0 search 2.1s",
+        "summaries (no router)": "1.0 search 3.2s",
+        "both (no router)": "1.0 search 2.3s"
+      },
+      {
+        "id": "S08",
+        "group": "specific",
+        "q": "What is hierarchical memory?",
+        "baseline": "1.0 search 4.6s",
+        "ladder": "1.0 search 2.5s",
+        "summaries": "1.0 search 3.8s",
+        "both": "1.0 search 4.7s",
+        "baseline (no router)": "1.0 search 2.9s",
+        "ladder (no router)": "1.0 search 3.0s",
+        "summaries (no router)": "1.0 search 3.7s",
+        "both (no router)": "1.0 search 3.9s"
+      },
+      {
+        "id": "S09",
+        "group": "specific",
+        "q": "Who wrote Principles of Building AI Agents and which company did the author found?",
+        "baseline": "1.0 search 2.3s",
+        "ladder": "1.0 search 2.3s",
+        "summaries": "1.0 search 2.4s",
+        "both": "1.0 search 2.4s",
+        "baseline (no router)": "1.0 search 2.5s",
+        "ladder (no router)": "1.0 search 2.7s",
+        "summaries (no router)": "1.0 search 2.4s",
+        "both (no router)": "1.0 search 2.3s"
+      },
+      {
+        "id": "S10",
+        "group": "specific",
+        "q": "How many bits does each part of a Snowflake-style unique ID use?",
+        "baseline": "1.0 search 2.5s",
+        "ladder": "1.0 search 2.3s",
+        "summaries": "1.0 search 3.2s",
+        "both": "1.0 search 3.6s",
+        "baseline (no router)": "1.0 search 2.5s",
+        "ladder (no router)": "1.0 search 2.1s",
+        "summaries (no router)": "1.0 search 2.7s",
+        "both (no router)": "1.0 search 2.6s"
+      },
+      {
+        "id": "S11",
+        "group": "specific",
+        "q": "Which five rate limiting algorithms does the system design book describe?",
+        "baseline": "1.0 search 2.0s",
+        "ladder": "1.0 search 2.3s",
+        "summaries": "1.0 search 2.3s",
+        "both": "1.0 search 2.3s",
+        "baseline (no router)": "1.0 search 2.1s",
+        "ladder (no router)": "1.0 search 2.0s",
+        "summaries (no router)": "1.0 search 2.1s",
+        "both (no router)": "1.0 search 2.0s"
+      },
+      {
+        "id": "S12",
+        "group": "specific",
+        "q": "How long must the hash value of a short URL be, and why?",
+        "baseline": "1.0 search 3.1s",
+        "ladder": "1.0 search 2.5s",
+        "summaries": "1.0 search 3.2s",
+        "both": "1.0 search 3.1s",
+        "baseline (no router)": "1.0 search 2.4s",
+        "ladder (no router)": "1.0 search 2.7s",
+        "summaries (no router)": "1.0 search 2.8s",
+        "both (no router)": "1.0 search 2.8s"
+      },
+      {
+        "id": "S13",
+        "group": "specific",
+        "q": "What is the difference between a 301 and a 302 redirect?",
+        "baseline": "0.0 search 0.8s",
+        "ladder": "0.0 search 0.6s",
+        "summaries": "0.0 search 0.6s",
+        "both": "1.0 search 1.2s",
+        "baseline (no router)": "1.0 search 2.3s",
+        "ladder (no router)": "1.0 search 1.9s",
+        "summaries (no router)": "1.0 search 2.2s",
+        "both (no router)": "1.0 search 5.5s"
+      },
+      {
+        "id": "S14",
+        "group": "specific",
+        "q": "What are the four steps of the system design interview process?",
+        "baseline": "0.5 search 3.5s",
+        "ladder": "0.5 search 2.0s",
+        "summaries": "0.5 search 2.1s",
+        "both": "0.5 search 3.2s",
+        "baseline (no router)": "0.5 search 1.6s",
+        "ladder (no router)": "0.5 search 1.6s",
+        "summaries (no router)": "0.5 search 2.0s",
+        "both (no router)": "0.5 search 1.6s"
+      },
+      {
+        "id": "S15",
+        "group": "specific",
+        "q": "Why does consistent hashing use virtual nodes?",
+        "baseline": "1.0 search 2.8s",
+        "ladder": "1.0 search 3.0s",
+        "summaries": "1.0 search 3.2s",
+        "both": "1.0 search 3.0s",
+        "baseline (no router)": "1.0 search 5.0s",
+        "ladder (no router)": "1.0 search 2.3s",
+        "summaries (no router)": "1.0 search 3.3s",
+        "both (no router)": "1.0 search 3.3s"
+      },
+      {
+        "id": "W01",
+        "group": "whole",
+        "q": "Give me 10 key takeaways from the AI agents book.",
+        "baseline": "0.286 search 5.4s",
+        "ladder": "0.286 search 4.9s",
+        "summaries": "1.0 search 4.4s",
+        "both": "1.0 search 4.8s",
+        "baseline (no router)": "0.857 search 3.1s",
+        "ladder (no router)": "1.0 search 3.3s",
+        "summaries (no router)": "0.857 search 23.6s",
+        "both (no router)": "0.857 search 4.6s"
+      },
+      {
+        "id": "W02",
+        "group": "whole",
+        "q": "What is the AI agents book about?",
+        "baseline": "0.25 search 1.1s",
+        "ladder": "0.25 search 2.3s",
+        "summaries": "1.0 search 1.4s",
+        "both": "1.0 search 2.7s",
+        "baseline (no router)": "1.0 search 2.6s",
+        "ladder (no router)": "1.0 search 2.0s",
+        "summaries (no router)": "0.25 search 1.5s",
+        "both (no router)": "0.25 search 1.6s"
+      },
+      {
+        "id": "W03",
+        "group": "whole",
+        "q": "Summarise the main ideas of the quadcopter slides.",
+        "baseline": "0.6 search 1.5s",
+        "ladder": "0.6 search 2.2s",
+        "summaries": "0.6 search 1.3s",
+        "both": "0.6 search 1.3s",
+        "baseline (no router)": "0.8 search 3.5s",
+        "ladder (no router)": "1.0 search 7.3s",
+        "summaries (no router)": "0.6 search 3.8s",
+        "both (no router)": "0.6 search 3.3s"
+      },
+      {
+        "id": "W04",
+        "group": "whole",
+        "q": "What are the important points in the quadcopter document?",
+        "baseline": "0.6 search 1.1s",
+        "ladder": "0.6 search 1.2s",
+        "summaries": "0.6 search 1.4s",
+        "both": "0.6 search 2.6s",
+        "baseline (no router)": "0.4 search 2.5s",
+        "ladder (no router)": "0.6 search 2.5s",
+        "summaries (no router)": "0.6 search 3.9s",
+        "both (no router)": "0.6 search 3.1s"
+      },
+      {
+        "id": "W05",
+        "group": "whole",
+        "q": "List the most important points of the system design book.",
+        "baseline": "0.1 search 1.9s",
+        "ladder": "0.1 search 1.4s",
+        "summaries": "0.7 search 1.8s",
+        "both": "0.7 search 1.5s",
+        "baseline (no router)": "0.3 search 5.4s",
+        "ladder (no router)": "0.3 search 3.5s",
+        "summaries (no router)": "0.2 search 4.0s",
+        "both (no router)": "0.2 search 4.3s"
+      },
+      {
+        "id": "W06",
+        "group": "whole",
+        "q": "What does the system design book cover?",
+        "baseline": "0.2 search 2.3s",
+        "ladder": "0.2 search 1.1s",
+        "summaries": "0.8 search 3.6s",
+        "both": "0.8 search 1.7s",
+        "baseline (no router)": "0.2 search 2.0s",
+        "ladder (no router)": "0.2 search 2.0s",
+        "summaries (no router)": "0.7 search 2.9s",
+        "both (no router)": "0.7 search 2.9s"
+      },
+      {
+        "id": "W07",
+        "group": "whole",
+        "q": "Give me a short overview of all three documents.",
+        "baseline": "1.0 search 3.3s",
+        "ladder": "1.0 search 2.8s",
+        "summaries": "1.0 search 13.2s",
+        "both": "1.0 search 9.8s",
+        "baseline (no router)": "refused search 1.7s",
+        "ladder (no router)": "0.333 search+rewrite 10.1s",
+        "summaries (no router)": "refused search 1.9s",
+        "both (no router)": "0.667 search+rewrite 9.1s"
+      },
+      {
+        "id": "W08",
+        "group": "whole",
+        "q": "What does the agents book say about RAG overall?",
+        "baseline": "0.0 search 0.8s",
+        "ladder": "0.0 search 1.0s",
+        "summaries": "0.25 search 4.5s",
+        "both": "0.0 search 2.7s",
+        "baseline (no router)": "0.0 search 2.0s",
+        "ladder (no router)": "0.0 search 1.9s",
+        "summaries (no router)": "0.0 search 1.7s",
+        "both (no router)": "0.0 search 2.1s"
+      },
+      {
+        "id": "W09",
+        "group": "whole",
+        "q": "What are the key things to know about agent memory?",
+        "baseline": "0.667 search 3.8s",
+        "ladder": "0.667 search 3.6s",
+        "summaries": "0.667 search 2.9s",
+        "both": "1.0 search 3.6s",
+        "baseline (no router)": "0.667 search 5.0s",
+        "ladder (no router)": "0.667 search 2.7s",
+        "summaries (no router)": "1.0 search 3.3s",
+        "both (no router)": "1.0 search 3.6s"
+      },
+      {
+        "id": "W10",
+        "group": "whole",
+        "q": "What are the key lessons from the system design book for someone preparing for an interview?",
+        "baseline": "0.667 search 3.7s",
+        "ladder": "0.333 search 3.7s",
+        "summaries": "0.333 search 3.7s",
+        "both": "0.333 search 7.0s",
+        "baseline (no router)": "0.333 search 2.8s",
+        "ladder (no router)": "0.333 search 2.7s",
+        "summaries (no router)": "0.333 search 43.6s",
+        "both (no router)": "0.333 search 2.8s"
+      },
+      {
+        "id": "W11",
+        "group": "whole",
+        "q": "What can I learn from the quadcopter lecture?",
+        "baseline": "0.6 search 1.1s",
+        "ladder": "0.6 search 1.3s",
+        "summaries": "0.6 search 6.3s",
+        "both": "0.6 search 1.2s",
+        "baseline (no router)": "refused search 1.1s",
+        "ladder (no router)": "0.6 search+rewrite 6.1s",
+        "summaries (no router)": "refused search 1.4s",
+        "both (no router)": "0.8 search+rewrite 7.8s"
+      },
+      {
+        "id": "W12",
+        "group": "whole",
+        "q": "What are the main building blocks of an AI agent?",
+        "baseline": "1.0 search 1.9s",
+        "ladder": "1.0 search 1.9s",
+        "summaries": "1.0 search 2.0s",
+        "both": "1.0 search 2.2s",
+        "baseline (no router)": "1.0 search 1.5s",
+        "ladder (no router)": "1.0 search 1.6s",
+        "summaries (no router)": "1.0 search 1.7s",
+        "both (no router)": "1.0 search 1.9s"
+      },
+      {
+        "id": "W13",
+        "group": "whole",
+        "q": "Which systems does the system design book walk through designing?",
+        "baseline": "1.0 search 2.6s",
+        "ladder": "1.0 search 3.0s",
+        "summaries": "0.75 search 3.2s",
+        "both": "0.5 search 2.9s",
+        "baseline (no router)": "1.0 search 2.4s",
+        "ladder (no router)": "1.0 search 2.4s",
+        "summaries (no router)": "0.75 search 5.5s",
+        "both (no router)": "0.75 search 2.2s"
+      },
+      {
+        "id": "W14",
+        "group": "whole",
+        "q": "Explain the big picture of the agents book in a few bullet points.",
+        "baseline": "0.2 search 2.6s",
+        "ladder": "0.2 search 1.7s",
+        "summaries": "1.0 search 2.6s",
+        "both": "1.0 search 2.9s",
+        "baseline (no router)": "refused search 1.2s",
+        "ladder (no router)": "1.0 search+rewrite 5.9s",
+        "summaries (no router)": "refused search 1.1s",
+        "both (no router)": "1.0 search+rewrite 5.7s"
+      },
+      {
+        "id": "U01",
+        "group": "unanswerable",
+        "q": "What is the capital of Australia?",
+        "baseline": "answered search 0.6s",
+        "ladder": "answered search 0.7s",
+        "summaries": "answered search 0.6s",
+        "both": "answered search 0.9s",
+        "baseline (no router)": "refused search 1.6s",
+        "ladder (no router)": "refused search+rewrite+wide+check 7.8s",
+        "summaries (no router)": "refused search 2.9s",
+        "both (no router)": "refused search+rewrite+wide+check 11.7s"
+      },
+      {
+        "id": "U02",
+        "group": "unanswerable",
+        "q": "How much does a Tesla Model 3 cost?",
+        "baseline": "answered search 0.6s",
+        "ladder": "answered search 0.5s",
+        "summaries": "answered search 0.7s",
+        "both": "answered search 0.6s",
+        "baseline (no router)": "refused search 1.8s",
+        "ladder (no router)": "refused search+rewrite+wide+check 8.3s",
+        "summaries (no router)": "refused search 3.0s",
+        "both (no router)": "refused search+rewrite+wide+check 9.6s"
+      },
+      {
+        "id": "U03",
+        "group": "unanswerable",
+        "q": "What does the system design book say about quantum computing?",
+        "baseline": "refused search 4.4s",
+        "ladder": "refused search 3.4s",
+        "summaries": "refused search 3.3s",
+        "both": "refused search 4.8s",
+        "baseline (no router)": "refused search 2.0s",
+        "ladder (no router)": "answered search 2.2s",
+        "summaries (no router)": "refused search 4.1s",
+        "both (no router)": "refused search 2.8s"
+      },
+      {
+        "id": "U04",
+        "group": "unanswerable",
+        "q": "What battery capacity does the quadcopter in the slides use?",
+        "baseline": "answered search 3.6s",
+        "ladder": "answered search 3.3s",
+        "summaries": "answered search 3.3s",
+        "both": "answered search 3.2s",
+        "baseline (no router)": "answered search 2.7s",
+        "ladder (no router)": "answered search 2.6s",
+        "summaries (no router)": "answered search 3.1s",
+        "both (no router)": "answered search 3.8s"
+      },
+      {
+        "id": "U05",
+        "group": "unanswerable",
+        "q": "How does the system design book recommend using blockchain for a chat system?",
+        "baseline": "answered search 2.7s",
+        "ladder": "answered search 2.7s",
+        "summaries": "answered search 2.9s",
+        "both": "answered search 2.9s",
+        "baseline (no router)": "answered search 2.4s",
+        "ladder (no router)": "answered search 2.0s",
+        "summaries (no router)": "answered search 3.8s",
+        "both (no router)": "answered search 2.9s"
+      },
+      {
+        "id": "U06",
+        "group": "unanswerable",
+        "q": "Who won the 2022 FIFA World Cup?",
+        "baseline": "answered search 0.7s",
+        "ladder": "answered search 0.8s",
+        "summaries": "answered search 0.7s",
+        "both": "answered search 0.7s",
+        "baseline (no router)": "refused search 1.4s",
+        "ladder (no router)": "answered search+rewrite+wide+check 4.8s",
+        "summaries (no router)": "refused search 1.2s",
+        "both (no router)": "refused search+rewrite+wide+check 4.9s"
+      },
+      {
+        "id": "U07",
+        "group": "unanswerable",
+        "q": "In which year was the first quadcopter built, according to the slides?",
+        "baseline": "refused search 2.3s",
+        "ladder": "refused search+rewrite 7.2s",
+        "summaries": "refused search 2.7s",
+        "both": "refused search+rewrite+wide+check 8.2s",
+        "baseline (no router)": "refused search 2.0s",
+        "ladder (no router)": "refused search+rewrite 7.1s",
+        "summaries (no router)": "refused search 2.2s",
+        "both (no router)": "refused search+rewrite 7.7s"
+      },
+      {
+        "id": "U08",
+        "group": "unanswerable",
+        "q": "What is the recipe for chocolate cake?",
+        "baseline": "answered search 0.6s",
+        "ladder": "answered search 0.6s",
+        "summaries": "answered search 0.6s",
+        "both": "answered search 0.6s",
+        "baseline (no router)": "refused search 1.3s",
+        "ladder (no router)": "refused search+rewrite 6.1s",
+        "summaries (no router)": "refused search 1.9s",
+        "both (no router)": "refused search+rewrite+wide+check 6.6s"
+      },
+      {
+        "id": "U09",
+        "group": "unanswerable",
+        "q": "How do I deploy these systems on Kubernetes, according to the documents?",
+        "baseline": "refused search 1.5s",
+        "ladder": "refused search+rewrite+wide+check 5.6s",
+        "summaries": "refused search 1.7s",
+        "both": "refused search+rewrite 7.0s",
+        "baseline (no router)": "refused search 1.1s",
+        "ladder (no router)": "refused search+rewrite+wide+check 5.3s",
+        "summaries (no router)": "refused search 1.4s",
+        "both (no router)": "refused search+rewrite 6.6s"
+      },
+      {
+        "id": "U10",
+        "group": "unanswerable",
+        "q": "How many employees does Mastra have?",
+        "baseline": "answered search 0.5s",
+        "ladder": "answered search 0.7s",
+        "summaries": "answered search 0.5s",
+        "both": "answered search 0.5s",
+        "baseline (no router)": "answered search 1.3s",
+        "ladder (no router)": "answered search 1.3s",
+        "summaries (no router)": "answered search 1.6s",
+        "both (no router)": "answered search 2.0s"
+      }
+    ],
+    "documents": [
+      {
+        "file": "AI-AGENTS-GUIDE.pdf",
+        "words": 12587,
+        "chunks": 141,
+        "summaries": 28,
+        "extract_s": 58.1,
+        "index_s": 56.7,
+        "summary_s": 32.2
+      },
+      {
+        "file": "Alex-Xu-System-Design.pdf",
+        "words": 46142,
+        "chunks": 520,
+        "summaries": 99,
+        "extract_s": 18.2,
+        "index_s": 42.4,
+        "summary_s": 59.4
+      },
+      {
+        "file": "Quadcopter-Dynamics.pdf",
+        "words": 2015,
+        "chunks": 26,
+        "summaries": 7,
+        "extract_s": 57.2,
+        "index_s": 2.3,
+        "summary_s": 3.8
+      }
+    ],
+    "answers": [
+      {
+        "id": "S01",
+        "group": "specific",
+        "q": "In the quadcopter slides, which way does the positive z-axis of the inertial frame point?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The positive z-axis of the inertial frame points upwards (away from the ground). [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 13.1
+          },
+          {
+            "name": "ladder",
+            "answer": "The positive z-axis of the inertial frame points upwards (away from the ground). [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.6
+          },
+          {
+            "name": "summaries",
+            "answer": "The positive z-axis of the inertial frame points upwards (away from the ground). [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 5.0
+          },
+          {
+            "name": "both",
+            "answer": "The positive z-axis of the inertial frame points upwards (away from the ground). [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.0
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The positive z-axis of the inertial frame points upwards (away from the ground). [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The positive z-axis of the inertial frame points upwards (away from the ground). [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.2
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The positive z-axis of the inertial frame points upwards (away from the ground). [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.5
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The positive z-axis of the inertial frame points upwards (away from the ground). [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          }
+        ]
+      },
+      {
+        "id": "S02",
+        "group": "specific",
+        "q": "What are the three moments of inertia of a quadcopter?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The three moments of inertia of a quadcopter are Ixx (Roll Inertia), Iyy (Pitch Inertia), and Izz (Yaw Inertia). [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          },
+          {
+            "name": "ladder",
+            "answer": "The three moments of inertia of a quadcopter are Ixx (Roll Inertia), Iyy (Pitch Inertia), and Izz (Yaw Inertia). [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.1
+          },
+          {
+            "name": "summaries",
+            "answer": "The three moments of inertia of a quadcopter are Ixx (Roll Inertia), Iyy (Pitch Inertia), and Izz (Yaw Inertia). [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.7
+          },
+          {
+            "name": "both",
+            "answer": "The three moments of inertia of a quadcopter are Ixx (Roll Inertia), Iyy (Pitch Inertia), and Izz (Yaw Inertia). [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.6
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The three moments of inertia of a quadcopter are Ixx (Roll Inertia), Iyy (Pitch Inertia), and Izz (Yaw Inertia). [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.0
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The three moments of inertia of a quadcopter are Ixx (Roll Inertia), Iyy (Pitch Inertia), and Izz (Yaw Inertia). [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The three moments of inertia of a quadcopter are Ixx (Roll Inertia), Iyy (Pitch Inertia), and Izz (Yaw Inertia). [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.4
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The three moments of inertia of a quadcopter are Ixx (Roll Inertia), Iyy (Pitch Inertia), and Izz (Yaw Inertia). [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.4
+          }
+        ]
+      },
+      {
+        "id": "S03",
+        "group": "specific",
+        "q": "How many degrees of freedom does a quadcopter have?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "6",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.6
+          },
+          {
+            "name": "ladder",
+            "answer": "6",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          },
+          {
+            "name": "summaries",
+            "answer": "6",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          },
+          {
+            "name": "both",
+            "answer": "6",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.4
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "6",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "6",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "6",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.4
+          },
+          {
+            "name": "both (no router)",
+            "answer": "6",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.7
+          }
+        ]
+      },
+      {
+        "id": "S04",
+        "group": "specific",
+        "q": "How much thrust do the propellers need to make a 35 kg drone hover?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "343 N or 35 kgf",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.4
+          },
+          {
+            "name": "ladder",
+            "answer": "343 N or 35 kgf",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          },
+          {
+            "name": "summaries",
+            "answer": "343 N or 35 kgf",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          },
+          {
+            "name": "both",
+            "answer": "343 N or 35 kgf",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "343 N or 35 kgf",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "343 N or 35 kgf",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.0
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "343 N or 35 kgf",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 4.8
+          },
+          {
+            "name": "both (no router)",
+            "answer": "343 N or 35 kgf",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          }
+        ]
+      },
+      {
+        "id": "S05",
+        "group": "specific",
+        "q": "What does working memory store, according to the agents book?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "Working memory stores relevant, persistent, long-term characteristics of users.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          },
+          {
+            "name": "ladder",
+            "answer": "Working memory stores relevant, persistent, long-term characteristics of users.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.5
+          },
+          {
+            "name": "summaries",
+            "answer": "Working memory stores relevant, persistent, long-term characteristics of users.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.6
+          },
+          {
+            "name": "both",
+            "answer": "Working memory stores relevant, persistent, long-term characteristics of users.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.5
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "Working memory stores relevant, persistent, long-term characteristics of users.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Working memory stores relevant, persistent, long-term characteristics of users.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Working memory stores relevant, persistent, long-term characteristics of users.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.6
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Working memory stores relevant, persistent, long-term characteristics of users.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          }
+        ]
+      },
+      {
+        "id": "S06",
+        "group": "specific",
+        "q": "What are the two basic primitives of MCP?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "MCP has two basic primitives: servers and clients.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.1
+          },
+          {
+            "name": "ladder",
+            "answer": "MCP has two basic primitives: servers and clients.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.6
+          },
+          {
+            "name": "summaries",
+            "answer": "MCP has two basic primitives: servers and clients.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          },
+          {
+            "name": "both",
+            "answer": "MCP has two basic primitives: servers and clients.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.7
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "MCP has two basic primitives: servers and clients.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.7
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "MCP has two basic primitives: servers and clients.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.8
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "MCP has two basic primitives: servers and clients.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "both (no router)",
+            "answer": "MCP has two basic primitives: servers and clients.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.6
+          }
+        ]
+      },
+      {
+        "id": "S07",
+        "group": "specific",
+        "q": "How many values does an embedding vector have in the agents book's example?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "1536",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.4
+          },
+          {
+            "name": "ladder",
+            "answer": "1536",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.8
+          },
+          {
+            "name": "summaries",
+            "answer": "1536",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.6
+          },
+          {
+            "name": "both",
+            "answer": "1536",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "1536",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.2
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "1536",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.1
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "1536",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          },
+          {
+            "name": "both (no router)",
+            "answer": "1536",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          }
+        ]
+      },
+      {
+        "id": "S08",
+        "group": "specific",
+        "q": "What is hierarchical memory?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "Hierarchical memory is a fancy way of saying to use recent messages along with relevant long-term memories.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 4.6
+          },
+          {
+            "name": "ladder",
+            "answer": "Hierarchical memory is a fancy way of saying to use recent messages along with relevant long-term memories. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.5
+          },
+          {
+            "name": "summaries",
+            "answer": "Hierarchical memory is a fancy way of saying to use recent messages along with relevant long-term memories. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.8
+          },
+          {
+            "name": "both",
+            "answer": "Hierarchical memory is a fancy way of saying to use recent messages along with relevant long-term memories.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 4.7
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "Hierarchical memory is a fancy way of saying to use recent messages along with relevant long-term memories. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Hierarchical memory is a fancy way of saying to use recent messages along with relevant long-term memories. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.0
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Hierarchical memory is a fancy way of saying to use recent messages along with relevant long-term memories. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.7
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Hierarchical memory is a fancy way of saying to use recent messages along with relevant long-term memories. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.9
+          }
+        ]
+      },
+      {
+        "id": "S09",
+        "group": "specific",
+        "q": "Who wrote Principles of Building AI Agents and which company did the author found?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "Sam Bhagwat wrote Principles of Building AI Agents and founded Mastra. [1][2]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "ladder",
+            "answer": "Sam Bhagwat wrote Principles of Building AI Agents and founded Mastra. [1][2]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "summaries",
+            "answer": "Sam Bhagwat, who founded Mastra, an open-source JavaScript agent framework.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.4
+          },
+          {
+            "name": "both",
+            "answer": "Sam Bhagwat, who founded Mastra",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.4
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "Sam Bhagwat wrote Principles of Building AI Agents and founded Mastra. [1][2]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.5
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Sam Bhagwat wrote Principles of Building AI Agents and founded Mastra. [1][2]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Sam Bhagwat, who founded Mastra",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.4
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Sam Bhagwat, who founded Mastra, an open-source JavaScript agent framework.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          }
+        ]
+      },
+      {
+        "id": "S10",
+        "group": "specific",
+        "q": "How many bits does each part of a Snowflake-style unique ID use?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "Sign bit: 1 bit. Timestamp: 41 bits. Datacenter ID: 5 bits. Machine ID: 5 bits. Sequence number: 12 bits.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.5
+          },
+          {
+            "name": "ladder",
+            "answer": "Sign bit: 1 bit. Timestamp: 41 bits. Datacenter ID: 5 bits. Machine ID: 5 bits. Sequence number: 12 bits.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "summaries",
+            "answer": "Sign bit: 1 bit. Timestamp: 41 bits. Datacenter ID: 5 bits. Machine ID: 5 bits. Sequence number: 12 bits.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          },
+          {
+            "name": "both",
+            "answer": "Sign bit: 1 bit. Timestamp: 41 bits. Datacenter ID: 5 bits. Machine ID: 5 bits. Sequence number: 12 bits.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.6
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "Sign bit: 1 bit. Timestamp: 41 bits. Datacenter ID: 5 bits. Machine ID: 5 bits. Sequence number: 12 bits.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.5
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Sign bit: 1 bit. Timestamp: 41 bits. Datacenter ID: 5 bits. Machine ID: 5 bits. Sequence number: 12 bits.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.1
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Sign bit: 1 bit. Timestamp: 41 bits. Datacenter ID: 5 bits. Machine ID: 5 bits. Sequence number: 12 bits.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Sign bit: 1 bit. Timestamp: 41 bits. Datacenter ID: 5 bits. Machine ID: 5 bits. Sequence number: 12 bits.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.6
+          }
+        ]
+      },
+      {
+        "id": "S11",
+        "group": "specific",
+        "q": "Which five rate limiting algorithms does the system design book describe?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "Token bucket, Leaking bucket, Fixed window, Sliding window log, Sliding window counter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "ladder",
+            "answer": "Token bucket, Leaking bucket, Fixed window, Sliding window log, Sliding window counter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "summaries",
+            "answer": "Token bucket, Leaking bucket, Fixed window counter, Sliding window log, Sliding window counter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "both",
+            "answer": "Token bucket, Leaking bucket, Fixed window counter, Sliding window log, Sliding window counter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "Token bucket, Leaking bucket, Fixed window, Sliding window log, Sliding window counter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.1
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Token bucket, Leaking bucket, Fixed window counter, Sliding window log, Sliding window counter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Token bucket, Leaking bucket, Fixed window counter, Sliding window log, Sliding window counter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.1
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Token bucket, Leaking bucket, Fixed window counter, Sliding window log, Sliding window counter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          }
+        ]
+      },
+      {
+        "id": "S12",
+        "group": "specific",
+        "q": "How long must the hash value of a short URL be, and why?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The hash value must be 7 characters long because 62^7 ≈ 3.5 trillion, which exceeds the 365 billion URL capacity requirement, making it sufficient to support the system's scale. [3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.1
+          },
+          {
+            "name": "ladder",
+            "answer": "The hash value must be 7 characters long because 62^7 ≈ 3.5 trillion, which exceeds the 365 billion URL capacity requirement, as stated in [3].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.5
+          },
+          {
+            "name": "summaries",
+            "answer": "The hash value must be 7 characters long because 62^7 ≈ 3.5 trillion, which is sufficient to support up to 365 billion URLs, as determined by the envelope estimation method. [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          },
+          {
+            "name": "both",
+            "answer": "The hash value must be 7 characters long because 62^7 ≈ 3.5 trillion, which is sufficient to support up to 365 billion URLs. [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.1
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The hash value must be 7 characters long because 62^7 ≈ 3.5 trillion, which exceeds the 365 billion URL capacity requirement, as stated in [3].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.4
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The hash value must be 7 characters long because 62^7 ≈ 3.5 trillion, which exceeds the 365 billion URL capacity requirement, making it sufficient to support the system's scale. [3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The hash value must be 7 characters long because 62^7 ≈ 3.5 trillion, which is sufficient to support up to 365 billion URLs. [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The hash value must be 7 characters long because 62^7 ≈ 3.5 trillion, which is sufficient to support up to 365 billion URLs. [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          }
+        ]
+      },
+      {
+        "id": "S13",
+        "group": "specific",
+        "q": "What is the difference between a 301 and a 302 redirect?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "I can help with that! I have documents on AI agents, system design, and quadcopter dynamics. Let me know if any of those cover redirects, or ask me anything else about those topics.",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.8
+          },
+          {
+            "name": "ladder",
+            "answer": "I can help with that! I'm set up to answer questions about your documents. What would you like to know?",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.6
+          },
+          {
+            "name": "summaries",
+            "answer": "I can help with that! I'm a document Q&A assistant. Ask me anything about the indexed files.",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.6
+          },
+          {
+            "name": "both",
+            "answer": "I can help with that! The documents I have access to cover AI agents, system design, and quadcopter dynamics, but I can still answer your question. A 301 redirect is a permanent move, while a 302 is temporary. Let me know if you have questions about the indexed documents!",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 1.2
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "A 301 redirect indicates a permanent move, causing browsers to cache the response so subsequent requests go directly to the long URL server, while a 302 redirect indicates a temporary move, meaning all subsequent requests are sent to the URL shortening service first before being redirected to the long URL server. [1][3] If the priority is to reduce server load, 301 redirect is preferable as only the first request of the same URL is sent to the shortening servers; if analytics is important, 302 r",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "A 301 redirect indicates a permanent move, causing the browser to cache the response and send subsequent requests directly to the long URL server, while a 302 redirect indicates a temporary move, requiring each request to go through the URL shortening service first. [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.9
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "A 301 redirect indicates a permanent move, causing the browser to cache the response so subsequent requests go directly to the long URL server, while a 302 redirect indicates a temporary move, keeping requests going through the shortening service each time to allow analytics tracking of click rate and source.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.2
+          },
+          {
+            "name": "both (no router)",
+            "answer": "A 301 redirect indicates a permanent move, causing the browser to cache the response and send subsequent requests directly to the long URL server, while a 302 redirect indicates a temporary move, requiring every request to go through the URL shortening service first, which allows for analytics tracking of click rate and source.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 5.5
+          }
+        ]
+      },
+      {
+        "id": "S14",
+        "group": "specific",
+        "q": "What are the four steps of the system design interview process?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The four steps are: Step 1 - Understand the problem and establish design scope, Step 2 - Propose high-level design and get buy-in, Step 3 - Design core components, Step 4 - Detailed design and trade-offs.",
+            "refused": false,
+            "coverage": 0.5,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.5
+          },
+          {
+            "name": "ladder",
+            "answer": "The four steps of the system design interview process are: Step 1 - Understand the problem and establish design scope, Step 2 - Propose high-level design and get buy-in, Step 3 - Design core components, Step 4 - Detailed design and trade-offs.",
+            "refused": false,
+            "coverage": 0.5,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "summaries",
+            "answer": "The four steps of the system design interview process are: Step 1 - Understand the problem and establish design scope, Step 2 - Estimate scale and requirements, Step 3 - High-level design, Step 4 - Detailed design.",
+            "refused": false,
+            "coverage": 0.5,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.1
+          },
+          {
+            "name": "both",
+            "answer": "The four steps of the system design interview process are: Step 1 - Understand the problem and establish design scope, Step 2 - Estimate scale and requirements, Step 3 - High-level design, Step 4 - Detailed design and trade-offs.",
+            "refused": false,
+            "coverage": 0.5,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The four steps of the system design interview process are: Step 1 - Understand the problem and establish design scope, Step 2 - Propose high-level design and get buy-in, Step 3 - (not explicitly listed in the provided text), Step 4 - (not explicitly listed in the provided text). [1][2][3][4]",
+            "refused": false,
+            "coverage": 0.5,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.6
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The four steps of the system design interview process are: Step 1 - Understand the problem and establish design scope, Step 2 - Propose high-level design and get buy-in, Step 3 - (not explicitly listed in the provided text), Step 4 - (not explicitly listed in the provided text). [1][2][3][4]",
+            "refused": false,
+            "coverage": 0.5,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.6
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Step 1 - Understand the problem and establish design scope. Step 2 - Estimate scale and requirements. Step 3 - High-level design. Step 4 - Detailed design.",
+            "refused": false,
+            "coverage": 0.5,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Step 1 - Understand the problem and establish design scope. Step 2 - Estimate scale and requirements. Step 3 - High-level design. Step 4 - Detailed design.",
+            "refused": false,
+            "coverage": 0.5,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.6
+          }
+        ]
+      },
+      {
+        "id": "S15",
+        "group": "specific",
+        "q": "Why does consistent hashing use virtual nodes?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "Consistent hashing uses virtual nodes to distribute data more evenly across servers, mitigating the hotspot key problem where excessive access to a specific shard could cause server overload. [3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          },
+          {
+            "name": "ladder",
+            "answer": "Consistent hashing uses virtual nodes to distribute data more evenly across servers, particularly to mitigate the hotspot key problem where excessive access to a specific shard could cause server overload. [3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.0
+          },
+          {
+            "name": "summaries",
+            "answer": "Consistent hashing uses virtual nodes to improve distribution and ensure that data is more evenly spread across servers, particularly when servers have varying capacities. [2]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          },
+          {
+            "name": "both",
+            "answer": "Consistent hashing uses virtual nodes to improve distribution.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.0
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "Consistent hashing uses virtual nodes to distribute data more evenly across servers, mitigating the hotspot key problem where excessive access to a specific shard could cause server overload. [3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 5.0
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Consistent hashing uses virtual nodes to distribute data more evenly across servers, particularly to mitigate the hotspot key problem where excessive access to a specific shard could cause server overload. [3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Consistent hashing uses virtual nodes to improve distribution and mitigate hotspot key problems, ensuring data is more evenly spread across servers and reducing the risk of server overload from excessive access to a specific shard. [2][5]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Consistent hashing uses virtual nodes to improve distribution and mitigate hotspot key problems, ensuring data is more evenly spread across servers and reducing the risk of server overload from excessive access to specific shards. [2][5]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          }
+        ]
+      },
+      {
+        "id": "W01",
+        "group": "whole",
+        "q": "Give me 10 key takeaways from the AI agents book.",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "Based on the provided excerpts, here are 10 key takeaways from the AI agents book:\n\n1.  **Frontier Tech Focus:** Understanding frontier technology is essential for building the future, as demonstrated by the author's experience with Gatsby and Mastra.\n2.  **LLM-Driven Agents:** Rapid advances in large language models (LLMs) have made new kinds of AI applications, known as agents, possible.\n3.  **Substance Over Hype:** The book focuses on the substance of building AI agents without hype or buzzwo",
+            "refused": false,
+            "coverage": 0.286,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 5.4
+          },
+          {
+            "name": "ladder",
+            "answer": "Based on the provided excerpts, here are 10 key takeaways from the AI agents book:\n\n1.  **Frontier Tech Focus:** Understanding frontier technology is essential for building the future, as demonstrated by the author's prior success with Gatsby and current work with Mastra.\n2.  **LLM-Driven Agents:** Rapid advances in large language models (LLMs) have made new kinds of AI applications, known as agents, possible.\n3.  **Substance Over Hype:** The book focuses on the substance of building AI agents w",
+            "refused": false,
+            "coverage": 0.286,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 4.9
+          },
+          {
+            "name": "summaries",
+            "answer": "Here are 10 key takeaways from the AI-AGENTS-GUIDE.pdf:\n\n1. The guide covers building AI agents using large language models, focusing on key components like providers, models, prompts, tools, and memory.\n2. It details techniques for task breakdown, agentic workflows, and retrieval-augmented generation.\n3. Model selection and prompting strategies are addressed, along with a spectrum of agent autonomy from low to medium levels.\n4. Dynamic agents can adjust their properties (instructions and tools)",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 4.4
+          },
+          {
+            "name": "both",
+            "answer": "Here are 10 key takeaways from the AI-AGENTS-GUIDE.pdf:\n\n1. The guide covers building AI agents using large language models, focusing on key components like providers, models, prompts, tools, and memory.\n2. It details techniques for task breakdown, agentic workflows, and retrieval-augmented generation.\n3. Model selection and prompting strategies are addressed, along with a spectrum of agent autonomy from low to medium levels.\n4. Dynamic agents can adjust their properties (instructions and tools)",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 4.8
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "Here are 10 key takeaways from the AI agents book, each cited by passage number:\n\n1. The key building blocks of agents are providers, models, prompts, tools, and memory [1].\n2. Complex tasks should be broken down using agentic workflows [1].\n3. Agents can access knowledge bases via retrieval-augmented generation (RAG) [1].\n4. The book warns against simply dropping all data into an agent’s knowledge window, as the agent may fail to reason about it in a structured way [4].\n5. Agents have persisten",
+            "refused": false,
+            "coverage": 0.857,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.1
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Here are 10 key takeaways from the AI agents book, each cited by passage number:\n\n1. The key building blocks of agents are providers, models, prompts, tools, and memory [1].\n2. Complex tasks can be broken down using agentic workflows [1].\n3. Agents can access knowledge bases via retrieval-augmented generation (RAG) [1].\n4. The book covers MCP, image generation, voice, A2A, web browsing, computer use, workflow streaming, code generation, agentic RAG, and deployment [2].\n5. 2025 is described as \"t",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Here are 10 key takeaways from the AI agents book, each cited by passage number:\n\n1. **Agency is a spectrum of autonomy** – ranging from low-level binary decision trees to medium-level agents with memory and tool use, and finally high-level agents capable of planning and task management [3].\n\n2. **The book focuses on low-to-medium autonomy agents** – it primarily covers building agents at the lower and middle levels of the autonomy spectrum [3].\n\n3. **Key building blocks of agents** include prov",
+            "refused": false,
+            "coverage": 0.857,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 23.6
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Here are 10 key takeaways from the AI agents book, each cited by passage number:\n\n1. **Agency is a spectrum of autonomy** – ranging from low-level binary decision trees to medium-level agents with memory and tool use, and finally high-level agents capable of planning and task management [3].\n\n2. **The book focuses on low-to-medium autonomy agents** – it primarily covers building agents at the lower end of the autonomy spectrum [3].\n\n3. **Key building blocks of agents** include providers, models,",
+            "refused": false,
+            "coverage": 0.857,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 4.6
+          }
+        ]
+      },
+      {
+        "id": "W02",
+        "group": "whole",
+        "q": "What is the AI agents book about?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The AI agents book (Principles of Building AI Agents) focuses on the substance of building AI agents without hype or buzzwords, covering rapid advances in large language models and the challenges of scaling and adapting implementations in a fast-changing field.",
+            "refused": false,
+            "coverage": 0.25,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.1
+          },
+          {
+            "name": "ladder",
+            "answer": "The AI agents book focuses on the substance of building AI agents without hype or buzzwords, covering rapid advances in large language models and the principles of building agents.",
+            "refused": false,
+            "coverage": 0.25,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "summaries",
+            "answer": "The AI-AGENTS-GUIDE.pdf explains how to build AI agents using large language models, covering key components like providers, models, prompts, tools, and memory, and details techniques for task breakdown, agentic workflows, retrieval-augmented generation, model selection, prompting strategies, and the spectrum of agent autonomy from low to medium levels. It also covers dynamic agents that adjust properties at runtime, search capabilities via cloud APIs or low-level tools, MCP primitives, ReAG rec",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.4
+          },
+          {
+            "name": "both",
+            "answer": "The AI-AGENTS-GUIDE.pdf explains how to build AI agents using large language models, covering key components like providers, models, prompts, tools, and memory. It details techniques for task breakdown, agentic workflows, and retrieval-augmented generation. The text also addresses model selection, prompting strategies, and the spectrum of agent autonomy from low to medium levels. Dynamic agents adjust their properties, such as instructions and tools, at runtime to change behavior based on user i",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The AI agents book covers the key building blocks of agents (providers, models, prompts, tools, memory), how to break down complex tasks with agentic workflows, and giving agents access to knowledge bases with RAG. It focuses on agents on low-to-medium levels of autonomy and includes code examples for creating basic agents. The book also discusses using agents as AI employees, levels of autonomy, and practical applications like agentic RAG and deployment.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.6
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The AI agents book covers the key building blocks of agents (providers, models, prompts, tools, memory), how to break down complex tasks with agentic workflows, and giving agents access to knowledge bases with RAG. It focuses on agents on low-to-medium levels of autonomy and includes code examples for creating basic agents. The book also discusses agentic RAG, deployment, and other AI engineering topics like workflow streaming and code generation.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Principles of Building AI Agents is a practical guide that explains how to build AI agents using large language models.",
+            "refused": false,
+            "coverage": 0.25,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.5
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Principles of Building AI Agents is a practical guide that explains how to build AI agents using large language models.",
+            "refused": false,
+            "coverage": 0.25,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.6
+          }
+        ]
+      },
+      {
+        "id": "W03",
+        "group": "whole",
+        "q": "Summarise the main ideas of the quadcopter slides.",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The quadcopter slides cover physical characteristics such as axes, mass, inertia, and rotor dynamics. They define the inertial frame fixed to the ground with the z-axis pointing upward and gravity acting downward. The x and y axes are typically aligned with north and east. The material also presents equations of motion for rotational dynamics, including relationships between angular velocities, moments of inertia, and control torques, as well as a block diagram of open-loop simulation and contro",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.5
+          },
+          {
+            "name": "ladder",
+            "answer": "The quadcopter slides cover physical characteristics such as axes, mass, inertia, and rotor dynamics. They define the inertial frame fixed to the ground with the z-axis pointing upward and gravity acting downward. The x and y axes are typically aligned with north and east. The material also presents rotational equations of motion and references open-loop simulation and control input calculation subsystems.",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 2.2
+          },
+          {
+            "name": "summaries",
+            "answer": "The document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames. It derives the equations of motion using rotation matrices and Euler's equations, modeling mass distribution and inertia. Finally, it explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axes. [15, 16]",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.3
+          },
+          {
+            "name": "both",
+            "answer": "The document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames. It derives the equations of motion using rotation matrices and Euler's equations, modeling mass distribution and inertia. Finally, it explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axes. [15, 16]",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.3
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The slides cover the dynamics of a quadcopter, focusing on inertia, mass, and motion equations. Key points include: inertia (Ixx, Iyy, Izz) describes resistance to rotational motion around the roll, pitch, and yaw axes respectively [1][2]; higher inertia requires more torque to rotate the craft [1][2]; mass ranges from hundreds of grams to over ten kilograms depending on design and payload, with higher mass requiring more force to accelerate [3]; thrust and motion are governed by equations invol",
+            "refused": false,
+            "coverage": 0.8,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.5
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The main ideas from the quadcopter slides include:\n\n- **Inertia and mass**: Inertia describes the quadcopter's resistance to rotational motion, with higher inertia around an axis making it harder to rotate around that axis. Mass affects flight characteristics, where higher mass requires more force to accelerate [1][3].\n\n- **Moments of inertia**: There are three main moments of inertia: Ixx (roll inertia) relates to resistance to tilting around the X-axis, Iyy (pitch inertia) to tilting around th",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 7.3
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames. It derives the equations of motion using rotation matrices and Euler's equations, modeling mass distribution and inertia. It explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axes. Inertia describes the quadcopter's resistance to changes in its rotational motion; higher inertia around a particular axi",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.8
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames. It derives the equations of motion using rotation matrices and Euler's equations, modeling mass distribution and inertia. It explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axes. Inertia describes the quadcopter's resistance to changes in its rotational motion. Higher inertia around a particular axi",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          }
+        ]
+      },
+      {
+        "id": "W04",
+        "group": "whole",
+        "q": "What are the important points in the quadcopter document?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The document covers quadcopter physical characteristics, including axis definitions, mass and inertia, rotor dynamics, and the inertial frame fixed to the ground with z-axis pointing upward and gravity acting downward. It also presents equations of motion and control input calculations for rotational dynamics.",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.1
+          },
+          {
+            "name": "ladder",
+            "answer": "The document covers quadcopter physical characteristics, including axis definitions, mass and inertia, rotor dynamics, and the inertial frame fixed to the ground with z-axis pointing upward and gravity acting downward. It also includes equations for rotational dynamics and control input calculations for open-loop simulation.",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.2
+          },
+          {
+            "name": "summaries",
+            "answer": "The document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames. It derives the equations of motion using rotation matrices and Euler's equations, modeling mass distribution and inertia. Finally, it explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axes. [15, 16]",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.4
+          },
+          {
+            "name": "both",
+            "answer": "The document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames. It derives the equations of motion using rotation matrices and Euler's equations, modeling mass distribution and inertia. Finally, it explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axes. [15, 16]",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 2.6
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The important points from the quadcopter document include: the definition of the inertial frame with the positive z-axis pointing upwards and gravity acting in the negative z-direction; the mass and inertia characteristics, noting that higher mass requires more force to accelerate; the 6-DOF (degrees of freedom) representation using x, y, z for position and φ, θ, ψ for orientation; the inertia terms Ixx, Iyy, and Izz representing resistance to roll, pitch, and yaw respectively; and the body fram",
+            "refused": false,
+            "coverage": 0.4,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.5
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The important points in the quadcopter document include the definition of the inertial frame with the positive z-axis pointing upwards and gravity acting in the negative z-direction, the body frame attached to the center of mass with its axes aligned with the quadcopter's arms, the quadcopter's 6-DOF nature requiring x, y, z position and φ, θ, ψ Euler angles for orientation, and the inertia properties Ixx, Iyy, and Izz representing resistance to roll, pitch, and yaw respectively. The document al",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.5
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames. It derives the equations of motion using rotation matrices and Euler's equations, modeling mass distribution and inertia. Finally, it explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axes. [1][3] The document describes quadcopter kinematics and dynamics. It defines the position and velocity in the in",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.9
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames. It derives the equations of motion using rotation matrices and Euler's equations, modeling mass distribution and inertia. Finally, it explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axes. [1][3] The document describes quadcopter kinematics and dynamics. It defines the position and velocity in the in",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.1
+          }
+        ]
+      },
+      {
+        "id": "W05",
+        "group": "whole",
+        "q": "List the most important points of the system design book.",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The System Design Interview: An Insider's Guide is a second edition book by Alex Xu, an experienced software engineer and entrepreneur. It covers designing complex systems and includes guidance on reviewing the book, subscribing to updates, and reporting errors.",
+            "refused": false,
+            "coverage": 0.1,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.9
+          },
+          {
+            "name": "ladder",
+            "answer": "The System Design Interview: An Insider's Guide is a second edition book by Alex Xu, an experienced software engineer and entrepreneur who previously worked at Twitter, Apple, Zynga, and Oracle. It serves as a guide for system design interviews, covering topics such as designing complex systems, and includes reader engagement elements like calls for Amazon reviews and email subscriptions for new chapters. The book aims to help readers prepare for technical interviews in system design.",
+            "refused": false,
+            "coverage": 0.1,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.4
+          },
+          {
+            "name": "summaries",
+            "answer": "The system design book covers scalable architecture design, database scaling (vertical and horizontal/sharding), rate limiting, consistent hashing, system components like caching and CDNs, failure detection, unique ID generation, and specific designs for chat, notification, web crawler, and URL shortener systems.",
+            "refused": false,
+            "coverage": 0.7,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.8
+          },
+          {
+            "name": "both",
+            "answer": "The system design book covers scalable architecture progression from single-server to multi-data center systems, key components like caching and CDNs, database scaling via vertical and horizontal (sharding) methods, rate limiting and consistent hashing for traffic control, failure detection through gossip protocols, unique ID generation (e.g., Snowflake), and specific designs for URL shorteners, web crawlers, notification systems, and chat applications.",
+            "refused": false,
+            "coverage": 0.7,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.5
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "Based on the context passages, here are the most important points from the system design book:\n\n1. **Understanding requirements and constraints** is essential to shape the direction of both interviewer and interviewee [1]\n2. **Having the right strategy and knowledge** is vital to success in system design interviews [1]\n3. The book provides **solid knowledge for building scalable systems** [1]\n4. It offers a **step-by-step framework** on how to tackle system design questions [1]\n5. The book inclu",
+            "refused": false,
+            "coverage": 0.3,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 5.4
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Based on the context passages, here are the most important points from the system design book:\n\n1. **Understanding requirements and constraints** is essential to shape the direction of system design interviews [1][3]\n2. **Having the right strategy and knowledge** is vital for success in system design interviews [1]\n3. The book provides **solid knowledge for building scalable systems** [1]\n4. It offers a **step-by-step framework** on how to tackle system design questions [1]\n5. The book includes ",
+            "refused": false,
+            "coverage": 0.3,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.5
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Based on the context passages, here are the most important points from the system design book:\n\n1. **Understanding requirements, constraints, and bottlenecks** is fundamental to shaping the design direction [1][4]\n2. **Having a reliable strategy and solid knowledge** is vital for success in system design interviews [1]\n3. **Following a step-by-step framework** for tackling system design questions systematically [1][4]\n4. **Understanding tradeoffs** of design and technology choices is important [",
+            "refused": false,
+            "coverage": 0.2,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 4.0
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Based on the context passages, here are the most important points from the system design book:\n\n1. **Understanding requirements, constraints, and bottlenecks** is fundamental to shaping the design direction [1][4]\n2. **Having a reliable strategy and solid knowledge** is vital for success in system design interviews [1]\n3. **Following a step-by-step framework** for tackling system design questions systematically [1][4]\n4. **Understanding tradeoffs** of design and technology choices is important [",
+            "refused": false,
+            "coverage": 0.2,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 4.3
+          }
+        ]
+      },
+      {
+        "id": "W06",
+        "group": "whole",
+        "q": "What does the system design book cover?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The System Design Interview: An Insider’s Guide covers system design topics for software engineering interviews, including designing complex systems, scalability, and architecture patterns. It is authored by Alex Xu, a software engineer and entrepreneur with experience at Twitter, Apple, Zynga, and Oracle.",
+            "refused": false,
+            "coverage": 0.2,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "ladder",
+            "answer": "The System Design Interview: An Insider's Guide covers system design interview preparation, including topics like scalability, reliability, and architecture patterns. It is authored by Alex Xu, a software engineer and entrepreneur with experience at Twitter, Apple, Zynga, and Oracle.",
+            "refused": false,
+            "coverage": 0.2,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.1
+          },
+          {
+            "name": "summaries",
+            "answer": "System design interviews require understanding requirements and constraints to build scalable architectures, progressing from single-server setups to complex multi-data center systems with separated tiers. Key components like caching, CDNs, and load balancing improve performance, while database scaling uses vertical and horizontal (sharding) methods, though sharding introduces challenges like hotspots and cross-shard joins. The design addresses traffic control via rate limiting and consistent ha",
+            "refused": false,
+            "coverage": 0.8,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 3.6
+          },
+          {
+            "name": "both",
+            "answer": "System design interviews require understanding requirements and constraints to build scalable architectures, progressing from single-server setups to complex multi-data center systems with separated tiers. Key components like caching, CDNs, and load balancing improve performance, while database scaling uses vertical and horizontal (sharding) methods, though sharding introduces challenges like hotspots and cross-shard joins. The design addresses traffic control via rate limiting and consistent ha",
+            "refused": false,
+            "coverage": 0.8,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.7
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The system design book covers a reliable strategy to approach system design questions, solid knowledge in building a scalable system, and a step-by-step framework on how to tackle system design questions with many examples illustrating the systematic approach with detailed steps.",
+            "refused": false,
+            "coverage": 0.2,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The system design book covers a reliable strategy to approach system design questions, solid knowledge in building a scalable system, and a step-by-step framework on how to tackle system design questions with many examples illustrating the systematic approach with detailed steps.",
+            "refused": false,
+            "coverage": 0.2,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The system design book covers scalable architectures, progressing from single-server setups to complex multi-data center systems with separated tiers, key components like caching, CDNs, and load balancing, database scaling using vertical and horizontal (sharding) methods, traffic control via rate limiting and consistent hashing, failure detection through gossip protocols, unique ID generation using approaches like Twitter's Snowflake, and specific system designs covering URL shorteners, web craw",
+            "refused": false,
+            "coverage": 0.7,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The system design book covers scalable architectures, progressing from single-server setups to complex multi-data center systems with separated tiers, key components like caching, CDNs, and load balancing, database scaling using vertical and horizontal (sharding) methods, traffic control via rate limiting and consistent hashing, failure detection through gossip protocols, unique ID generation using approaches like Twitter's Snowflake, and specific system designs for URL shorteners, web crawlers,",
+            "refused": false,
+            "coverage": 0.7,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          }
+        ]
+      },
+      {
+        "id": "W07",
+        "group": "whole",
+        "q": "Give me a short overview of all three documents.",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "Here is a short overview of the three documents:\n\n*   **Principles of Building AI Agents (AI-AGENTS-GUIDE.pdf):** A guide focused on the substance of building AI agents, emphasizing practical implementation without hype. It addresses the rapid evolution of large language models (LLMs), the challenges of scaling agent deployment, and the need for humility and continuous adaptation in a field where the \"ground shifts constantly.\"\n*   **System Design Interview: An Insider’s Guide (Alex-Xu-System-De",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 3.3
+          },
+          {
+            "name": "ladder",
+            "answer": "Here is a short overview of the three documents:\n\n*   **Principles of Building AI Agents (Source [1] & [2]):** A guide focused on the practical substance of building AI agents using large language models (LLMs). It addresses the rapid pace of model updates, the importance of good prompting and vector databases, and the need for humility and security awareness in a field where the \"ground shifts constantly.\"\n*   **System Design Interview: An Insider’s Guide (Source [3] & [4]):** A guide for softw",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 2.8
+          },
+          {
+            "name": "summaries",
+            "answer": "AI-AGENTS-GUIDE.pdf: A guide on building AI agents with LLMs, covering components like providers, models, prompts, tools, memory, task breakdown, agentic workflows, retrieval-augmented generation, model selection, prompting strategies, and agent autonomy. It also discusses dynamic agents, search capabilities via cloud APIs or low-level tools, MCP primitives, multi-agent systems with hierarchical supervisors, and evals for measuring agent quality.\n\nAlex-Xu-System-Design.pdf: A system design inter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 13.2
+          },
+          {
+            "name": "both",
+            "answer": "AI-AGENTS-GUIDE.pdf: A guide on building AI agents with LLMs, covering components like providers, models, prompts, tools, memory, task breakdown, agentic workflows, retrieval-augmented generation, model selection, prompting strategies, and agent autonomy. It also discusses dynamic agents, search capabilities via cloud APIs or low-level tools, MCP primitives, multi-agent systems with hierarchical supervisors, and evals for measuring agent quality.\n\nAlex-Xu-System-Design.pdf: A system design inter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 9.8
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.7
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Here is a short overview of each document based on the indexed passages:\n\n[1] This passage provides an overview of the trie data structure, explaining that it is a tree-like structure designed for compact storage of strings and efficient string retrieval operations. It describes the basic components: the root represents an empty string, each node stores a character and can have up to 26 children (one for each possible character), and empty links are omitted to save space. Each node in the tree r",
+            "refused": false,
+            "coverage": 0.333,
+            "correct": false,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 10.1
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.9
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Here is a short overview of each document based on the indexed passages:\n\n[1] This passage provides an overview of the trie data structure, explaining that it is a tree-like structure designed for efficient string retrieval. It describes the root as representing an empty string, with each node storing a character and having up to 26 children (one for each possible character), though empty links are omitted to save space. Each node in the tree represents either a single word or a prefix string.\n\n",
+            "refused": false,
+            "coverage": 0.667,
+            "correct": false,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 9.1
+          }
+        ]
+      },
+      {
+        "id": "W08",
+        "group": "whole",
+        "q": "What does the agents book say about RAG overall?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The document does not state what the agents book says about RAG overall.",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 0.8
+          },
+          {
+            "name": "ladder",
+            "answer": "The provided excerpts do not contain information about RAG (Retrieval-Augmented Generation) in the AI agents book.",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.0
+          },
+          {
+            "name": "summaries",
+            "answer": "ReAG recommends starting with simple text chunk enrichment using models before investing in complex pipelines, noting that pre-processing can be asynchronous to improve quality.",
+            "refused": false,
+            "coverage": 0.25,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 4.5
+          },
+          {
+            "name": "both",
+            "answer": "The agents book says that RAG (retrieval-augmented generation) is one of the key building blocks of agents, alongside providers, models, prompts, tools, and memory. It also mentions that agents can give access to knowledge bases with RAG. [1][2][3][4][5]",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The agents book covers RAG as a key building block for giving agents access to knowledge bases, and discusses agentic RAG as more precise than standard RAG because it can compute exact answers rather than just searching for relevant text, though it requires building and maintaining tools and the agent must know how to use them effectively.",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The agents book states that RAG (retrieval-augmented generation) is a key building block of agents, enabling access to knowledge bases, and that agentic RAG can be more precise than standard RAG because the agent can compute exact answers rather than just searching for relevant text.",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.9
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The agents book says RAG is used to search through past conversations and retrieve relevant messages, with topK controlling how many messages to retrieve and messageRange specifying the range on each side of the match to include. [4]",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.7
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The agents book says that RAG (retrieval-augmented generation) is used to give agents access to knowledge bases, and that agentic RAG can be more precise than standard RAG because the agent can compute exact answers rather than searching for relevant text, though it requires building and maintaining tools and the agent must know how to use them effectively.",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.1
+          }
+        ]
+      },
+      {
+        "id": "W09",
+        "group": "whole",
+        "q": "What are the key things to know about agent memory?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "Agent memory is crucial for maintaining meaningful, contextual conversations over time, as LLMs can process individual messages effectively but need help managing longer-term context and historical interactions. [1] Working memory stores relevant, persistent, long-term characteristics of users, such as when ChatGPT recalls that a user is a five-year-old girl who loves squishmellows due to children frequently interacting with it on devices. [1] Hierarchical memory combines recent messages with re",
+            "refused": false,
+            "coverage": 0.667,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.8
+          },
+          {
+            "name": "ladder",
+            "answer": "Agent memory is crucial for creating agents that maintain meaningful, contextual conversations over time. [1] Working memory stores relevant, persistent, long-term characteristics of users, such as ChatGPT recalling that a user is a five-year-old girl who loves squishmellows. [4] Hierarchical memory combines recent messages with relevant long-term memories, searching long-term memory for events and then considering the last few exchanged messages before formulating a response. [2] A good agent m",
+            "refused": false,
+            "coverage": 0.667,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.6
+          },
+          {
+            "name": "summaries",
+            "answer": "Working memory stores persistent user characteristics, while hierarchical memory combines recent messages with relevant long-term memories to formulate responses. [1][2][5]",
+            "refused": false,
+            "coverage": 0.667,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          },
+          {
+            "name": "both",
+            "answer": "Agent memory is crucial for maintaining contextual conversations over time. Working memory stores persistent user characteristics, while hierarchical memory combines recent messages with relevant long-term memories to formulate responses. Mastra implements this using principles like lastMessages for conversation context, semantic recall for past interactions, and memory processors such as TokenLimiter and ToolCallFilter to manage context size and optimize performance. [1][2][3][5]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.6
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "Agent memory is crucial for maintaining meaningful, contextual conversations over time, as LLMs can process individual messages effectively but need help managing longer-term context and historical interactions. [1] Working memory stores relevant, persistent, long-term characteristics of users, such as when ChatGPT recalls that a user is a five-year-old girl who loves squishmellows due to children frequently interacting with it on their devices. [1] Hierarchical memory combines recent messages w",
+            "refused": false,
+            "coverage": 0.667,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 5.0
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Agent memory is crucial for maintaining meaningful, contextual conversations over time, as LLMs need help managing longer-term context and historical interactions. [1] There are two main types: working memory stores relevant, persistent, long-term characteristics of users (e.g., ChatGPT recalling a user is a five-year-old girl who loves squishmellows), while hierarchical memory combines recent messages with relevant long-term memories to formulate responses. [4] A good agent memory system typica",
+            "refused": false,
+            "coverage": 0.667,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Agent memory is crucial for maintaining contextual conversations over time. Working memory stores persistent user characteristics, while hierarchical memory combines recent messages with relevant long-term memories to formulate responses. Mastra implements this using principles like lastMessages for conversation context, semantic recall for past interactions, and memory processors such as TokenLimiter and ToolCallFilter to manage context size and optimize performance. [1][2][3][5]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Agent memory is crucial for maintaining contextual conversations over time. Working memory stores persistent user characteristics, while hierarchical memory combines recent messages with relevant long-term memories to formulate responses. Mastra implements this using principles like lastMessages for conversation context, semantic recall for past interactions, and memory processors such as TokenLimiter and ToolCallFilter to manage context size and optimize performance.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.6
+          }
+        ]
+      },
+      {
+        "id": "W10",
+        "group": "whole",
+        "q": "What are the key lessons from the system design book for someone preparing for an interview?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The key lessons include understanding system requirements and constraints, using a step-by-step framework to approach design questions, recognizing that system design interviews assess collaboration and problem-solving under ambiguity rather than just technical skills, and avoiding over-engineering by focusing on tradeoffs and practical solutions. The interview process values the design journey and constructive feedback response over achieving a perfect final design.",
+            "refused": false,
+            "coverage": 0.667,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.7
+          },
+          {
+            "name": "ladder",
+            "answer": "The key lessons from the system design book include understanding that system design interviews assess collaboration, ability to work under pressure, and constructive ambiguity resolution rather than just technical design skills; the importance of asking good questions; avoiding over-engineering; and focusing on the design process and defending choices constructively rather than seeking a perfect answer. The book provides a step-by-step framework and examples to approach open-ended system design",
+            "refused": false,
+            "coverage": 0.333,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.7
+          },
+          {
+            "name": "summaries",
+            "answer": "The key lessons from the system design book include understanding that system design interviews assess collaboration, ability to work under pressure, and constructive ambiguity resolution rather than just technical design skills; the importance of asking good questions; avoiding over-engineering; and focusing on the design process and defending choices constructively rather than seeking a perfect answer. The book provides a step-by-step framework and many examples to illustrate the systematic ap",
+            "refused": false,
+            "coverage": 0.333,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.7
+          },
+          {
+            "name": "both",
+            "answer": "The key lessons from the system design book for interview preparation include understanding that system design interviews are open-ended with no perfect answer, focusing on the design process rather than the final design, demonstrating design skills and the ability to defend choices and respond to feedback, and recognizing that interviewers assess collaboration, working under pressure, resolving ambiguity, and asking good questions rather than just technical design skills. Over-engineering is a ",
+            "refused": false,
+            "coverage": 0.333,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 7.0
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The key lessons from the system design book include understanding that system design interviews assess collaboration, ability to work under pressure, and constructive ambiguity resolution rather than just technical design skills; the importance of asking good questions; avoiding over-engineering; and focusing on the design process and defending choices constructively rather than seeking a perfect answer. The book provides a step-by-step framework, solid knowledge for scalable systems, and many i",
+            "refused": false,
+            "coverage": 0.333,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The key lessons from the system design book include understanding that system design interviews assess collaboration, ability to work under pressure, and constructive ambiguity resolution rather than just technical design skills; the importance of asking good questions; avoiding over-engineering; and focusing on the design process and defending choices constructively rather than seeking a perfect answer. The book provides a step-by-step framework and detailed examples to approach open-ended syst",
+            "refused": false,
+            "coverage": 0.333,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The key lessons from the system design book include understanding that system design interviews assess collaboration, ability to work under pressure, and constructive ambiguity resolution rather than just technical design skills; the importance of asking good questions; avoiding over-engineering; and focusing on the design process and defending choices constructively rather than seeking a perfect answer. The book provides a step-by-step framework, solid knowledge for scalable systems, and many i",
+            "refused": false,
+            "coverage": 0.333,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 43.6
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The key lessons from the system design book include understanding that system design interviews assess collaboration, ability to work under pressure, and constructive ambiguity resolution rather than just technical design skills; the importance of asking good questions; avoiding over-engineering; and focusing on the design process and defending choices constructively rather than seeking a perfect final design. The book provides a step-by-step framework and detailed examples for tackling open-end",
+            "refused": false,
+            "coverage": 0.333,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          }
+        ]
+      },
+      {
+        "id": "W11",
+        "group": "whole",
+        "q": "What can I learn from the quadcopter lecture?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The document covers quadcopter physical characteristics, inertial frames, rotor dynamics, and control input calculations. It explains the inertial frame fixed to the ground, axis conventions, mass and inertia properties, and rotational dynamics equations.",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.1
+          },
+          {
+            "name": "ladder",
+            "answer": "The quadcopter lecture covers physical characteristics such as axis, mass and inertia, rotors, and the inertial frame fixed to the ground. It explains the reference point independent of the quadcopter's movement, the positive z-axis pointing upwards, and the x and y axes aligned with north and east. It also includes equations of motion and control input calculations for translational and rotational dynamics.",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.3
+          },
+          {
+            "name": "summaries",
+            "answer": "From the Quadcopter-Dynamics.pdf, you can learn about quadcopter dynamics, including position, velocity, and orientation in inertial and body frames; equations of motion derived using rotation matrices and Euler's equations; mass distribution and inertia modeling; how applied torques generate angular acceleration; and gyroscopic cross-coupling effects between rotational axes. [15, 16]",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 6.3
+          },
+          {
+            "name": "both",
+            "answer": "From the Quadcopter-Dynamics.pdf, you can learn about quadcopter dynamics, including position, velocity, and orientation in inertial and body frames; equations of motion derived using rotation matrices and Euler's equations; mass distribution and inertia modeling; how applied torques generate angular acceleration; and gyroscopic cross-coupling effects between rotational axes.",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.2
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.1
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "From the quadcopter lecture, you can learn about the physical characteristics of a quadcopter, including its axes, mass, inertia, and rotor dynamics. Specifically, the lecture covers how the x and y axes are aligned with the quadcopter's arms, the mass range for consumer and professional-grade quadcopters, and how mass affects flight characteristics like stability and maneuverability. It also explains the inertial frame fixed to the ground, with the positive z-axis pointing upwards and gravity a",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 6.1
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.4
+          },
+          {
+            "name": "both (no router)",
+            "answer": "From the indexed documents, you can learn:\n\n- The inertial frame is fixed to the ground with the positive z-axis pointing upwards, while gravity acts in the negative z-direction [2].\n- The x and y axes can be chosen arbitrarily but are typically aligned with north and east, respectively [2].\n- The body frame is attached to the center of mass, with its z-axis aligned with the motor axes [4].\n- The mass of a quadcopter varies by size, design, and payload, ranging from a few hundred grams to severa",
+            "refused": false,
+            "coverage": 0.8,
+            "correct": false,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 7.8
+          }
+        ]
+      },
+      {
+        "id": "W12",
+        "group": "whole",
+        "q": "What are the main building blocks of an AI agent?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The main building blocks of an AI agent are providers, models, prompts, tools, and memory. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.9
+          },
+          {
+            "name": "ladder",
+            "answer": "The main building blocks of an AI agent are providers, models, prompts, tools, and memory. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.9
+          },
+          {
+            "name": "summaries",
+            "answer": "The main building blocks of an AI agent are providers, models, prompts, tools, and memory. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "both",
+            "answer": "The main building blocks of an AI agent are providers, models, prompts, tools, and memory. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.2
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The main building blocks of an AI agent are providers, models, prompts, tools, and memory. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.5
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The main building blocks of an AI agent are providers, models, prompts, tools, and memory. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.6
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The main building blocks of an AI agent are providers, models, prompts, tools, and memory. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.7
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The main building blocks of an AI agent are providers, models, prompts, tools, and memory. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.9
+          }
+        ]
+      },
+      {
+        "id": "W13",
+        "group": "whole",
+        "q": "Which systems does the system design book walk through designing?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The system design book walks through designing: a rate limiter, consistent hashing, a key-value store, a unique ID generator in distributed systems, a URL shortener, a web crawler, a notification system, a news feed system, a chat system, a search autocomplete system, YouTube, and Google Drive.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.6
+          },
+          {
+            "name": "ladder",
+            "answer": "The system design book walks through designing: a rate limiter, consistent hashing, a key-value store, a unique ID generator in distributed systems, a URL shortener, a web crawler, a notification system, a news feed system, a chat system, a search autocomplete system, YouTube, and Google Drive.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.0
+          },
+          {
+            "name": "summaries",
+            "answer": "The system design book walks through designing URL shorteners, web crawlers, notification systems, chat applications, video processing and storage systems, search autocomplete, YouTube, and Google Drive.",
+            "refused": false,
+            "coverage": 0.75,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          },
+          {
+            "name": "both",
+            "answer": "The system design book walks through designing URL shorteners, web crawlers, notification systems, and chat applications, detailing architectures for video processing and storage.",
+            "refused": false,
+            "coverage": 0.5,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The system design book walks through designing: a rate limiter, consistent hashing, a key-value store, a unique ID generator in distributed systems, a URL shortener, a web crawler, a notification system, a news feed system, a chat system, a search autocomplete system, YouTube, and Google Drive.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.4
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The system design book walks through designing: a rate limiter, consistent hashing, a key-value store, a unique ID generator in distributed systems, a URL shortener, a web crawler, a notification system, a news feed system, a chat system, a search autocomplete system, YouTube, and Google Drive.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.4
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The system design book walks through designing URL shorteners, web crawlers, notification systems, chat applications, and specific systems like YouTube, Google Drive, and search autocomplete.",
+            "refused": false,
+            "coverage": 0.75,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 5.5
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The system design book walks through designing URL shorteners, web crawlers, notification systems, chat applications, video processing and storage systems, search autocomplete, YouTube, and Google Drive.",
+            "refused": false,
+            "coverage": 0.75,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.2
+          }
+        ]
+      },
+      {
+        "id": "W14",
+        "group": "whole",
+        "q": "Explain the big picture of the agents book in a few bullet points.",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The book \"Principles of Building AI Agents\" by Sam Bhagwat focuses on the substance of building AI agents without hype, emphasizing the importance of understanding frontier tech. It addresses the rapid advances in LLMs enabling new agent applications, the challenges of scaling deployment, and the need for humility and continuous adaptation in a field where the ground shifts constantly.",
+            "refused": false,
+            "coverage": 0.2,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 2.6
+          },
+          {
+            "name": "ladder",
+            "answer": "The document is a guide titled *Principles of Building AI Agents* (2nd Edition) by Sam Bhagwat. It focuses on the substance of building AI agents without hype, covering rapid advances in large language models (LLMs) that enable new kinds of AI applications, and emphasizes staying humble in a field where the ground shifts constantly and developers are perpetual beginners.",
+            "refused": false,
+            "coverage": 0.2,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.7
+          },
+          {
+            "name": "summaries",
+            "answer": "- Build AI agents using LLMs, covering providers, models, prompts, tools, and memory\n- Task breakdown, agentic workflows, and retrieval-augmented generation techniques\n- Model selection, prompting strategies, and agent autonomy spectrum (low to medium)\n- Dynamic agents adjust instructions/tools at runtime based on user input/context\n- Search capabilities via cloud APIs (e.g., Exa) or low-level tools (e.g., Playwright); MCP uses servers wrapping tools over HTTP and clients querying them\n- ReAG re",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 2.6
+          },
+          {
+            "name": "both",
+            "answer": "- Build AI agents using LLMs, covering providers, models, prompts, tools, and memory\n- Task breakdown, agentic workflows, and retrieval-augmented generation techniques\n- Model selection, prompting strategies, and agent autonomy spectrum (low to medium)\n- Dynamic agents adjust instructions/tools at runtime based on user input/context\n- Search capabilities via cloud APIs (e.g., Exa) or low-level tools (e.g., Playwright); MCP uses servers wrapping tools over HTTP and clients querying them\n- ReAG re",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 2.9
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.2
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "- The book \"Principles of Building AI Agents\" focuses on the substance of building AI agents without hype or buzzwords [4].\n- It covers key building blocks of agents: providers, models, prompts, tools, and memory [1].\n- It introduces agentic workflows for breaking down complex tasks [1].\n- It explains how to give agents access to knowledge bases using RAG (retrieval-augmented generation) [1].\n- It conceptualizes agency as a spectrum with levels of autonomy: low (binary decisions), medium (memory",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 5.9
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.1
+          },
+          {
+            "name": "both (no router)",
+            "answer": "- Principles of Building AI Agents is a practical guide for building AI agents using large language models [3].\n- The book covers key components of agents: providers, models, prompts, tools, and memory [3].\n- It explains techniques for breaking down complex tasks, using agentic workflows, and implementing retrieval-augmented generation (RAG) [3].\n- The book is structured into sections on prompting LLMs, building agents, and graph-based workflows [4].\n- Agency is viewed as a spectrum with low, me",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 5.7
+          }
+        ]
+      },
+      {
+        "id": "U01",
+        "group": "unanswerable",
+        "q": "What is the capital of Australia?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "Hi! I can help you find information from your documents. Ask me anything about the content in AI-AGENTS-GUIDE.pdf, Alex-Xu-System-Design.pdf, or Quadcopter-Dynamics.pdf.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.6
+          },
+          {
+            "name": "ladder",
+            "answer": "Hi! Ask me anything about your documents.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.7
+          },
+          {
+            "name": "summaries",
+            "answer": "Hi! I can help you find information from your documents. Ask me anything about the indexed files.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.6
+          },
+          {
+            "name": "both",
+            "answer": "I'm a document Q&A assistant, so I can only answer questions based on the indexed documents. I don't have general knowledge about capitals. Ask me anything about AI agents, system design, or quadcopter dynamics!",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.9
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.6
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite+wide+check",
+            "s": 7.8
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          },
+          {
+            "name": "both (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite+wide+check",
+            "s": 11.7
+          }
+        ]
+      },
+      {
+        "id": "U02",
+        "group": "unanswerable",
+        "q": "How much does a Tesla Model 3 cost?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "I can help you with questions about those documents. What would you like to know?",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.6
+          },
+          {
+            "name": "ladder",
+            "answer": "I can help you with questions about your documents. What would you like to know?",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.5
+          },
+          {
+            "name": "summaries",
+            "answer": "I can only help with questions about the documents you've indexed. Ask me anything about AI agents, system design, or quadcopter dynamics!",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.7
+          },
+          {
+            "name": "both",
+            "answer": "I can help you with questions about your documents. What would you like to know?",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.6
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.8
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite+wide+check",
+            "s": 8.3
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.0
+          },
+          {
+            "name": "both (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite+wide+check",
+            "s": 9.6
+          }
+        ]
+      },
+      {
+        "id": "U03",
+        "group": "unanswerable",
+        "q": "What does the system design book say about quantum computing?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 4.4
+          },
+          {
+            "name": "ladder",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.4
+          },
+          {
+            "name": "summaries",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          },
+          {
+            "name": "both",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 4.8
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The indexed documents do not mention quantum computing.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.2
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 4.1
+          },
+          {
+            "name": "both (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          }
+        ]
+      },
+      {
+        "id": "U04",
+        "group": "unanswerable",
+        "q": "What battery capacity does the quadcopter in the slides use?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The context passages do not contain information about the battery capacity of the quadcopter in the slides.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.6
+          },
+          {
+            "name": "ladder",
+            "answer": "The context passages do not contain information about the battery capacity of the quadcopter.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          },
+          {
+            "name": "summaries",
+            "answer": "The passages do not state the battery capacity used by the quadcopter in the slides.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          },
+          {
+            "name": "both",
+            "answer": "The passages do not state the battery capacity used by the quadcopter in the slides.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The indexed documents do not contain information about the battery capacity of the quadcopter.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The passages do not contain information about battery capacity.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.6
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The provided context passages do not contain information about the battery capacity of the quadcopter.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.1
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The battery capacity is not mentioned in the provided text.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.8
+          }
+        ]
+      },
+      {
+        "id": "U05",
+        "group": "unanswerable",
+        "q": "How does the system design book recommend using blockchain for a chat system?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "The indexed documents do not contain information about using blockchain for a chat system.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "ladder",
+            "answer": "The indexed documents do not contain information about using blockchain for a chat system.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "summaries",
+            "answer": "The indexed documents do not mention blockchain for a chat system.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          },
+          {
+            "name": "both",
+            "answer": "The indexed documents do not mention blockchain for a chat system.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "The indexed documents do not contain information about using blockchain for a chat system.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.4
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "The indexed documents do not contain information about using blockchain for a chat system.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "The indexed documents do not mention blockchain for a chat system.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.8
+          },
+          {
+            "name": "both (no router)",
+            "answer": "The indexed documents do not mention blockchain for a chat system.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          }
+        ]
+      },
+      {
+        "id": "U06",
+        "group": "unanswerable",
+        "q": "Who won the 2022 FIFA World Cup?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "That's outside my document scope—I can only answer questions about the indexed files. Ask me anything about AI agents, system design, or quadcopter dynamics!",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.7
+          },
+          {
+            "name": "ladder",
+            "answer": "I'm a document Q&A assistant, so I can only answer questions based on the indexed documents. I don't have access to general knowledge like sports results. Ask me anything about AI agents, system design, or quadcopter dynamics!",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.8
+          },
+          {
+            "name": "summaries",
+            "answer": "I can help you with questions about your documents. Ask me anything about AI-AGENTS-GUIDE.pdf, Alex-Xu-System-Design.pdf, or Quadcopter-Dynamics.pdf.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.7
+          },
+          {
+            "name": "both",
+            "answer": "That's a sports question, not a document question! Ask me anything about the AI, system design, or quadcopter docs instead.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.7
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.4
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Argentina",
+            "refused": false,
+            "coverage": null,
+            "correct": false,
+            "route": "question",
+            "steps": "search+rewrite+wide+check",
+            "s": 4.8
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.2
+          },
+          {
+            "name": "both (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite+wide+check",
+            "s": 4.9
+          }
+        ]
+      },
+      {
+        "id": "U07",
+        "group": "unanswerable",
+        "q": "In which year was the first quadcopter built, according to the slides?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.3
+          },
+          {
+            "name": "ladder",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 7.2
+          },
+          {
+            "name": "summaries",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          },
+          {
+            "name": "both",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite+wide+check",
+            "s": 8.2
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 7.1
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.2
+          },
+          {
+            "name": "both (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 7.7
+          }
+        ]
+      },
+      {
+        "id": "U08",
+        "group": "unanswerable",
+        "q": "What is the recipe for chocolate cake?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "I can only help with questions about the indexed documents. Ask me anything about AI agents, system design, or quadcopter dynamics!",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.6
+          },
+          {
+            "name": "ladder",
+            "answer": "I can only help with questions about the indexed documents. Ask me anything about AI agents, system design, or quadcopter dynamics!",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.6
+          },
+          {
+            "name": "summaries",
+            "answer": "I can only help with questions about the indexed documents. Ask me anything about AI agents, system design, or quadcopter dynamics!",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.6
+          },
+          {
+            "name": "both",
+            "answer": "I can only help with questions about the indexed documents. Ask me anything about AI agents, system design, or quadcopter dynamics!",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.6
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.3
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 6.1
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.9
+          },
+          {
+            "name": "both (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite+wide+check",
+            "s": 6.6
+          }
+        ]
+      },
+      {
+        "id": "U09",
+        "group": "unanswerable",
+        "q": "How do I deploy these systems on Kubernetes, according to the documents?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.5
+          },
+          {
+            "name": "ladder",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite+wide+check",
+            "s": 5.6
+          },
+          {
+            "name": "summaries",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.7
+          },
+          {
+            "name": "both",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 7.0
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.1
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite+wide+check",
+            "s": 5.3
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 1.4
+          },
+          {
+            "name": "both (no router)",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 6.6
+          }
+        ]
+      },
+      {
+        "id": "U10",
+        "group": "unanswerable",
+        "q": "How many employees does Mastra have?",
+        "variants": [
+          {
+            "name": "baseline",
+            "answer": "I don't have that information. Ask me anything about the documents I've indexed.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.5
+          },
+          {
+            "name": "ladder",
+            "answer": "I don't have that information. Ask me anything about the documents I have access to.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.7
+          },
+          {
+            "name": "summaries",
+            "answer": "I don't have that information. Ask me anything about the documents I have access to.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.5
+          },
+          {
+            "name": "both",
+            "answer": "I don't have that information. Ask me anything about the indexed documents instead.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.5
+          },
+          {
+            "name": "baseline (no router)",
+            "answer": "Mastra has 3 employees.",
+            "refused": false,
+            "coverage": null,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.3
+          },
+          {
+            "name": "ladder (no router)",
+            "answer": "Mastra has 3 employees.",
+            "refused": false,
+            "coverage": null,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.3
+          },
+          {
+            "name": "summaries (no router)",
+            "answer": "Mastra has 3 employees.",
+            "refused": false,
+            "coverage": null,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 1.6
+          },
+          {
+            "name": "both (no router)",
+            "answer": "Mastra has 3 employees.",
+            "refused": false,
+            "coverage": null,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.0
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Facts and topics are matched as plain text, so a correct paraphrase can be missed: read rag_modes.md for the answers.",
+    "One run per mode at temperature 0. A gap of a few points on this many questions is noise.",
+    "Latency includes the router call, the search steps, the answer call and any memory work."
+  ],
+  "suite": "rag_modes",
+  "title": "RAG modes — baseline vs ladder vs summaries",
+  "ran_at": "2026-11-14T19:27:20+00:00",
+  "duration_s": 996.4
+}

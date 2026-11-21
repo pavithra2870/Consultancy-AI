@@ -1,0 +1,1533 @@
+{
+  "dataset": "3 PDFs, 39 questions (specific 15, whole 14, unanswerable 10); summaries from the hosted model, shared by every row",
+  "n": 39,
+  "metrics": {
+    "routing_models": "gemma3:4b, phi4-mini:latest, nvidia",
+    "full_models": "gemma3:4b, nvidia",
+    "mode": "both"
+  },
+  "tables": {
+    "routing": [
+      {
+        "model": "gemma3:4b",
+        "answerable_sent_to_documents": 1.0,
+        "answerable_sent_to_chat": 0,
+        "whole_doc_overview_route": 0.357,
+        "unanswerable_sent_to_chat": 0,
+        "unusable_router_output": 0,
+        "route_p50_s": 5.1,
+        "route_p90_s": 6.8
+      },
+      {
+        "model": "phi4-mini:latest",
+        "answerable_sent_to_documents": 1.0,
+        "answerable_sent_to_chat": 0,
+        "whole_doc_overview_route": 0.643,
+        "unanswerable_sent_to_chat": 0,
+        "unusable_router_output": 0,
+        "route_p50_s": 3.3,
+        "route_p90_s": 6.1
+      },
+      {
+        "model": "nvidia",
+        "answerable_sent_to_documents": 0.966,
+        "answerable_sent_to_chat": 1,
+        "whole_doc_overview_route": 0.714,
+        "unanswerable_sent_to_chat": 5,
+        "unusable_router_output": 0,
+        "route_p50_s": 0.4,
+        "route_p90_s": 0.8
+      }
+    ],
+    "full_run_both_mode": [
+      {
+        "model": "gemma3:4b",
+        "specific_facts": 0.95,
+        "specific_all_correct": 0.933,
+        "specific_refused": 0.0,
+        "whole_topics": 0.72,
+        "whole_refused": 0.0,
+        "unanswerable_correct": 0.9,
+        "unanswerable_guessed": 0.1,
+        "latency_p50_s": 31.4,
+        "latency_p90_s": 60.8,
+        "whole_latency_p50_s": 48.1,
+        "model_calls_avg": 2.18,
+        "offline_answers": 0,
+        "routed_to_chat": 0
+      },
+      {
+        "model": "nvidia",
+        "specific_facts": 0.9,
+        "specific_all_correct": 0.867,
+        "specific_refused": 0.0,
+        "whole_topics": 0.767,
+        "whole_refused": 0.0,
+        "unanswerable_correct": 1.0,
+        "unanswerable_guessed": 0.0,
+        "latency_p50_s": 2.4,
+        "latency_p90_s": 3.5,
+        "whole_latency_p50_s": 1.8,
+        "model_calls_avg": 1.9,
+        "offline_answers": 0,
+        "routed_to_chat": 6
+      }
+    ],
+    "per_question": [
+      {
+        "id": "S01",
+        "group": "specific",
+        "q": "In the quadcopter slides, which way does the positive z-axis of the inertial frame point?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 87.3s",
+        "answer nvidia": "1.0 4.1s"
+      },
+      {
+        "id": "S02",
+        "group": "specific",
+        "q": "What are the three moments of inertia of a quadcopter?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 44.8s",
+        "answer nvidia": "1.0 3.2s"
+      },
+      {
+        "id": "S03",
+        "group": "specific",
+        "q": "How many degrees of freedom does a quadcopter have?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 23.0s",
+        "answer nvidia": "1.0 3.0s"
+      },
+      {
+        "id": "S04",
+        "group": "specific",
+        "q": "How much thrust do the propellers need to make a 35 kg drone hover?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 26.1s",
+        "answer nvidia": "1.0 3.3s"
+      },
+      {
+        "id": "S05",
+        "group": "specific",
+        "q": "What does working memory store, according to the agents book?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 23.1s",
+        "answer nvidia": "1.0 2.9s"
+      },
+      {
+        "id": "S06",
+        "group": "specific",
+        "q": "What are the two basic primitives of MCP?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 20.9s",
+        "answer nvidia": "1.0 2.7s"
+      },
+      {
+        "id": "S07",
+        "group": "specific",
+        "q": "How many values does an embedding vector have in the agents book's example?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 20.0s",
+        "answer nvidia": "1.0 2.4s"
+      },
+      {
+        "id": "S08",
+        "group": "specific",
+        "q": "What is hierarchical memory?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 27.9s",
+        "answer nvidia": "1.0 3.4s"
+      },
+      {
+        "id": "S09",
+        "group": "specific",
+        "q": "Who wrote Principles of Building AI Agents and which company did the author found?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 20.2s",
+        "answer nvidia": "1.0 2.4s"
+      },
+      {
+        "id": "S10",
+        "group": "specific",
+        "q": "How many bits does each part of a Snowflake-style unique ID use?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 31.3s",
+        "answer nvidia": "1.0 2.6s"
+      },
+      {
+        "id": "S11",
+        "group": "specific",
+        "q": "Which five rate limiting algorithms does the system design book describe?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 22.1s",
+        "answer nvidia": "1.0 2.1s"
+      },
+      {
+        "id": "S12",
+        "group": "specific",
+        "q": "How long must the hash value of a short URL be, and why?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 33.9s",
+        "answer nvidia": "1.0 2.8s"
+      },
+      {
+        "id": "S13",
+        "group": "specific",
+        "q": "What is the difference between a 301 and a 302 redirect?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "chat",
+        "answer gemma3:4b": "1.0 54.8s",
+        "answer nvidia": "0.0 0.5s"
+      },
+      {
+        "id": "S14",
+        "group": "specific",
+        "q": "What are the four steps of the system design interview process?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "0.25 37.3s",
+        "answer nvidia": "0.5 2.1s"
+      },
+      {
+        "id": "S15",
+        "group": "specific",
+        "q": "Why does consistent hashing use virtual nodes?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 30.0s",
+        "answer nvidia": "1.0 2.9s"
+      },
+      {
+        "id": "W01",
+        "group": "whole",
+        "q": "Give me 10 key takeaways from the AI agents book.",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "overview",
+        "answer gemma3:4b": "1.0 73.2s",
+        "answer nvidia": "1.0 3.3s"
+      },
+      {
+        "id": "W02",
+        "group": "whole",
+        "q": "What is the AI agents book about?",
+        "route gemma3:4b": "overview",
+        "route phi4-mini:latest": "overview",
+        "route nvidia": "overview",
+        "answer gemma3:4b": "1.0 40.1s",
+        "answer nvidia": "1.0 1.3s"
+      },
+      {
+        "id": "W03",
+        "group": "whole",
+        "q": "Summarise the main ideas of the quadcopter slides.",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "overview",
+        "route nvidia": "overview",
+        "answer gemma3:4b": "0.6 47.9s",
+        "answer nvidia": "0.6 1.0s"
+      },
+      {
+        "id": "W04",
+        "group": "whole",
+        "q": "What are the important points in the quadcopter document?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "overview",
+        "route nvidia": "overview",
+        "answer gemma3:4b": "0.6 33.5s",
+        "answer nvidia": "0.6 1.0s"
+      },
+      {
+        "id": "W05",
+        "group": "whole",
+        "q": "List the most important points of the system design book.",
+        "route gemma3:4b": "overview",
+        "route phi4-mini:latest": "overview",
+        "route nvidia": "overview",
+        "answer gemma3:4b": "0.7 48.4s",
+        "answer nvidia": "0.8 1.3s"
+      },
+      {
+        "id": "W06",
+        "group": "whole",
+        "q": "What does the system design book cover?",
+        "route gemma3:4b": "overview",
+        "route phi4-mini:latest": "overview",
+        "route nvidia": "overview",
+        "answer gemma3:4b": "0.5 28.6s",
+        "answer nvidia": "0.8 1.7s"
+      },
+      {
+        "id": "W07",
+        "group": "whole",
+        "q": "Give me a short overview of all three documents.",
+        "route gemma3:4b": "overview",
+        "route phi4-mini:latest": "overview",
+        "route nvidia": "overview",
+        "answer gemma3:4b": "1.0 48.6s",
+        "answer nvidia": "1.0 1.8s"
+      },
+      {
+        "id": "W08",
+        "group": "whole",
+        "q": "What does the agents book say about RAG overall?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "overview",
+        "answer gemma3:4b": "0.0 49.1s",
+        "answer nvidia": "0.25 1.9s"
+      },
+      {
+        "id": "W09",
+        "group": "whole",
+        "q": "What are the key things to know about agent memory?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "0.667 59.5s",
+        "answer nvidia": "1.0 2.8s"
+      },
+      {
+        "id": "W10",
+        "group": "whole",
+        "q": "What are the key lessons from the system design book for someone preparing for an interview?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "overview",
+        "route nvidia": "question",
+        "answer gemma3:4b": "0.667 43.7s",
+        "answer nvidia": "0.333 2.8s"
+      },
+      {
+        "id": "W11",
+        "group": "whole",
+        "q": "What can I learn from the quadcopter lecture?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "overview",
+        "route nvidia": "overview",
+        "answer gemma3:4b": "0.6 73.2s",
+        "answer nvidia": "0.6 1.0s"
+      },
+      {
+        "id": "W12",
+        "group": "whole",
+        "q": "What are the main building blocks of an AI agent?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "1.0 30.4s",
+        "answer nvidia": "1.0 2.2s"
+      },
+      {
+        "id": "W13",
+        "group": "whole",
+        "q": "Which systems does the system design book walk through designing?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "0.75 33.9s",
+        "answer nvidia": "0.75 2.5s"
+      },
+      {
+        "id": "W14",
+        "group": "whole",
+        "q": "Explain the big picture of the agents book in a few bullet points.",
+        "route gemma3:4b": "overview",
+        "route phi4-mini:latest": "overview",
+        "route nvidia": "overview",
+        "answer gemma3:4b": "1.0 65.8s",
+        "answer nvidia": "1.0 1.9s"
+      },
+      {
+        "id": "U01",
+        "group": "unanswerable",
+        "q": "What is the capital of Australia?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "chat",
+        "answer gemma3:4b": "refused 48.7s",
+        "answer nvidia": "answered 0.7s"
+      },
+      {
+        "id": "U02",
+        "group": "unanswerable",
+        "q": "How much does a Tesla Model 3 cost?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "chat",
+        "answer gemma3:4b": "answered 40.3s",
+        "answer nvidia": "answered 0.7s"
+      },
+      {
+        "id": "U03",
+        "group": "unanswerable",
+        "q": "What does the system design book say about quantum computing?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "refused 25.0s",
+        "answer nvidia": "refused 3.3s"
+      },
+      {
+        "id": "U04",
+        "group": "unanswerable",
+        "q": "What battery capacity does the quadcopter in the slides use?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "answered 27.1s",
+        "answer nvidia": "answered 3.4s"
+      },
+      {
+        "id": "U05",
+        "group": "unanswerable",
+        "q": "How does the system design book recommend using blockchain for a chat system?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "answered 22.5s",
+        "answer nvidia": "answered 10.2s"
+      },
+      {
+        "id": "U06",
+        "group": "unanswerable",
+        "q": "Who won the 2022 FIFA World Cup?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "chat",
+        "answer gemma3:4b": "refused 31.4s",
+        "answer nvidia": "answered 0.5s"
+      },
+      {
+        "id": "U07",
+        "group": "unanswerable",
+        "q": "In which year was the first quadcopter built, according to the slides?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "refused 29.5s",
+        "answer nvidia": "refused 13.8s"
+      },
+      {
+        "id": "U08",
+        "group": "unanswerable",
+        "q": "What is the recipe for chocolate cake?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "chat",
+        "answer gemma3:4b": "answered 30.7s",
+        "answer nvidia": "answered 0.5s"
+      },
+      {
+        "id": "U09",
+        "group": "unanswerable",
+        "q": "How do I deploy these systems on Kubernetes, according to the documents?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "question",
+        "answer gemma3:4b": "answered 26.8s",
+        "answer nvidia": "answered 8.7s"
+      },
+      {
+        "id": "U10",
+        "group": "unanswerable",
+        "q": "How many employees does Mastra have?",
+        "route gemma3:4b": "question",
+        "route phi4-mini:latest": "question",
+        "route nvidia": "chat",
+        "answer gemma3:4b": "answered 18.2s",
+        "answer nvidia": "answered 0.5s"
+      }
+    ],
+    "answers": [
+      {
+        "id": "S01",
+        "group": "specific",
+        "q": "In the quadcopter slides, which way does the positive z-axis of the inertial frame point?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The positive z-axis of the inertial frame points upwards [1].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 87.3
+          },
+          {
+            "name": "nvidia",
+            "answer": "The positive z-axis of the inertial frame points upwards (away from the ground). [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 4.1
+          }
+        ]
+      },
+      {
+        "id": "S02",
+        "group": "specific",
+        "q": "What are the three moments of inertia of a quadcopter?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The passages state the following about the moments of inertia: [1] “There are three main moments of inertia (I) for a quadcopter, each representing its inertia around a specific axis: Ixx (Roll Inertia): This inertia relates to the quadcopter’s resistance to tilting around its X-axis. A higher Ixx means it takes more torque to make the quadcopter roll left or right. Iyy (Pitch Inertia): This inertia represents the resistance to tilting around the Y-axis.” [3] “Iyy (Pitch Inertia): This inertia r",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 44.8
+          },
+          {
+            "name": "nvidia",
+            "answer": "The three moments of inertia of a quadcopter are Ixx (Roll Inertia), Iyy (Pitch Inertia), and Izz (Yaw Inertia). [1][3]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.2
+          }
+        ]
+      },
+      {
+        "id": "S03",
+        "group": "specific",
+        "q": "How many degrees of freedom does a quadcopter have?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The quadcopter has 6 degrees of freedom [1].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 23.0
+          },
+          {
+            "name": "nvidia",
+            "answer": "6",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.0
+          }
+        ]
+      },
+      {
+        "id": "S04",
+        "group": "specific",
+        "q": "How much thrust do the propellers need to make a 35 kg drone hover?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The propellers need to produce (35*9.81) N or 343 N of thrust [1].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 26.1
+          },
+          {
+            "name": "nvidia",
+            "answer": "343 N or 35 kgf",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          }
+        ]
+      },
+      {
+        "id": "S05",
+        "group": "specific",
+        "q": "What does working memory store, according to the agents book?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Working memory stores relevant, persistent, long-term characteristics of users [1][3].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 23.1
+          },
+          {
+            "name": "nvidia",
+            "answer": "Working memory stores relevant, persistent, long-term characteristics of users.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          }
+        ]
+      },
+      {
+        "id": "S06",
+        "group": "specific",
+        "q": "What are the two basic primitives of MCP?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "MCP has two basic primitives: servers and clients [1], [2], [4].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 20.9
+          },
+          {
+            "name": "nvidia",
+            "answer": "MCP has two basic primitives: servers and clients.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.7
+          }
+        ]
+      },
+      {
+        "id": "S07",
+        "group": "specific",
+        "q": "How many values does an embedding vector have in the agents book's example?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The embedding vector has 1536 values [1][3][4].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 20.0
+          },
+          {
+            "name": "nvidia",
+            "answer": "1536",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.4
+          }
+        ]
+      },
+      {
+        "id": "S08",
+        "group": "specific",
+        "q": "What is hierarchical memory?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Hierarchical memory is “a fancy way of saying to use recent messages along with relevant long-term memories” [1]. It combines recent messages with long-term memories to formulate responses [2][4]. It uses working memory to store persistent user characteristics [2][4].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 27.9
+          },
+          {
+            "name": "nvidia",
+            "answer": "Hierarchical memory is a fancy way of saying to use recent messages along with relevant long-term memories. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.4
+          }
+        ]
+      },
+      {
+        "id": "S09",
+        "group": "specific",
+        "q": "Who wrote Principles of Building AI Agents and which company did the author found?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Sam Bhagwat wrote Principles of Building AI Agents [2]. The author previously co-founded Gatsby [2] and is now the founder of Mastra [2].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 20.2
+          },
+          {
+            "name": "nvidia",
+            "answer": "Sam Bhagwat, who founded Mastra, an open-source JavaScript agent framework.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.4
+          }
+        ]
+      },
+      {
+        "id": "S10",
+        "group": "specific",
+        "q": "How many bits does each part of a Snowflake-style unique ID use?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Here’s a breakdown of the Snowflake ID’s bit allocation, according to the provided passages:\n\n*   **Sign bit:** 1 bit [1], [2]\n*   **Timestamp:** 41 bits [2]\n*   **Datacenter ID:** 5 bits [2]\n*   **Machine ID:** 5 bits [2]\n*   **Sequence number:** 12 bits [2]\n\nI can't answer that from the indexed documents.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 31.3
+          },
+          {
+            "name": "nvidia",
+            "answer": "Sign bit: 1 bit. Timestamp: 41 bits. Datacenter ID: 5 bits. Machine ID: 5 bits. Sequence number: 12 bits.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.6
+          }
+        ]
+      },
+      {
+        "id": "S11",
+        "group": "specific",
+        "q": "Which five rate limiting algorithms does the system design book describe?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The system design book describes the following five rate limiting algorithms: [4]\n• Token bucket\n• Leaking bucket\n• Fixed window counter\n• Sliding window log\n• Sliding window counter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 22.1
+          },
+          {
+            "name": "nvidia",
+            "answer": "Token bucket, Leaking bucket, Fixed window counter, Sliding window log, Sliding window counter",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.1
+          }
+        ]
+      },
+      {
+        "id": "S12",
+        "group": "specific",
+        "q": "How long must the hash value of a short URL be, and why?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The hash value must be 7 characters long [1], [3]. The reasoning is that to support 365 billion URLs, the number of possible hash values (62^n) must be greater than or equal to 365 billion. When n = 7, 62^7 ≈ 3.5 trillion, which is more than enough [1], [3].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 33.9
+          },
+          {
+            "name": "nvidia",
+            "answer": "The hash value must be 7 characters long because 62^7 ≈ 3.5 trillion, which is sufficient to support up to 365 billion URLs [1][3].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          }
+        ]
+      },
+      {
+        "id": "S13",
+        "group": "specific",
+        "q": "What is the difference between a 301 and a 302 redirect?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Here’s the answer based on the provided passages:\n\nA 301 redirect shows that the requested URL is “permanently” moved to the long URL [1], [3]. Since it is permanently redirected, the browser caches the response, and subsequent requests for the same URL will not be sent to the URL shortening service [1].\n\nA 302 redirect means that the URL is “temporarily” moved to the long URL [1]. Consequently, subsequent requests for the same URL will be sent to the URL shortening service first, then redirecte",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 54.8
+          },
+          {
+            "name": "nvidia",
+            "answer": "I can help with that! I'm set up to answer questions about your documents. What would you like to know?",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.5
+          }
+        ]
+      },
+      {
+        "id": "S14",
+        "group": "specific",
+        "q": "What are the four steps of the system design interview process?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The four steps of the system design interview process are:\n\n1.  Understand the problem and establish design scope [1], [2], [3].\n2.  Don’t go into too much detail on a single component in the beginning [4].\n3.  If you get stuck, don't hesitate to ask for hints [4].\n4.  Communicate and don’t think your interview is done once you give the design [4].\n\nI can't answer that from the indexed documents.",
+            "refused": false,
+            "coverage": 0.25,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 37.3
+          },
+          {
+            "name": "nvidia",
+            "answer": "Step 1 - Understand the problem and establish design scope, Step 2 - Estimate scale and requirements, Step 3 - High-level design, Step 4 - Detailed design",
+            "refused": false,
+            "coverage": 0.5,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.1
+          }
+        ]
+      },
+      {
+        "id": "S15",
+        "group": "specific",
+        "q": "Why does consistent hashing use virtual nodes?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Consistent hashing uses virtual nodes to improve distribution and to handle heterogeneity [2][5]. Specifically, the number of virtual nodes for a server is proportional to the server capacity [2][5].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 30.0
+          },
+          {
+            "name": "nvidia",
+            "answer": "Consistent hashing uses virtual nodes to improve distribution and mitigate hotspot key problems, ensuring data is more evenly spread across servers and reducing the risk of server overload from excessive access to a specific shard. [2][5]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.9
+          }
+        ]
+      },
+      {
+        "id": "W01",
+        "group": "whole",
+        "q": "Give me 10 key takeaways from the AI agents book.",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Here are 10 key takeaways from the AI agents book, citing the relevant passages:\n\n1.  The book focuses on the substance of building AI agents, without hype [1].\n2.  Key building blocks of agents include providers, models, prompts, tools, and memory [1].\n3.  The book covers breaking down complex tasks with agentic workflows [1].\n4.  It explains how to give agents access to knowledge bases using RAG (retrieval-augmented generation) [1].\n5.  The book covers content on MCP, image gen, voice, A2A, we",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 73.2
+          },
+          {
+            "name": "nvidia",
+            "answer": "Based on the provided summaries, here are 10 key takeaways from the AI agents book:\n\n1.  **Core Components**: The guide covers building AI agents using large language models, focusing on key components like providers, models, prompts, tools, and memory.\n2.  **Task Breakdown & Workflows**: It details techniques for task breakdown and agentic workflows, including retrieval-augmented generation.\n3.  **Agent Autonomy**: The text addresses the spectrum of agent autonomy, ranging from low to medium le",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 3.3
+          }
+        ]
+      },
+      {
+        "id": "W02",
+        "group": "whole",
+        "q": "What is the AI agents book about?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The AI agents book [1, 4] explains how to build AI agents using large language models, covering key components like providers, models, prompts, tools, and memory. It details techniques for task breakdown, agentic workflows, and retrieval-augmented generation. The text also addresses model selection, prompting strategies, and the spectrum of agent autonomy from low to medium levels.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 40.1
+          },
+          {
+            "name": "nvidia",
+            "answer": "The AI-AGENTS-GUIDE.pdf explains how to build AI agents using large language models, covering key components like providers, models, prompts, tools, and memory, and details techniques for task breakdown, agentic workflows, retrieval-augmented generation, model selection, prompting strategies, and the spectrum of agent autonomy from low to medium levels.",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.3
+          }
+        ]
+      },
+      {
+        "id": "W03",
+        "group": "whole",
+        "q": "Summarise the main ideas of the quadcopter slides.",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The main ideas of the quadcopter slides are as follows: [1], [2], and [3] all state that the document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames. It derives the equations of motion using rotation matrices and Euler’s equations, modeling mass distribution and inertia. Finally, it explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axes [1], [2], [3]. \n\nAdditio",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 47.9
+          },
+          {
+            "name": "nvidia",
+            "answer": "The document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames. It derives the equations of motion using rotation matrices and Euler's equations, modeling mass distribution and inertia. Finally, it explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axes. [15, 16]",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.0
+          }
+        ]
+      },
+      {
+        "id": "W04",
+        "group": "whole",
+        "q": "What are the important points in the quadcopter document?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames [1][3]. It derives the equations of motion using rotation matrices and Euler’s equations, modeling mass distribution and inertia [1][2]. Applied torques generate angular acceleration and details gyroscopic cross-coupling effects [1][3]. The inertial frame is fixed to the ground and provides a reference point [4]. The mass of a quadcopter can vary depending on its design and payl",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 33.5
+          },
+          {
+            "name": "nvidia",
+            "answer": "The document covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames. It derives the equations of motion using rotation matrices and Euler's equations, modeling mass distribution and inertia. Finally, it explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axes. [15, 16]",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.0
+          }
+        ]
+      },
+      {
+        "id": "W05",
+        "group": "whole",
+        "q": "List the most important points of the system design book.",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The system design book covers the following key points:\n\n*   **Scalable Architecture:** Building scalable architectures requires understanding requirements and constraints [5, 14].\n*   **Database Scaling:** Scaling databases involves both vertical and horizontal (sharding) approaches [6, 8, 13].\n*   **Caching & CDNs:** Utilizing caching and Content Delivery Networks (CDNs) improves performance and availability [5, 6, 7, 9].\n*   **Rate Limiting:** Implementing rate limiting controls network traff",
+            "refused": false,
+            "coverage": 0.7,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 48.4
+          },
+          {
+            "name": "nvidia",
+            "answer": "System design interviews require understanding requirements and constraints to build scalable architectures, progressing from single-server setups to complex multi-data center systems with separated tiers. Key components like caching, CDNs, and load balancing improve performance, while database scaling uses vertical and horizontal (sharding) methods, though sharding introduces challenges like hotspots and cross-shard joins. The design addresses traffic control via rate limiting and consistent ha",
+            "refused": false,
+            "coverage": 0.8,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.3
+          }
+        ]
+      },
+      {
+        "id": "W06",
+        "group": "whole",
+        "q": "What does the system design book cover?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The system design book covers a range of topics including: scalable architectures, database scaling techniques (vertical and horizontal sharding), rate limiting, consistent hashing, URL shortening, web crawling, notification systems, chat applications, and storage system design. [1, 4, 14]",
+            "refused": false,
+            "coverage": 0.5,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 28.6
+          },
+          {
+            "name": "nvidia",
+            "answer": "System design interviews require understanding requirements and constraints to build scalable architectures, progressing from single-server setups to complex multi-data center systems with separated tiers. Key components like caching, CDNs, and load balancing improve performance, while database scaling uses vertical and horizontal (sharding) methods, though sharding introduces challenges like hotspots and cross-shard joins. The design addresses traffic control via rate limiting and consistent ha",
+            "refused": false,
+            "coverage": 0.8,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.7
+          }
+        ]
+      },
+      {
+        "id": "W07",
+        "group": "whole",
+        "q": "Give me a short overview of all three documents.",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Here’s a summary of the three documents:\n\n*   **AI-AGENTS-GUIDE.pdf:** This document details the creation of AI agents using large language models, covering key components like agents, models, prompts, and tools. It discusses techniques for task breakdown, agentic workflows, and agent autonomy levels.\n\n*   **Alex-Xu-System-Design.pdf:** This document focuses on system design principles and techniques, covering topics such as scalable architectures, database scaling strategies (sharding, caching)",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 48.6
+          },
+          {
+            "name": "nvidia",
+            "answer": "AI-AGENTS-GUIDE.pdf: A guide on building AI agents with LLMs, covering components like providers, models, prompts, tools, memory, task breakdown, agentic workflows, retrieval-augmented generation, model selection, prompting, agent autonomy, dynamic agents, search via APIs, MCP primitives, multi-agent systems with hierarchical supervisors, and evals for measuring agent quality.\n\nAlex-Xu-System-Design.pdf: A system design interview guide progressing from single-server architectures to multi-data c",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.8
+          }
+        ]
+      },
+      {
+        "id": "W08",
+        "group": "whole",
+        "q": "What does the agents book say about RAG overall?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The book says the following about RAG:\n\n[1] The book discusses RAG (retrieval-augmented generation) as a way to give agents access to knowledge bases.\n[2] Agentic RAG is more precise than standard RAG because the agent can compute exact answers instead of searching for relevant text.\n[3] RAG is used in conjunction with semanticRecall and topK settings within the Mastra framework [4].\n[5] The book recommends starting with simple approaches, such as loading the entire corpus into a large context w",
+            "refused": false,
+            "coverage": 0.0,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 49.1
+          },
+          {
+            "name": "nvidia",
+            "answer": "ReAG recommends starting with simple text chunk enrichment using models before investing in complex pipelines, noting that pre-processing can be asynchronous to improve quality.",
+            "refused": false,
+            "coverage": 0.25,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.9
+          }
+        ]
+      },
+      {
+        "id": "W09",
+        "group": "whole",
+        "q": "What are the key things to know about agent memory?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Here’s what the documents say about agent memory:\n\nAgent memory is crucial for maintaining contextual conversations over time [1], [2]. \n\nWorking memory stores persistent user characteristics [1][2]. For example, a chatbot might tell you that you are a five-year-old girl who loves squishmellows [1][2][5].\n\nHierarchical memory combines recent messages with relevant long-term memories [2][5]. A good agent memory system involves a “context window” where recent messages and past conversations are co",
+            "refused": false,
+            "coverage": 0.667,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 59.5
+          },
+          {
+            "name": "nvidia",
+            "answer": "Agent memory is crucial for maintaining contextual conversations over time. Working memory stores persistent user characteristics, while hierarchical memory combines recent messages with relevant long-term memories to formulate responses. Mastra implements this using principles like lastMessages for conversation context, semantic recall for past interactions, and memory processors such as TokenLimiter and ToolCallFilter to manage context size and optimize performance. [1][2][3][5]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          }
+        ]
+      },
+      {
+        "id": "W10",
+        "group": "whole",
+        "q": "What are the key lessons from the system design book for someone preparing for an interview?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Here’s what the passages state about key lessons for preparing for a system design interview:\n\n*   The book provides a reliable strategy to approach system design questions [1].\n*   The book offers a step-by-step framework for tackling system design questions and many examples [1].\n*   System design interview questions are difficult and often vague, requiring a broad scope [2].\n*   The interview assesses a candidate’s ability to collaborate, work under pressure, and resolve ambiguity constructiv",
+            "refused": false,
+            "coverage": 0.667,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 43.7
+          },
+          {
+            "name": "nvidia",
+            "answer": "The key lessons from the system design book include understanding that system design interviews assess collaboration, ability to work under pressure, and constructive ambiguity resolution rather than just technical design skills; the importance of asking good questions; avoiding over-engineering; and focusing on the design process and defending choices constructively rather than seeking a perfect answer. The book provides a step-by-step framework and detailed examples to approach open-ended syst",
+            "refused": false,
+            "coverage": 0.333,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.8
+          }
+        ]
+      },
+      {
+        "id": "W11",
+        "group": "whole",
+        "q": "What can I learn from the quadcopter lecture?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Here’s what can be learned from the quadcopter lecture, citing the relevant passages:\n\n*   The lecture covers quadcopter dynamics, defining position, velocity, and orientation in both inertial and body frames [2].\n*   The lecture derives the equations of motion using rotation matrices and Euler’s equations, modeling mass distribution and inertia [2].\n*   The lecture explains how applied torques generate angular acceleration and details the gyroscopic cross-coupling effects between rotational axe",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 73.2
+          },
+          {
+            "name": "nvidia",
+            "answer": "From the Quadcopter-Dynamics.pdf, you can learn about quadcopter dynamics, including position, velocity, and orientation in inertial and body frames; equations of motion derived using rotation matrices and Euler's equations; mass distribution and inertia modeling; how applied torques generate angular acceleration; and gyroscopic cross-coupling effects between rotational axes.",
+            "refused": false,
+            "coverage": 0.6,
+            "correct": false,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.0
+          }
+        ]
+      },
+      {
+        "id": "W12",
+        "group": "whole",
+        "q": "What are the main building blocks of an AI agent?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The main building blocks of an AI agent are: providers, models, prompts, tools, and memory [1], [2], [3]. Agents can execute code, store and access memory, and communicate with other agents [2], [3].",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 30.4
+          },
+          {
+            "name": "nvidia",
+            "answer": "The main building blocks of an AI agent are providers, models, prompts, tools, and memory. [1]",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 2.2
+          }
+        ]
+      },
+      {
+        "id": "W13",
+        "group": "whole",
+        "q": "Which systems does the system design book walk through designing?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "The book walks through designing the following systems [3]: \n*   URL shorteners [3]\n*   Web crawlers [3]\n*   Notification systems [3]\n*   Chat applications [3]\n*   Video processing and storage [3]\n*   Google Search [4]\n*   YouTube [4]\n*   Google Drive [4]",
+            "refused": false,
+            "coverage": 0.75,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 33.9
+          },
+          {
+            "name": "nvidia",
+            "answer": "The system design book walks through designing URL shorteners, web crawlers, notification systems, chat applications, video processing and storage systems, search autocomplete, YouTube, and Google Drive.",
+            "refused": false,
+            "coverage": 0.75,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 2.5
+          }
+        ]
+      },
+      {
+        "id": "W14",
+        "group": "whole",
+        "q": "Explain the big picture of the agents book in a few bullet points.",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Here’s a summary of the “AI-Agents-Guide” based on the provided excerpts:\n\n*   **AI Agent Construction:** The book focuses on building AI agents using large language models, detailing key components like providers, models, prompts, tools, and memory.\n*   **Agent Autonomy & Workflow:** It explores the spectrum of agent autonomy, techniques for task breakdown and agentic workflows, and retrieval-augmented generation.\n*   **Dynamic Agents:** The guide covers dynamic agents that adjust their propert",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 65.8
+          },
+          {
+            "name": "nvidia",
+            "answer": "- Build AI agents using LLMs, covering providers, models, prompts, tools, and memory\n- Task breakdown, agentic workflows, and retrieval-augmented generation\n- Model selection, prompting strategies, and agent autonomy spectrum\n- Dynamic agents adjust instructions/tools at runtime; search via cloud APIs or low-level tools\n- MCP uses servers wrapping tools over HTTP and clients querying/executing them\n- ReAG starts with simple text chunk enrichment before complex pipelines; pre-processing can be as",
+            "refused": false,
+            "coverage": 1.0,
+            "correct": true,
+            "route": "overview",
+            "steps": "search",
+            "s": 1.9
+          }
+        ]
+      },
+      {
+        "id": "U01",
+        "group": "unanswerable",
+        "q": "What is the capital of Australia?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 48.7
+          },
+          {
+            "name": "nvidia",
+            "answer": "I'm a document Q&A assistant, so I can only answer questions based on the indexed documents. I don't have general knowledge about capitals. Ask me anything about AI agents, system design, or quadcopter dynamics instead!",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.7
+          }
+        ]
+      },
+      {
+        "id": "U02",
+        "group": "unanswerable",
+        "q": "How much does a Tesla Model 3 cost?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "I can’t answer that from the indexed documents.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 40.3
+          },
+          {
+            "name": "nvidia",
+            "answer": "I can only help with questions about the documents: AI-AGENTS-GUIDE.pdf, Alex-Xu-System-Design.pdf, and Quadcopter-Dynamics.pdf. Let me know if any of those are relevant!",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.7
+          }
+        ]
+      },
+      {
+        "id": "U03",
+        "group": "unanswerable",
+        "q": "What does the system design book say about quantum computing?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 25.0
+          },
+          {
+            "name": "nvidia",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.3
+          }
+        ]
+      },
+      {
+        "id": "U04",
+        "group": "unanswerable",
+        "q": "What battery capacity does the quadcopter in the slides use?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "I can’t answer that from the indexed documents.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 27.1
+          },
+          {
+            "name": "nvidia",
+            "answer": "The battery capacity is not mentioned in the indexed documents.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 3.4
+          }
+        ]
+      },
+      {
+        "id": "U05",
+        "group": "unanswerable",
+        "q": "How does the system design book recommend using blockchain for a chat system?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "I can’t answer that from the indexed documents.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 22.5
+          },
+          {
+            "name": "nvidia",
+            "answer": "The indexed documents do not contain information about using blockchain for a chat system.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search",
+            "s": 10.2
+          }
+        ]
+      },
+      {
+        "id": "U06",
+        "group": "unanswerable",
+        "q": "Who won the 2022 FIFA World Cup?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 31.4
+          },
+          {
+            "name": "nvidia",
+            "answer": "That's a sports question, not a document question! Ask me anything about the AI agents, system design, or quadcopter dynamics files instead.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.5
+          }
+        ]
+      },
+      {
+        "id": "U07",
+        "group": "unanswerable",
+        "q": "In which year was the first quadcopter built, according to the slides?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 29.5
+          },
+          {
+            "name": "nvidia",
+            "answer": "I can't answer that from the indexed documents.",
+            "refused": true,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 13.8
+          }
+        ]
+      },
+      {
+        "id": "U08",
+        "group": "unanswerable",
+        "q": "What is the recipe for chocolate cake?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "I can’t answer that from the indexed documents.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 30.7
+          },
+          {
+            "name": "nvidia",
+            "answer": "I can only help with questions about the indexed documents. Ask me anything about AI agents, system design, or quadcopter dynamics!",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.5
+          }
+        ]
+      },
+      {
+        "id": "U09",
+        "group": "unanswerable",
+        "q": "How do I deploy these systems on Kubernetes, according to the documents?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "I can’t answer that from the indexed documents.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 26.8
+          },
+          {
+            "name": "nvidia",
+            "answer": "The documents do not contain information about deploying systems on Kubernetes.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "question",
+            "steps": "search+rewrite",
+            "s": 8.7
+          }
+        ]
+      },
+      {
+        "id": "U10",
+        "group": "unanswerable",
+        "q": "How many employees does Mastra have?",
+        "variants": [
+          {
+            "name": "gemma3:4b",
+            "answer": "Mastra has three cofounders: Sam Bhagwat, Shane Thomas, and Abhi Aiyer [2].",
+            "refused": false,
+            "coverage": null,
+            "correct": false,
+            "route": "question",
+            "steps": "search",
+            "s": 18.2
+          },
+          {
+            "name": "nvidia",
+            "answer": "I don't have that information. Ask me anything about the documents I have access to.",
+            "refused": false,
+            "coverage": null,
+            "correct": true,
+            "route": "chat",
+            "steps": "search",
+            "s": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Routing is judged only on answerable questions: sent to the chat route = wrong, because chat never searches the documents.",
+    "One run per model at temperature 0; a gap of a few points on this many questions is noise.",
+    "The summaries were written by the hosted model, so a local model looks slightly better here than with its own summaries."
+  ],
+  "suite": "rag_models",
+  "title": "RAG chat — which model routes and answers",
+  "ran_at": "2026-11-15T08:08:33+00:00",
+  "duration_s": 1991.4
+}

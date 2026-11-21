@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Work Sans, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a1f14"/></marker>
+  </defs>
+  <rect width="1200" height="660" fill="#f4ecdc"/>
+  <text x="40" y="46" font-size="24" font-weight="800" fill="#2a1f14">Due Diligence: every figure carries a quote that is checked</text>
+  <text x="40" y="68" font-size="13.5" font-weight="600" fill="#6f5f48">The model proposes, the filing decides. A claim the filing does not back up is dropped and counted.</text>
+  <text x="40" y="104" font-size="13" font-weight="800" fill="#6f5f48">1 · READ THE FILING</text>
+  <rect x="40" y="118" width="254" height="78" rx="5" fill="#6b4423"/>
+  <text x="167" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Upload</text>
+  <text x="167" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">annual report PDF</text>
+  <text x="167" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">+ what to focus on</text>
+  <line x1="296" y1="157" x2="326" y2="157" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="328" y="118" width="254" height="78" rx="5" fill="#ece1c8"/>
+  <text x="456" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Text layer</text>
+  <text x="456" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">page by page, OCR</text>
+  <text x="456" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">only on scanned pages</text>
+  <line x1="585" y1="157" x2="614" y2="157" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="617" y="118" width="254" height="78" rx="5" fill="#ece1c8"/>
+  <text x="744" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Sections</text>
+  <text x="744" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">passages of about 220 words,</text>
+  <text x="744" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">each knowing its section</text>
+  <line x1="874" y1="157" x2="902" y2="157" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="906" y="118" width="254" height="78" rx="5" fill="#5f6d1f"/>
+  <text x="1033" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Hybrid index</text>
+  <text x="1033" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">BM25 + dense vectors</text>
+  <text x="1033" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">built per filing</text>
+  <text x="40" y="226" font-size="13" font-weight="800" fill="#6f5f48">2 · ASK, ONE TOPIC AT A TIME</text>
+  <rect x="40" y="240" width="351" height="95" rx="5" fill="#5f6d1f"/>
+  <text x="215" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Retrieve</text>
+  <text x="215" y="284" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">6 topics: statements · debt and</text>
+  <text x="215" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">covenants · going concern ·</text>
+  <text x="215" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">legal · business risks · focus</text>
+  <line x1="393" y1="288" x2="422" y2="288" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="425" y="240" width="351" height="95" rx="5" fill="#c4931f"/>
+  <text x="600" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Hosted model</text>
+  <text x="600" y="284" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">facts and risks as JSON,</text>
+  <text x="600" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">each with a verbatim quote</text>
+  <text x="600" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">copied from the passages</text>
+  <line x1="777" y1="288" x2="806" y2="288" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="809" y="240" width="351" height="95" rx="5" fill="#ece1c8"/>
+  <text x="985" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Core figure missing?</text>
+  <text x="985" y="284" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">net loss · cash · equity ·</text>
+  <text x="985" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">accumulated deficit · operating</text>
+  <text x="985" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">cash flow · revenue → search again</text>
+  <text x="40" y="365" font-size="13" font-weight="800" fill="#6f5f48">3 · CHECK EVERY CLAIM</text>
+  <rect x="40" y="379" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="138" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Quote in the filing?</text>
+  <text x="138" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">exact, or most of its</text>
+  <text x="138" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">5-word runs match</text>
+  <line x1="239" y1="426" x2="268" y2="426" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="271" y="379" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="369" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Figures in the quote?</text>
+  <text x="369" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">value matches within rounding;</text>
+  <text x="369" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">scaled only if the filing says</text>
+  <text x="369" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">"in thousands / millions"</text>
+  <line x1="470" y1="426" x2="499" y2="426" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="502" y="379" width="197" height="95" rx="5" fill="#ece1c8"/>
+  <text x="600" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Failed → dropped</text>
+  <text x="600" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">counted and shown:</text>
+  <text x="600" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"76 of 90 claims verified"</text>
+  <line x1="700" y1="426" x2="729" y2="426" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="732" y="379" width="197" height="95" rx="5" fill="#ece1c8"/>
+  <text x="831" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Severity from the quote</text>
+  <text x="831" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">a stated event can be CRITICAL;</text>
+  <text x="831" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"could" caps at MEDIUM</text>
+  <line x1="931" y1="426" x2="960" y2="426" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="963" y="379" width="197" height="95" rx="5" fill="#ece1c8"/>
+  <text x="1062" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Tidy</text>
+  <text x="1062" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">merge repeated risks</text>
+  <text x="1062" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">by meaning, keep 10</text>
+  <text x="40" y="504" font-size="13" font-weight="800" fill="#6f5f48">4 · DECIDE (rules, not model prose)</text>
+  <rect x="40" y="518" width="254" height="95" rx="5" fill="#ece1c8"/>
+  <text x="167" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Signals</text>
+  <text x="167" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">going-concern doubt · cash</text>
+  <text x="167" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">runway · covenant status ·</text>
+  <text x="167" y="596" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">sign of equity</text>
+  <line x1="296" y1="566" x2="326" y2="566" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="328" y="518" width="254" height="95" rx="5" fill="#2a1f14"/>
+  <text x="456" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Verdict</text>
+  <text x="456" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">Proceed · Caution · Decline</text>
+  <text x="456" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">built from the signals</text>
+  <line x1="585" y1="566" x2="614" y2="566" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="617" y="518" width="254" height="95" rx="5" fill="#ece1c8"/>
+  <text x="744" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Summary</text>
+  <text x="744" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">written from the verified</text>
+  <text x="744" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">figures by a template</text>
+  <line x1="874" y1="566" x2="902" y2="566" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="906" y="518" width="254" height="95" rx="5" fill="#6b4423"/>
+  <text x="1033" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Saved run</text>
+  <text x="1033" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">open it later, delete it</text>
+  <text x="1033" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">after a confirmation</text>
+</svg>

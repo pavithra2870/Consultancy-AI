@@ -1,0 +1,187 @@
+{
+  "dataset": "SQuAD v2 dev, 6 articles held out of the index",
+  "n": 120,
+  "metrics": {
+    "auroc_in_vs_out_of_corpus": 0.9958,
+    "configured_threshold": -3.0,
+    "balanced_accuracy@configured": 0.95,
+    "answer_rate@configured": 1.0,
+    "refusal_rate@configured": 0.9,
+    "best_threshold": -2.0,
+    "best_balanced_accuracy": 0.9583
+  },
+  "tables": {
+    "threshold_sweep": [
+      {
+        "threshold": -10.0,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.15,
+        "balanced_accuracy": 0.575
+      },
+      {
+        "threshold": -9.5,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.2667,
+        "balanced_accuracy": 0.6333
+      },
+      {
+        "threshold": -9.0,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.35,
+        "balanced_accuracy": 0.675
+      },
+      {
+        "threshold": -8.5,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.4167,
+        "balanced_accuracy": 0.7083
+      },
+      {
+        "threshold": -8.0,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.4333,
+        "balanced_accuracy": 0.7167
+      },
+      {
+        "threshold": -7.5,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.55,
+        "balanced_accuracy": 0.775
+      },
+      {
+        "threshold": -7.0,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.6333,
+        "balanced_accuracy": 0.8167
+      },
+      {
+        "threshold": -6.5,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.7167,
+        "balanced_accuracy": 0.8583
+      },
+      {
+        "threshold": -6.0,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.7667,
+        "balanced_accuracy": 0.8833
+      },
+      {
+        "threshold": -5.5,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.7833,
+        "balanced_accuracy": 0.8917
+      },
+      {
+        "threshold": -5.0,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.8333,
+        "balanced_accuracy": 0.9167
+      },
+      {
+        "threshold": -4.5,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.8333,
+        "balanced_accuracy": 0.9167
+      },
+      {
+        "threshold": -4.0,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.8333,
+        "balanced_accuracy": 0.9167
+      },
+      {
+        "threshold": -3.5,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.8667,
+        "balanced_accuracy": 0.9333
+      },
+      {
+        "threshold": -3.0,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.9,
+        "balanced_accuracy": 0.95
+      },
+      {
+        "threshold": -2.5,
+        "answer_rate_in_corpus": 1.0,
+        "refusal_rate_out_of_corpus": 0.9,
+        "balanced_accuracy": 0.95
+      },
+      {
+        "threshold": -2.0,
+        "answer_rate_in_corpus": 0.9833,
+        "refusal_rate_out_of_corpus": 0.9333,
+        "balanced_accuracy": 0.9583
+      },
+      {
+        "threshold": -1.5,
+        "answer_rate_in_corpus": 0.95,
+        "refusal_rate_out_of_corpus": 0.9667,
+        "balanced_accuracy": 0.9583
+      },
+      {
+        "threshold": -1.0,
+        "answer_rate_in_corpus": 0.9333,
+        "refusal_rate_out_of_corpus": 0.9667,
+        "balanced_accuracy": 0.95
+      },
+      {
+        "threshold": -0.5,
+        "answer_rate_in_corpus": 0.9333,
+        "refusal_rate_out_of_corpus": 0.9833,
+        "balanced_accuracy": 0.9583
+      },
+      {
+        "threshold": 0.0,
+        "answer_rate_in_corpus": 0.9167,
+        "refusal_rate_out_of_corpus": 0.9833,
+        "balanced_accuracy": 0.95
+      },
+      {
+        "threshold": 0.5,
+        "answer_rate_in_corpus": 0.8833,
+        "refusal_rate_out_of_corpus": 0.9833,
+        "balanced_accuracy": 0.9333
+      },
+      {
+        "threshold": 1.0,
+        "answer_rate_in_corpus": 0.85,
+        "refusal_rate_out_of_corpus": 1.0,
+        "balanced_accuracy": 0.925
+      },
+      {
+        "threshold": 1.5,
+        "answer_rate_in_corpus": 0.8333,
+        "refusal_rate_out_of_corpus": 1.0,
+        "balanced_accuracy": 0.9167
+      },
+      {
+        "threshold": 2.0,
+        "answer_rate_in_corpus": 0.8,
+        "refusal_rate_out_of_corpus": 1.0,
+        "balanced_accuracy": 0.9
+      },
+      {
+        "threshold": 2.5,
+        "answer_rate_in_corpus": 0.8,
+        "refusal_rate_out_of_corpus": 1.0,
+        "balanced_accuracy": 0.9
+      },
+      {
+        "threshold": 3.0,
+        "answer_rate_in_corpus": 0.75,
+        "refusal_rate_out_of_corpus": 1.0,
+        "balanced_accuracy": 0.875
+      }
+    ]
+  },
+  "notes": [
+    "Score = top cross-encoder logit of the hybrid+rerank result.",
+    "Set RAG_ABSTAIN_THRESHOLD in .env to the best_threshold for your corpus."
+  ],
+  "suite": "rag_abstention",
+  "title": "RAG abstention (out-of-corpus)",
+  "ran_at": "2026-11-13T17:51:46+00:00",
+  "duration_s": 396.4
+}

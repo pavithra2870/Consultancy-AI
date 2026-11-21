@@ -1,0 +1,284 @@
+{
+  "dataset": "11 real privacy policies, 296 labelled cells (GDPR Art 13 and CCPA items)",
+  "n": 296,
+  "metrics": {
+    "unseen_precision": 0.988,
+    "unseen_recall": 0.913,
+    "unseen_f1": 0.949,
+    "precision": 0.974,
+    "recall": 0.917,
+    "f1": 0.944,
+    "false_passes": 6,
+    "misses": 20,
+    "unclear_cells": 14,
+    "found_by_retry": 33
+  },
+  "tables": {
+    "by_group": {
+      "all": {
+        "cells": 296,
+        "precision": 0.974,
+        "recall": 0.917,
+        "f1": 0.944,
+        "accuracy": 0.912,
+        "false_passes": 6,
+        "misses": 20,
+        "unclear": 14
+      },
+      "seen": {
+        "cells": 188,
+        "precision": 0.965,
+        "recall": 0.919,
+        "f1": 0.942,
+        "accuracy": 0.91,
+        "false_passes": 5,
+        "misses": 12,
+        "unclear": 10
+      },
+      "unseen": {
+        "cells": 108,
+        "precision": 0.988,
+        "recall": 0.913,
+        "f1": 0.949,
+        "accuracy": 0.917,
+        "false_passes": 1,
+        "misses": 8,
+        "unclear": 4
+      },
+      "GDPR": {
+        "cells": 152,
+        "precision": 0.957,
+        "recall": 0.917,
+        "f1": 0.936,
+        "accuracy": 0.901,
+        "false_passes": 5,
+        "misses": 10,
+        "unclear": 6
+      },
+      "CCPA": {
+        "cells": 144,
+        "precision": 0.991,
+        "recall": 0.917,
+        "f1": 0.953,
+        "accuracy": 0.924,
+        "false_passes": 1,
+        "misses": 10,
+        "unclear": 8
+      },
+      "unseen GDPR": {
+        "cells": 54,
+        "precision": 0.975,
+        "recall": 0.867,
+        "f1": 0.918,
+        "accuracy": 0.87,
+        "false_passes": 1,
+        "misses": 6,
+        "unclear": 2
+      },
+      "unseen CCPA": {
+        "cells": 54,
+        "precision": 1.0,
+        "recall": 0.957,
+        "f1": 0.978,
+        "accuracy": 0.963,
+        "false_passes": 0,
+        "misses": 2,
+        "unclear": 2
+      }
+    },
+    "errors": [
+      {
+        "policy": "appian",
+        "item": "ccpa.purposes",
+        "pipeline": "not_found",
+        "truth": "disclosed",
+        "quote": ""
+      },
+      {
+        "policy": "appian",
+        "item": "ccpa.sell_share_statement",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "Appian does not sell Personal Data. As set out above we do share some Personal Data with service providers, for the purposes set out above, including targeted a"
+      },
+      {
+        "policy": "atlassian",
+        "item": "ccpa.sell_share_statement",
+        "pipeline": "disclosed",
+        "truth": "not_found",
+        "quote": "Opt out of “sales”, “sharing”, and “targeted advertising”: You may also opt out of “sales” of personal information to third parties, “sharing” of personal infor"
+      },
+      {
+        "policy": "dropbox",
+        "item": "gdpr.dpo",
+        "pipeline": "not_found",
+        "truth": "disclosed",
+        "quote": ""
+      },
+      {
+        "policy": "dropbox",
+        "item": "ccpa.categories_collected",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "We collect, and associate with your account, the information you provide to us when you do things such as sign up for your account, upgrade to a paid plan, and "
+      },
+      {
+        "policy": "dropbox",
+        "item": "ccpa.disclosed_to",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "Dropbox uses certain trusted third parties (for example, providers of customer support and IT services) for the business purposes of helping us provide, improve"
+      },
+      {
+        "policy": "github",
+        "item": "gdpr.automated",
+        "pipeline": "not_found",
+        "truth": "disclosed",
+        "quote": ""
+      },
+      {
+        "policy": "groq",
+        "item": "gdpr.dpo",
+        "pipeline": "disclosed",
+        "truth": "not_found",
+        "quote": "Our EU/UK representatives can be reached at groq@gdpr-rep.com or at the following mailing addresses: EU: DP-Dock GmbH, Attn: Groq LLC, Ballindamm 39, 20095 Hamb"
+      },
+      {
+        "policy": "groq",
+        "item": "gdpr.obligation",
+        "pipeline": "not_found",
+        "truth": "disclosed",
+        "quote": ""
+      },
+      {
+        "policy": "groq",
+        "item": "ccpa.limit_sensitive",
+        "pipeline": "not_found",
+        "truth": "disclosed",
+        "quote": ""
+      },
+      {
+        "policy": "leetcode",
+        "item": "gdpr.controller",
+        "pipeline": "disclosed",
+        "truth": "not_found",
+        "quote": "LeetCode, LLC (\"we\", \"us\", or \"our\") provides this Privacy Policy..."
+      },
+      {
+        "policy": "leetcode",
+        "item": "gdpr.legal_basis",
+        "pipeline": "disclosed",
+        "truth": "not_found",
+        "quote": "Through our terms and services, you have consented to the dissemination of this information to the third parties. Such information shall be limited to your name"
+      },
+      {
+        "policy": "leetcode",
+        "item": "ccpa.disclosed_to",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "Services Providers. We employ third party companies and individuals to facilitate our services (such as maintenance services, database management, web analytics"
+      },
+      {
+        "policy": "nvidia",
+        "item": "ccpa.sources",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "We collect certain personal data from publicly available sources (e.g., the internet) to find individuals and organizations that may be interested in our produc"
+      },
+      {
+        "policy": "nvidia",
+        "item": "ccpa.sell_share_statement",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "NVIDIA does not use, sell, or share “sensitive personal information” as defined by California law. However, our sharing of non-sensitive data with advertising p"
+      },
+      {
+        "policy": "nvidia",
+        "item": "ccpa.limit_sensitive",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "NVIDIA does not use, sell, or share “sensitive personal information” as defined by California law. However, our sharing of non-sensitive data with advertising p"
+      },
+      {
+        "policy": "spotify",
+        "item": "gdpr.dpo",
+        "pipeline": "not_found",
+        "truth": "disclosed",
+        "quote": ""
+      },
+      {
+        "policy": "spotify",
+        "item": "gdpr.legal_basis",
+        "pipeline": "disclosed",
+        "truth": "not_found",
+        "quote": "We may process and share your personal data to comply with a request from courts, authorities, parties to litigation, or other authorized third parties. We will"
+      },
+      {
+        "policy": "spotify",
+        "item": "gdpr.rights",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "It’s your right to... Know/Access Request to know and access the personal data we process about you. To request a copy of your personal data from Spotify, eithe"
+      },
+      {
+        "policy": "stripe",
+        "item": "gdpr.contact",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "To submit a request to exercise any of the rights described above, please contact us using the methods described in the Contact Us section below."
+      },
+      {
+        "policy": "stripe",
+        "item": "gdpr.purposes",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "Analyzing, Improving, and Developing our Services. We collect and process Personal Data throughout our various Services, whether you are an End User, End Custom"
+      },
+      {
+        "policy": "stripe",
+        "item": "gdpr.legal_basis",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "We rely on a number of legal bases to process your Personal Data. Learn More. For some jurisdictions, there may be additional legal bases, which are outlined in"
+      },
+      {
+        "policy": "stripe",
+        "item": "gdpr.automated",
+        "pipeline": "disclosed",
+        "truth": "not_found",
+        "quote": "If we use personal information to make automated decisions that could reasonably be expected to significantly affect your rights or interests, we will provide t"
+      },
+      {
+        "policy": "stripe",
+        "item": "ccpa.categories_collected",
+        "pipeline": "not_found",
+        "truth": "disclosed",
+        "quote": ""
+      },
+      {
+        "policy": "zoom",
+        "item": "gdpr.controller",
+        "pipeline": "not_found",
+        "truth": "disclosed",
+        "quote": ""
+      },
+      {
+        "policy": "zoom",
+        "item": "gdpr.automated",
+        "pipeline": "unclear",
+        "truth": "disclosed",
+        "quote": "Zoom does not engage in this type of profiling of individuals."
+      }
+    ]
+  },
+  "notes": [
+    "Pipeline: first read of the whole policy with a quote per item, two support checks on each quote, then a targeted retry for anything not verified.",
+    "Answer key: one reviewer. Every pipeline quote was read, and every item it did not find was searched for in the policy text. 12 cells I could not call are left out.",
+    "'Unseen' policies were downloaded after the prompts were frozen; 'seen' ones were used to write them, so their numbers are optimistic.",
+    "Unclear counts as not disclosed here. The score says nothing about whether a company follows its policy."
+  ],
+  "suite": "compliance",
+  "title": "Compliance — disclosure checks on real policies",
+  "ran_at": "2026-11-21T17:45:22+00:00",
+  "duration_s": 586.5
+}
