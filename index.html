@@ -3,18 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXUS: building document AI that has to show its evidence</title>
-<meta name="description" content="How I built and measured a document intelligence project: cited chat, a knowledge graph, a privacy-policy checker and annual-report due diligence, including what failed.">
+<title>NEXUS: Document AI with Evidence</title>
+<meta name="description" content="How I built and measured RAG document chat, a knowledge graph, a privacy-policy compliance checker and annual-report due diligence, with results.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#6b4423">
+<meta name="application-name" content="NEXUS">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2040%2040%22%20width=%2240%22%20height=%2240%22%3E%20%3Crect%20width=%2240%22%20height=%2240%22%20rx=%229%22%20fill=%22%23c4931f%22/%3E%20%3Cpath%20d=%22M11%2029V11L29%2029V11%22%20fill=%22none%22%20stroke=%22%232a1f14%22%20stroke-width=%223.6%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%20%3Cg%20fill=%22%23f4ecdc%22%20stroke=%22%232a1f14%22%20stroke-width=%222%22%3E%20%3Ccircle%20cx=%2211%22%20cy=%2211%22%20r=%223.6%22/%3E%3Ccircle%20cx=%2211%22%20cy=%2229%22%20r=%223.6%22/%3E%3Ccircle%20cx=%2229%22%20cy=%2229%22%20r=%223.6%22/%3E%3Ccircle%20cx=%2229%22%20cy=%2211%22%20r=%223.6%22/%3E%20%3C/g%3E%20%3C/svg%3E">
 <meta property="og:type" content="article">
-<meta property="og:title" content="NEXUS: building document AI that has to show its evidence">
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="NEXUS: Document AI with Evidence">
 <meta property="og:description" content="Four features, from the first test to the benchmark, with the results and the failures.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="NEXUS: building document AI that has to show its evidence">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NEXUS: Document AI with Evidence">
 <meta name="twitter:description" content="Four features, from the first test to the benchmark, with the results and the failures.">
-<!-- Add the published address here before going live:
-<link rel="canonical" href="https://YOUR-SITE-URL/">
-<meta property="og:url" content="https://YOUR-SITE-URL/">
--->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://pavithra2870.github.io/Consultancy-AI/", "image": "https://pavithra2870.github.io/Consultancy-AI/docs/screenshots/01-overview.png", "headline": "I built document AI that has to show its evidence", "name": "NEXUS: Document AI with Evidence", "description": "How I built and measured RAG document chat, a knowledge graph, a privacy-policy compliance checker and annual-report due diligence, with results.", "inLanguage": "en", "about": ["Retrieval-augmented generation", "Knowledge graph", "Privacy policy compliance", "Financial due diligence", "LLM evaluation"], "isBasedOn": {"@type": "SoftwareSourceCode", "name": "NEXUS", "codeRepository": "https://github.com/pavithra2870/Consultancy-AI", "programmingLanguage": "Python"}}</script>
+<link rel="canonical" href="https://pavithra2870.github.io/Consultancy-AI/">
+<meta property="og:url" content="https://pavithra2870.github.io/Consultancy-AI/">
+<meta property="og:image" content="https://pavithra2870.github.io/Consultancy-AI/docs/screenshots/01-overview.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The NEXUS app overview page with its measured results">
+<meta name="twitter:image" content="https://pavithra2870.github.io/Consultancy-AI/docs/screenshots/01-overview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Work+Sans:wght@500;600;700&display=swap" rel="stylesheet">
