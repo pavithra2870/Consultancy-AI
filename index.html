@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS: building document AI that has to show its evidence</title>
+<meta name="description" content="How I built and measured a document intelligence project: cited chat, a knowledge graph, a privacy-policy checker and annual-report due diligence, including what failed.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NEXUS: building document AI that has to show its evidence">
+<meta property="og:description" content="Four features, from the first test to the benchmark, with the results and the failures.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NEXUS: building document AI that has to show its evidence">
+<meta name="twitter:description" content="Four features, from the first test to the benchmark, with the results and the failures.">
+<!-- Add the published address here before going live:
+<link rel="canonical" href="https://YOUR-SITE-URL/">
+<meta property="og:url" content="https://YOUR-SITE-URL/">
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Work+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4ecdc; --card:#fbf6ea; --sunk:#ece1c8; --rule:#cdbd9a; --ink:#2a1f14; --muted:#6f5f48;
+  --brown:#6b4423; --mustard:#c4931f; --olive:#5f6d1f; --clay:#a8481f; --sand:#e3d3ae; --stone:#a8997c;
+  --head-bg:#6b4423; --head-ink:#f4ecdc; --accent:#6b4423; --on-ink:#f4ecdc;
+  --font-ui:'Work Sans',system-ui,sans-serif; --font-head:'Archivo',system-ui,sans-serif; --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+:root[data-theme="dark"]{
+  --paper:#1d160f; --card:#2a2117; --sunk:#241c13; --rule:#58472f; --ink:#f1e7d2; --muted:#c3b08d;
+  --brown:#c08a55; --mustard:#d9a93a; --olive:#a2b34e; --clay:#e07a4c; --sand:#4a3b26; --stone:#80704f;
+  --head-bg:#3a2614; --head-ink:#f4ecdc; --accent:#d9a93a; --on-ink:#1d160f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-ui);font-weight:500;font-size:15px;line-height:1.6;overflow-wrap:break-word}
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:800;letter-spacing:-.01em;line-height:1.12;margin:0 0 .5em}
+h1{font-size:clamp(2.1rem,5.2vw,3.5rem);font-weight:900}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);padding-bottom:12px;border-bottom:3px solid var(--ink);margin-bottom:20px}
+h3{font-size:1.1rem}
+h4{font-size:.98rem}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+::selection{background:var(--mustard);color:#2a1f14}
+.wrap{max-width:1920px;margin:0 auto;padding:0 clamp(16px,2.8vw,56px)}
+.band{padding:58px 0}
+.b-blue,.b-green{background:var(--paper)} .b-page,.b-sea{background:var(--card)} .b-sand{background:var(--sunk)}
+.b-page .card,.b-sea .chart,.b-page .chart,.b-sea .node{background:var(--paper)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.lede{font-size:1.12rem;color:var(--muted);max-width:900px}
+
+header{position:sticky;top:0;z-index:20;background:var(--head-bg);color:var(--head-ink)}
+.bar{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:900;font-size:24px;letter-spacing:.04em;margin-right:auto;color:var(--head-ink);text-decoration:none}
+.logo{width:34px;height:34px;flex:none}
+.toggle{display:flex;gap:2px}
+.toggle button{white-space:nowrap}
+.toggle button,.tool{background:none;border:0;border-left:4px solid transparent;border-radius:4px;color:var(--head-ink);font:600 14px var(--font-ui);padding:7px 11px;cursor:pointer;text-decoration:none}
+.toggle button:hover,header .tool:hover{background:rgba(255,255,255,.08)}
+.toggle button[aria-pressed="true"]{background:#f4ecdc;color:#2a1f14;border-left-color:#c4931f}
+dialog .tool{border:2px solid var(--ink);color:var(--ink)}
+.menu{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.burger{display:none}
+
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.counts span{background:var(--sand);border:1px solid var(--rule);border-radius:12px;padding:4px 12px;font-weight:600;font-size:13px}
+.counts b{font-family:var(--font-mono)}
+.btn{display:inline-block;background:var(--ink);color:var(--on-ink);border:2px solid var(--ink);border-radius:4px;text-decoration:none;font-family:var(--font-head);font-weight:800;font-size:14px;padding:10px 18px;margin:0 8px 8px 0}
+.btn:hover{background:var(--brown);border-color:var(--brown)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--sand);border-color:var(--ink)}
+
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.features a{display:block;background:var(--card);border:1.5px solid var(--rule);border-top:5px solid var(--mustard);border-radius:6px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.features b{display:block;font-family:var(--font-head);font-weight:800;font-size:1.2rem;margin-bottom:6px}
+.features span{display:block;font-size:14px;color:var(--muted)}
+.from{display:inline-block;font:800 11px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;background:var(--sand);border:1px solid var(--rule);border-radius:12px;padding:3px 10px;margin-bottom:12px}
+#stack .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:1300px){ #stack .grid{grid-template-columns:repeat(6,minmax(0,1fr))} }
+@media (max-width:900px){ .index,#stack .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.takeaways{display:grid;gap:14px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.takeaways h4{margin:0 0 6px;font-size:1.02rem}
+.takeaways .small{font-size:13.5px}
+.b-sea .takeaways .card{background:var(--paper)}
+.g5{grid-template-columns:repeat(auto-fit,minmax(184px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.finding [data-chart]{min-width:0}
+.card{background:var(--card);border:1.5px solid var(--rule);border-radius:6px;padding:18px 20px}
+.lift{transition:transform .18s ease,border-color .18s ease}
+.lift:hover{transform:translateY(-3px);border-color:var(--brown)}
+.big{font-family:var(--font-head);font-weight:900;font-size:44px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.card h4{margin:10px 0 4px}
+.small{font-size:13px;color:var(--muted);margin:0}
+
+.index{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.index a{display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--rule);border-left:4px solid var(--mustard);border-radius:4px;padding:12px 16px;text-decoration:none;color:var(--ink);font-weight:700;height:100%}
+.index i{font:600 1.1rem var(--font-mono);color:var(--accent);min-width:22px}
+.index small{display:block;color:var(--muted);font-weight:500}
+.index{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){ .index{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .index{grid-template-columns:minmax(0,1fr)} }
+
+.diagram{display:grid;gap:8px;text-align:center}
+.node{background:var(--card);border:1.5px solid var(--rule);border-radius:6px;padding:12px 14px;font-size:14px}
+.node b{display:block;font-family:var(--font-head);font-weight:800}
+.node.strong{border-color:var(--ink);border-width:2px}
+.down{color:var(--muted);font-size:1.3rem;line-height:1}
+.lanes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+.story{margin:24px 0 28px;padding:0;list-style:none;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}
+.story li{counter-increment:step;background:var(--card);border:1.5px solid var(--rule);border-radius:6px;padding:16px 18px}
+.b-sea .story li,.b-page .story li{background:var(--paper)}
+.story li::before{content:counter(step);display:inline-block;min-width:26px;text-align:center;font:600 13px var(--font-mono);background:var(--mustard);color:#2a1f14;border-radius:4px;padding:2px 6px;margin-bottom:10px}
+.story b{display:block;font-family:var(--font-head);font-weight:800;font-size:1.02rem;margin-bottom:4px}
+.story p{margin:0;font-size:14px}
+@media (min-width:1200px){
+  #chat .story{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #compliance .story{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #graph .story,#diligence .story{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+.quote{background:var(--sand);border-radius:3px;padding:0 6px;font-family:var(--font-mono);font-size:.9em}
+
+.pipe{display:block;width:100%;padding:0;margin:0 0 24px;border:1.5px solid var(--rule);border-radius:6px;background:#f4ecdc;cursor:zoom-in;overflow:hidden;font:inherit;color:var(--ink)}
+.pipe svg{display:block;width:100%;height:auto;max-height:460px;padding:10px 0}
+.pipe .hint{margin:0;padding:6px 14px;background:var(--card);border-top:1.5px solid var(--rule);text-align:left}
+.pipe:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+dialog.wide{width:96vw;max-width:1600px}
+dialog .pipe{cursor:default;overflow:auto;border:0;margin:0}
+dialog .pipe svg{min-width:900px;max-height:none;padding:0}
+dialog .pipe .hint{display:none}
+.finding{display:flex;flex-direction:column;gap:12px}
+.finding p{margin:0;font-size:14px}
+.how{margin:0;padding:12px 14px;background:var(--sand);border-radius:6px;font-size:13px;line-height:1.55}
+.how dt{font:800 11px var(--font-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.how dd{margin:2px 0 8px}
+.how dd:last-child{margin-bottom:0}
+.chart{background:var(--card);border:1.5px solid var(--rule);border-radius:6px;padding:16px 18px;cursor:zoom-in;text-align:left;width:100%;color:var(--ink);font:inherit}
+.chart:focus-visible,.tool:focus-visible,.toggle button:focus-visible,th button:focus-visible,.chip:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.c-title{display:block;font-family:var(--font-head);font-weight:800;font-size:15px;margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;font-weight:700;margin:2px 0 8px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.group{display:block;margin-top:10px}
+.g-label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.row{display:grid;grid-template-columns:1fr 78px;gap:8px;align-items:center;margin:3px 0}
+.track{display:block;background:var(--sunk);border:1px solid var(--rule);height:11px;border-radius:2px;overflow:hidden}
+.fill{display:block;height:100%}
+.val{font:600 12.5px var(--font-mono);text-align:right;white-space:nowrap}
+.hint{display:block;font-size:11px;color:var(--muted);margin-top:10px}
+
+dialog{border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);padding:22px;width:min(980px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(42,31,20,.66)}
+dialog .chart{border:0;padding:0;cursor:default;background:transparent}
+dialog .c-title{font-size:1.35rem} dialog .g-label,dialog .val,dialog .legend{font-size:1rem} dialog .track{height:20px} dialog .row{grid-template-columns:1fr 100px} dialog .hint{display:none}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.filters .label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);min-width:74px}
+.chip{border:1px solid var(--rule);background:var(--sand);color:var(--ink);font:600 13px var(--font-ui);padding:5px 12px;border-radius:12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:var(--on-ink)}
+input[type=search]{font:500 14px var(--font-ui);padding:8px 11px;border-radius:4px;border:1.5px solid var(--rule);background:var(--sunk);color:var(--ink);width:min(300px,100%)}
+.table-box{overflow-x:auto;background:var(--card);border:1.5px solid var(--rule);border-radius:6px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--sunk);border-bottom:2px solid var(--ink)}
+th button{all:unset;cursor:pointer;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+th[aria-sort="ascending"] button::after{content:" \2191"} th[aria-sort="descending"] button::after{content:" \2193"}
+td.num{font-family:var(--font-mono);font-weight:600;white-space:nowrap}
+.cap{font-size:13px;color:var(--muted);margin:8px 4px 0}
+
+footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:3px solid var(--ink)}
+[hidden]{display:none!important}
+.js .fade{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.js .fade.in{opacity:1;transform:none}
+
+@media (max-width:1079px){
+  .nav-ready .burger{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:5px;width:42px;height:38px;padding:0 9px;background:none;border:1.5px solid rgba(244,236,220,.45);border-radius:4px;cursor:pointer}
+  .burger span{display:block;flex:none;height:3px;border-radius:2px;background:var(--head-ink);transition:transform .18s ease,opacity .18s ease}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .burger:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+  .menu{width:100%}
+  .nav-ready .menu{display:none;flex-direction:column;align-items:stretch;gap:2px;padding:6px 0 4px;max-height:calc(100vh - 70px);overflow-y:auto}
+  .nav-ready .menu.open{display:flex}
+  .nav-ready .menu .toggle{flex-direction:column}
+  .nav-ready .menu .toggle button,.nav-ready .menu .tool{text-align:left;font-size:15px;padding:11px 12px}
+  .nav-ready .menu .tool{border-top:1px solid rgba(244,236,220,.18);border-radius:0}
+}
+@media (max-width:1100px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .takeaways{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){ .hero{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:640px){
+  .g4,.takeaways,.features,.story,.index,#stack .grid{grid-template-columns:minmax(0,1fr)}
+  .band{padding:40px 0}
+  .g2,.g3,.index{grid-template-columns:1fr}
+  .big{font-size:38px}
+  .bar{gap:4px;padding-left:12px;padding-right:12px}
+  .brand{font-size:19px;gap:7px}
+  .logo{width:27px;height:27px}
+  table,tbody,tr,td{display:block}
+  thead tr{display:flex;flex-wrap:wrap;background:var(--sunk);padding:6px 4px;border-bottom:2px solid var(--ink)}
+  thead{display:block} th{border:0;padding:4px 8px}
+  tbody tr{border-bottom:1px solid var(--rule);padding:10px 4px}
+  td{border:0;padding:2px 10px}
+  td.num{font-size:1.1rem}
+  td::before{content:attr(data-l) ": ";font:700 11px var(--font-ui);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .fade{opacity:1;transform:none;transition:none}
+  .lift,.lift:hover{transition:none;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#c4931f"/><path d="M11 29V11L29 29V11" fill="none" stroke="#2a1f14" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#f4ecdc" stroke="#2a1f14" stroke-width="2"><circle cx="11" cy="11" r="3.6"/><circle cx="11" cy="29" r="3.6"/><circle cx="29" cy="29" r="3.6"/><circle cx="29" cy="11" r="3.6"/></g></svg>NEXUS</a>
+    <button type="button" class="burger" id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="menu" id="menu">
+    <div class="toggle" role="group" aria-label="View">
+      <button type="button" data-view="story" aria-pressed="true">Story</button>
+      <button type="button" data-view="chat" aria-pressed="false">Document chat</button>
+      <button type="button" data-view="graph" aria-pressed="false">Knowledge graph</button>
+      <button type="button" data-view="compliance" aria-pressed="false">Compliance</button>
+      <button type="button" data-view="diligence" aria-pressed="false">Due diligence</button>
+      <button type="button" data-view="dashboard" aria-pressed="false">Dashboard</button>
+    </div>
+    <a class="tool" href="https://github.com/pavithra2870/Consultancy-AI" target="_blank" rel="noopener">Code</a>
+    <button type="button" class="tool" id="theme" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ═════════════════════════════ STORY ═════════════════════════════ -->
+<div id="story">
+
+<section class="band b-blue">
+  <div class="wrap hero">
+    <div>
+      <div class="kicker">A project write-up</div>
+      <h1>I built document AI that has to show its evidence.</h1>
+      <p class="lede">In this project I built four features. For each one I show how it went from the first test to the final result, and where it still falls short.</p>
+      <div class="counts"><span>4 features</span><span>Evaluation suite</span><span>Tests</span></div>
+      <a class="btn" href="#index">Read the story</a>
+      <a class="btn ghost" href="#dashboard">See all results</a>
+    </div>
+    <div class="features">
+      <a class="lift" href="#chat"><b>Document chat</b><span>Ask your documents questions and get answers with numbered citations, or a refusal.</span></a>
+      <a class="lift" href="#graph"><b>Knowledge graph</b><span>See who acquired, funded, partnered with or competes with whom, with the sentence behind it.</span></a>
+      <a class="lift" href="#compliance"><b>Compliance</b><span>Check what a privacy policy states under GDPR and Californian law, with the quote.</span></a>
+      <a class="lift" href="#diligence"><b>Due diligence</b><span>Read an annual report for key figures and risks, each checked against the filing.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band b-page">
+  <div class="wrap">
+    <h2>Five numbers</h2>
+    <div class="grid g5">
+      <div class="card lift fade"><div class="big" data-count="0.98" data-dec="2">0.98</div><h4>Right passage in the top 5</h4><p class="small">Public question set, 300 questions over 1,204 paragraphs.</p></div>
+      <div class="card lift fade"><div class="big" data-count="41.7" data-dec="1">41.7</div><h4>Annual-report questions</h4><p class="small">The benchmark paper reports 43.5 for GPT-4-Turbo, on a different sample.</p></div>
+      <div class="card lift fade"><div class="big"><span data-count="12" data-dec="0">12</span>/14</div><h4>Graph facts found</h4><p class="small">On text written before I fixed anything. It was 8 of 14.</p></div>
+      <div class="card lift fade"><div class="big" data-count="0.99" data-dec="2">0.99</div><h4>Compliance precision</h4><p class="small">Four policies the prompts had never seen. A small sample.</p></div>
+      <div class="card lift fade"><div class="big"><span data-count="20" data-dec="0">20</span>/20</div><h4>Key financial figures right</h4><p class="small">Up from 1 of 15. I tuned on these same filings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band b-sand" id="index">
+  <div class="wrap">
+    <h2>Contents</h2>
+    <ol class="index">
+      <li><a class="lift" href="#how"><i>1</i><span>How it works<small>One idea under four features</small></span></a></li>
+      <li><a class="lift" href="#stack"><i>2</i><span>Tech stack<small>What it is built with</small></span></a></li>
+      <li><a class="lift" href="#chat"><i>3</i><span>Document chat<small>From typing "hey" to a public benchmark</small></span></a></li>
+      <li><a class="lift" href="#graph"><i>4</i><span>Knowledge graph<small>From zero facts to useful ones</small></span></a></li>
+      <li><a class="lift" href="#compliance"><i>5</i><span>Compliance<small>A good score that meant nothing</small></span></a></li>
+      <li><a class="lift" href="#diligence"><i>6</i><span>Due diligence<small>The tool that read the cover page</small></span></a></li>
+      <li><a class="lift" href="#surprises"><i>7</i><span>Surprises<small>Things I did not expect</small></span></a></li>
+      <li><a class="lift" href="#failed"><i>8</i><span>Where I failed<small>The mistakes worth telling</small></span></a></li>
+      <li><a class="lift" href="#learnt"><i>9</i><span>Key takeaways<small>What I learnt</small></span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band b-green" id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>One document, four features</h2>
+    <p class="lede">I started from an older project of mine with twelve modules. Several were thin wrappers around a language model and none was measured. I kept what I could put a number on, and later narrowed it to the four features that share one idea: answer from a document you own, then check the answer against it.</p>
+    <div class="diagram fade" aria-label="Diagram of how a document flows through the four features">
+      <div class="node strong"><b>Your document</b>PDF or text</div>
+      <div class="down" aria-hidden="true">&darr;</div>
+      <div class="lanes">
+        <div class="node"><b>Document chat</b>shared search, then a model with numbered citations</div>
+        <div class="node"><b>Knowledge graph</b>grammar rules over each sentence, no language model</div>
+        <div class="node"><b>Compliance</b>a model quotes the policy, two checks judge the quote</div>
+        <div class="node"><b>Due diligence</b>shared search, quoted claims, rules write the verdict</div>
+      </div>
+      <div class="down" aria-hidden="true">&darr;</div>
+      <div class="node strong"><b>An answer with its evidence</b>or a refusal when there is none</div>
+    </div>
+  </div>
+</section>
+
+<section class="band b-page" id="stack">
+  <div class="wrap">
+    <div class="kicker">Tech stack</div>
+    <h2>What it is built with</h2>
+    <div class="grid g3">
+      <div class="card lift"><h4>Backend</h4><p class="small">Python 3.10, FastAPI, Pydantic</p></div>
+      <div class="card lift"><h4>Search</h4><p class="small">BM25, FAISS, MiniLM embeddings, a cross-encoder reranker</p></div>
+      <div class="card lift"><h4>Language models</h4><p class="small">A 4B model running locally through Ollama, and an optional hosted model of about 30B</p></div>
+      <div class="card lift"><h4>Language tools</h4><p class="small">spaCy, NetworkX, a DeBERTa entailment model for scoring</p></div>
+      <div class="card lift"><h4>Documents</h4><p class="small">PyMuPDF, pdfplumber, RapidOCR</p></div>
+      <div class="card lift"><h4>Interface and tests</h4><p class="small">React, Vite, Recharts, pytest</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band b-blue" id="chat">
+  <div class="wrap">
+    <div class="kicker">Document chat</div>
+    <h2>From typing "hey" to a public benchmark</h2>
+    <ol class="story">
+      <li class="fade"><b>One search instead of four</b><p>The old project had four separate retrievers that disagreed. I replaced them with one: keyword and meaning search, merged, then reranked. Testing and the app run the same code.</p></li>
+      <li class="fade"><b>Teaching it to say no</b><p>If the best passage scores too low, it refuses without calling a model. I removed 6 articles from the library and asked about them to test that line.</p></li>
+      <li class="fade"><b>Then I typed "hey"</b><p>It replied that the question was not answerable and showed five unrelated passages. Next, <span class="quote">"so wat does this document tell"</span> was refused too. My benchmark used tidy, specific questions. Real people do not type like that.</p></li>
+      <li class="fade"><b>Replacing patches with a router</b><p>A vague two-part question about what I would get from studying a book was refused. Pattern matching would keep breaking, so one model call now sorts each message into chat, question, overview or several questions. I added saved memory and OCR for scanned pages.</p></li>
+      <li class="fade"><b>"Give me 10 key takeaways"</b><p>No single passage matches that. I built two fixes and raced them: retrying harder when the first search is weak (a "ladder"), and writing section summaries at upload.</p></li>
+      <li class="fade"><b>Local or hosted</b><p>I ran the same 39 questions on the 4B local model and on the hosted one.</p></li>
+      <li class="fade"><b>Dropping a use case</b><p>I wanted it to help me study books. It kept citing the wrong chapter, because passages do not know which chapter they came from. Published results suggest that putting the whole book in the prompt does as well or better, so I dropped it.</p></li>
+      <li class="fade"><b>A test I did not write</b><p>I scored 303 questions over 20 real company annual reports from a published benchmark.</p></li>
+    </ol>
+    <button type="button" class="pipe fade" aria-label="Document chat pipeline, click to enlarge"><svg role="img" aria-label="Document chat pipeline" xmlns="http://www.w3.org/2000/svg" viewBox="24 84 1152 492" font-family="Work Sans, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-chat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a1f14"/></marker>
+  </defs>
+  <rect width="1200" height="690" fill="#f4ecdc"/>
+  <text x="40" y="46" font-size="24" font-weight="800" fill="#2a1f14">Document chat: conversation layer + retrieval layer</text>
+  <text x="40" y="68" font-size="13.5" font-weight="600" fill="#6f5f48">A router decides what each message needs. Retrieval, ranking and refusal stay the same underneath.</text>
+
+  <text x="40" y="104" font-size="13" font-weight="800" fill="#6f5f48">1 · INGEST (once per file)</text>
+  <g font-size="13" font-weight="700" fill="#2a1f14" text-anchor="middle">
+    <rect x="40" y="116" width="130" height="64" rx="5" fill="#6b4423"/><text x="105" y="144" fill="#f4ecdc">Upload</text><text x="105" y="163" fill="#f4ecdc" font-weight="600" font-size="11.5">PDF · TXT · MD</text>
+    <rect x="200" y="116" width="170" height="64" rx="5" fill="#ece1c8"/><text x="285" y="144">Text layer</text><text x="285" y="163" font-weight="600" font-size="11.5">read page by page</text>
+    <rect x="400" y="116" width="220" height="64" rx="5" fill="#c4931f"/><text x="510" y="144">OCR on scanned pages</text><text x="510" y="163" font-weight="600" font-size="11.5">RapidOCR, only pages with little text</text>
+    <rect x="650" y="116" width="150" height="64" rx="5" fill="#ece1c8"/><text x="725" y="144">Chunking</text><text x="725" y="163" font-weight="600" font-size="11.5">sentence-aware, overlap</text>
+    <rect x="830" y="116" width="330" height="64" rx="5" fill="#5f6d1f"/><text x="995" y="144" fill="#f4ecdc">Hybrid index</text><text x="995" y="163" fill="#f4ecdc" font-weight="600" font-size="11.5">dense (FAISS, MiniLM) + BM25 · re-upload replaces</text>
+  </g>
+  <g stroke="#2a1f14" stroke-width="2.5" fill="none" marker-end="url(#arrow-chat)">
+    <line x1="170" y1="148" x2="198" y2="148"/>
+    <line x1="370" y1="148" x2="398" y2="148"/>
+    <line x1="620" y1="148" x2="648" y2="148"/>
+    <line x1="800" y1="148" x2="828" y2="148"/>
+  </g>
+
+  <text x="40" y="226" font-size="13" font-weight="800" fill="#6f5f48">2 · CHAT (every message)</text>
+  <g font-size="13" font-weight="700" fill="#2a1f14" text-anchor="middle">
+    <rect x="40" y="250" width="120" height="64" rx="5" fill="#6b4423"/><text x="100" y="278" fill="#f4ecdc">Message</text><text x="100" y="297" fill="#f4ecdc" font-weight="600" font-size="11.5">any wording</text>
+    <rect x="200" y="250" width="170" height="64" rx="5" fill="#c4931f"/><text x="285" y="278">Router</text><text x="285" y="297" font-weight="600" font-size="11.5">one JSON call, no regex</text>
+
+    <rect x="420" y="236" width="230" height="46" rx="5" fill="#ece1c8"/><text x="535" y="256">chat</text><text x="535" y="272" font-weight="600" font-size="11">greeting, thanks, about the tool</text>
+    <rect x="420" y="296" width="230" height="46" rx="5" fill="#ece1c8"/><text x="535" y="316">question</text><text x="535" y="332" font-weight="600" font-size="11">+ standalone rewrite if it's a follow-up</text>
+    <rect x="420" y="356" width="230" height="46" rx="5" fill="#ece1c8"/><text x="535" y="376">overview</text><text x="535" y="392" font-weight="600" font-size="11">summary, what will I get from it</text>
+    <rect x="420" y="416" width="230" height="46" rx="5" fill="#ece1c8"/><text x="535" y="436">multi_part</text><text x="535" y="452" font-weight="600" font-size="11">several questions in one message</text>
+
+    <rect x="700" y="236" width="460" height="46" rx="5" fill="#2a1f14"/><text x="930" y="256" fill="#f4ecdc">Short reply</text><text x="930" y="272" fill="#cdbd9a" font-weight="600" font-size="11">no retrieval · knows which documents are indexed</text>
+
+    <rect x="700" y="296" width="250" height="166" rx="5" fill="#5f6d1f"/>
+    <text x="825" y="322" fill="#f4ecdc">Retrieve</text>
+    <text x="825" y="346" fill="#f4ecdc" font-weight="600" font-size="11.5">BM25 + dense → RRF → cross-encoder</text>
+    <text x="825" y="368" fill="#f4ecdc" font-weight="600" font-size="11.5">question: original + rewrite, fused</text>
+    <text x="825" y="390" fill="#f4ecdc" font-weight="600" font-size="11.5">multi_part: each part searched</text>
+    <text x="825" y="412" fill="#f4ecdc" font-weight="600" font-size="11.5">overview: excerpts spread across</text>
+    <text x="825" y="428" fill="#f4ecdc" font-weight="600" font-size="11.5">the document, gate skipped</text>
+
+    <rect x="990" y="296" width="170" height="80" rx="5" fill="#c4931f"/><text x="1075" y="324">Abstention gate</text><text x="1075" y="344" font-weight="600" font-size="11">best score below threshold</text><text x="1075" y="360" font-weight="600" font-size="11">→ refuse, no answer call</text>
+    <rect x="990" y="406" width="170" height="56" rx="5" fill="#2a1f14"/><text x="1075" y="430" fill="#f4ecdc">Local or hosted model</text><text x="1075" y="448" fill="#cdbd9a" font-weight="600" font-size="11">only from the passages</text>
+
+    <rect x="700" y="500" width="460" height="64" rx="5" fill="#6b4423"/><text x="930" y="528" fill="#f4ecdc">Answer with citations [1][2]</text><text x="930" y="547" fill="#e3d3ae" font-weight="600" font-size="11.5">parts the documents don't cover are marked "not stated"</text>
+
+    <rect x="40" y="380" width="330" height="110" rx="5" fill="#ece1c8"/>
+    <text x="205" y="406">Chat memory (saved to disk)</text>
+    <text x="205" y="428" font-weight="600" font-size="11.5">recent turns word for word</text>
+    <text x="205" y="446" font-weight="600" font-size="11.5">+ running summary of older turns</text>
+    <text x="205" y="464" font-weight="600" font-size="11.5">+ searchable archive for far-back questions</text>
+    <text x="205" y="482" font-weight="600" font-size="11">Clear memory resets this, never the documents</text>
+  </g>
+  <g stroke="#2a1f14" stroke-width="2.5" fill="none" marker-end="url(#arrow-chat)">
+    <line x1="160" y1="282" x2="198" y2="282"/>
+    <line x1="285" y1="378" x2="285" y2="316"/>
+    <line x1="395" y1="259" x2="418" y2="259"/>
+    <line x1="395" y1="319" x2="418" y2="319"/>
+    <line x1="395" y1="379" x2="418" y2="379"/>
+    <line x1="395" y1="439" x2="418" y2="439"/>
+    <line x1="650" y1="259" x2="698" y2="259"/>
+    <line x1="650" y1="319" x2="698" y2="319"/>
+    <line x1="650" y1="379" x2="698" y2="379"/>
+    <line x1="650" y1="439" x2="698" y2="439"/>
+    <line x1="950" y1="336" x2="988" y2="336"/>
+    <line x1="1075" y1="376" x2="1075" y2="404"/>
+    <line x1="1075" y1="462" x2="1075" y2="498"/>
+  </g>
+  <path d="M370 282 L395 282 L395 259 M395 282 L395 439" stroke="#2a1f14" stroke-width="2.5" fill="none"/>
+
+  <text x="40" y="620" font-size="13" font-weight="700" fill="#6f5f48">Measured on the retrieval layer: recall@5 0.98 / MRR 0.94 on SQuAD v2 · article hit@5 0.95 on GDPR · abstention AUROC 0.996</text>
+  <text x="40" y="642" font-size="13" font-weight="700" fill="#6f5f48">The conversation layer was later tested on a 48-question set.</text>
+</svg><span class="hint">The pipeline today. Click to enlarge.</span></button>
+    <div class="grid g2">
+      <div class="finding fade"><div data-chart="ablation"></div><dl class="how"><dt>Metric</dt><dd>MRR (mean reciprocal rank). It rewards putting the right passage near the top: 1 if it is first, 0.5 if second, 0 if not in the top 10, averaged over all questions.</dd><dt>How it was measured</dt><dd>300 public questions, where the right answer is the paragraph each was written about, and 300 GDPR questions, where it is the right article. Scored automatically.</dd></dl><p>The reranker did the work. Merging keyword and meaning search beat meaning search alone but only tied keyword search, and on legal questions it lost to it. The reranker costs about 2 seconds a question on my processor.</p></div>
+      <div class="finding fade"><div data-chart="ladder"></div><dl class="how"><dt>Metric</dt><dd>Topic coverage: the share of the points a good answer should mention that actually appear in it.</dd><dt>How it was measured</dt><dd>14 whole-document questions over 3 PDFs, each answered with every fix, matched by plain text. "Router off" imitates a question being sent the wrong way. A correct paraphrase can be missed.</dd></dl><p>Summaries helped when the router sent a question the right way; the ladder helped when it did not. Only using both did well either way, so I kept both.</p></div>
+      <div class="finding fade"><div data-chart="speed"></div><dl class="how"><dt>Metric</dt><dd>Median seconds per answer: half the answers were faster than this, half slower.</dd><dt>How it was measured</dt><dd>The same 39 questions on both models, local one on my processor. The 0.95 against 0.90 and 0.72 against 0.77 below are the share of expected facts or topics found in the answers, by text match.</dd></dl><p>Answer quality was close: 0.95 against 0.90 on specific questions, 0.72 against 0.77 on whole-document ones. The real difference is speed, about 13 times, against sending the document text away.</p></div>
+      <div class="finding fade"><div data-chart="reports"></div><dl class="how"><dt>Metric</dt><dd>The benchmark's own score from 0 to 100, which compares the numbers and words in an answer with the expected ones. Units and signs must be right.</dd><dt>How it was measured</dt><dd>303 questions over 20 reports, each asked against its own report, scored by the benchmark's scorer. The paper's models used a different sample. The 85% below is my own check of whether the needed figures were in the top 5 passages.</dd></dl><p>Search found the evidence in the top 5 about 85% of the time by my own measure. The loss is in answering: sums get skipped, units rewritten and signs flipped. I have not fixed that.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band b-sea" id="graph">
+  <div class="wrap">
+    <div class="kicker">Knowledge graph</div>
+    <h2>From zero facts to useful ones</h2>
+    <ol class="story">
+      <li class="fade"><b>Zero facts in 9 milliseconds</b><p>My first test found nothing. The language library was loaded with its first layer, the one that turns words into numbers, switched off. Later steps guessed blindly and never raised an error. Switching it on took the sample from 0 facts to 10.</p></li>
+      <li class="fade"><b>Small wrong things</b><p>"Apple" merged into "Apple Music". "He" pointed at the wrong person. Two separate Microsoft investments in OpenAI, years apart, collapsed into one.</p></li>
+      <li class="fade"><b>Making it useful</b><p>I asked who would use it and for what. That gave the features: deal categories, year and amount, company profiles, "what's new" per upload, and questions answered only from stored facts, each with its sentence.</p></li>
+      <li class="fade"><b>Measuring it properly</b><p>It looked fine on my demo text. Reading edges one by one, only 57% were useful there, and on a real annual report 2 of 30 random edges were.</p></li>
+      <li class="fade"><b>General fixes only</b><p>Dates and generic words had become targets, page headers had become companies, sentences merged after "Inc.", and "we" pointed at nobody. I wrote a test text before changing anything and never tuned on it.</p></li>
+    </ol>
+    <button type="button" class="pipe fade" aria-label="Knowledge graph pipeline, click to enlarge"><svg role="img" aria-label="Knowledge graph pipeline" xmlns="http://www.w3.org/2000/svg" viewBox="24 84 1152 446" font-family="Work Sans, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-graph" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a1f14"/></marker>
+  </defs>
+  <rect width="1200" height="540" fill="#f4ecdc"/>
+  <text x="40" y="46" font-size="24" font-weight="800" fill="#2a1f14">Knowledge Graph: from documents to checked facts</text>
+  <text x="40" y="68" font-size="13.5" font-weight="600" fill="#6f5f48">Rules over a dependency parse, not a model guessing relations. Every edge keeps the sentence it came from.</text>
+  <text x="40" y="104" font-size="13" font-weight="800" fill="#6f5f48">1 · BUILD (once per document)</text>
+  <rect x="40" y="118" width="197" height="95" rx="5" fill="#6b4423"/>
+  <text x="138" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Upload</text>
+  <text x="138" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">PDF · TXT · MD</text>
+  <text x="138" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">or everything in the</text>
+  <text x="138" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">RAG knowledge base</text>
+  <line x1="239" y1="166" x2="268" y2="166" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-graph)"/>
+  <rect x="271" y="118" width="197" height="95" rx="5" fill="#ece1c8"/>
+  <text x="369" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Clean and split</text>
+  <text x="369" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">by paragraph, so a heading</text>
+  <text x="369" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">never joins two sentences</text>
+  <line x1="470" y1="166" x2="499" y2="166" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-graph)"/>
+  <rect x="502" y="118" width="197" height="95" rx="5" fill="#ece1c8"/>
+  <text x="600" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">spaCy parse</text>
+  <text x="600" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">tokens, entities, the</text>
+  <text x="600" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">dependency tree</text>
+  <line x1="700" y1="166" x2="729" y2="166" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-graph)"/>
+  <rect x="732" y="118" width="197" height="95" rx="5" fill="#c4931f"/>
+  <text x="831" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Resolve who is who</text>
+  <text x="831" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"we / our" → the filing company</text>
+  <text x="831" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"he / she / it" → nearest</text>
+  <text x="831" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">earlier mention</text>
+  <line x1="931" y1="166" x2="960" y2="166" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-graph)"/>
+  <rect x="963" y="118" width="197" height="95" rx="5" fill="#5f6d1f"/>
+  <text x="1062" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Triple rules</text>
+  <text x="1062" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">active · passive · apposition</text>
+  <text x="1062" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">prepositional · conjunction</text>
+  <text x="1062" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">both ends must be named things</text>
+  <text x="40" y="243" font-size="13" font-weight="800" fill="#6f5f48">2 · ENRICH AND MERGE</text>
+  <rect x="40" y="257" width="254" height="95" rx="5" fill="#ece1c8"/>
+  <text x="167" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Category</text>
+  <text x="167" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">acquisition · investment</text>
+  <text x="167" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">partnership · competition</text>
+  <text x="167" y="335" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">supply · leadership · launch</text>
+  <line x1="296" y1="304" x2="326" y2="304" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-graph)"/>
+  <rect x="328" y="257" width="254" height="95" rx="5" fill="#ece1c8"/>
+  <text x="456" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Year and amount</text>
+  <text x="456" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">read from the evidence</text>
+  <text x="456" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">sentence, not guessed</text>
+  <line x1="585" y1="304" x2="614" y2="304" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-graph)"/>
+  <rect x="617" y="257" width="254" height="95" rx="5" fill="#c4931f"/>
+  <text x="744" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Alias merging</text>
+  <text x="744" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"Apple Inc." = "Apple"</text>
+  <text x="744" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"Apple" ≠ "Apple Music"</text>
+  <line x1="874" y1="304" x2="902" y2="304" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-graph)"/>
+  <rect x="906" y="257" width="254" height="95" rx="5" fill="#5f6d1f"/>
+  <text x="1033" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Workspace graph</text>
+  <text x="1033" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">each edge: evidence + the</text>
+  <text x="1033" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">documents that support it</text>
+  <text x="1033" y="335" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">remove a file → its facts go</text>
+  <text x="40" y="382" font-size="13" font-weight="800" fill="#6f5f48">3 · USE</text>
+  <rect x="40" y="396" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="138" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Browse</text>
+  <text x="138" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">graph · filters</text>
+  <text x="138" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">deal feed</text>
+  <text x="138" y="474" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">what's new per upload</text>
+  <rect x="271" y="396" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="369" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Search and paths</text>
+  <text x="369" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">search a name</text>
+  <text x="369" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">neighbours</text>
+  <text x="369" y="474" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">shortest path</text>
+  <rect x="502" y="396" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="600" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Company profile</text>
+  <text x="600" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">who it bought, backed,</text>
+  <text x="600" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">partners with, competes with</text>
+  <rect x="732" y="396" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="831" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Ask</text>
+  <text x="831" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">rule-based intent, no model</text>
+  <text x="831" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">cited facts, or "not in the graph"</text>
+  <rect x="963" y="396" width="197" height="95" rx="5" fill="#6b4423"/>
+  <text x="1062" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Export</text>
+  <text x="1062" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">CSV</text>
+  <text x="1062" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">GraphML</text>
+</svg><span class="hint">The pipeline today. Click to enlarge.</span></button>
+    <div class="grid g2">
+      <div class="finding fade"><div data-chart="kgFacts"></div><dl class="how"><dt>Metric</dt><dd>Recall: of the facts really written in the text, the share that ended up in the graph.</dd><dt>How it was measured</dt><dd>I listed the facts in each text, then counted which ones the graph holds. 14 facts in the held-back text and 35 in the press-release files, judged by me.</dd></dl><p>On the text I held back, facts found went from 8 to 12 of 14. The press-release files improved too, but I used those while fixing, so they count for less.</p></div>
+      <div class="finding fade"><div data-chart="kgUseful"></div><dl class="how"><dt>Metric</dt><dd>Useful edges: links that are true to their sentence and have a company, person or product at both ends.</dd><dt>How it was measured</dt><dd>I read each link against the sentence it came from. All links for the two small texts, and 30 picked at random from the annual report. One reviewer.</dd></dl><p>Dense report prose is still hard for rules: on the annual report, 11 of 30 edges are useful now. Many others are true but dull, like trademark statements.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band b-sand" id="compliance">
+  <div class="wrap">
+    <div class="kicker">Compliance</div>
+    <h2>A good score that meant nothing</h2>
+    <ol class="story">
+      <li class="fade"><b>It looked great</b><p>The first version compared single sentences against rules. On 54 short snippets it scored 0.81 accuracy (verdicts that matched my labels) and 0.94 precision on violations (flagged ones that were real).</p></li>
+      <li class="fade"><b>Then seven real policies</b><p>I read all 68 findings. Not one of the 12 "violations" was real. All 12 health-law findings were spurious. I paused the feature.</p></li>
+      <li class="fade"><b>Asking a better question</b><p>A policy shows what a company says, not what it does. So "violation" was the wrong output. Now each item is disclosed with a quote, needs review, or not found. I covered GDPR notice items and Californian ones, and dropped health law, for which I found no labelled data.</p></li>
+      <li class="fade"><b>Real quotes that prove nothing</b><p>A model read each whole policy and quoted it. All 122 quotes were really in the policy, yet about 7 of 36 I checked did not prove their item. A marketing opt-out was offered as the right to withdraw consent.</p></li>
+      <li class="fade"><b>Checking the quote, then searching again</b><p>I tried an entailment model as the judge: it flagged 31 of 74 mostly good quotes and passed a bad one with 0.99 confidence. Two differently worded model questions worked better, with a second targeted search for anything not verified.</p></li>
+      <li class="fade"><b>Freezing it</b><p>I stopped changing the prompts and ran four policies downloaded afterwards: Dropbox, GitHub, Spotify and Zoom.</p></li>
+    </ol>
+    <button type="button" class="pipe fade" aria-label="Compliance pipeline, click to enlarge"><svg role="img" aria-label="Compliance pipeline" xmlns="http://www.w3.org/2000/svg" viewBox="24 84 1152 526" font-family="Work Sans, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-compliance" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a1f14"/></marker>
+  </defs>
+  <rect width="1200" height="645" fill="#f4ecdc"/>
+  <text x="40" y="46" font-size="24" font-weight="800" fill="#2a1f14">Compliance: what the policy states, with the passage that proves it</text>
+  <text x="40" y="68" font-size="13.5" font-weight="600" fill="#6f5f48">The model reads, a quote proves, code decides. It reports what a policy says, not what the company does.</text>
+  <text x="40" y="104" font-size="13" font-weight="800" fill="#6f5f48">1 · FIRST READ</text>
+  <rect x="40" y="118" width="254" height="95" rx="5" fill="#6b4423"/>
+  <text x="167" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Policy</text>
+  <text x="167" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">upload PDF · TXT, or paste</text>
+  <text x="167" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">choose GDPR Art 13 and / or CCPA</text>
+  <line x1="296" y1="166" x2="326" y2="166" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-compliance)"/>
+  <rect x="328" y="118" width="254" height="95" rx="5" fill="#ece1c8"/>
+  <text x="456" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Items</text>
+  <text x="456" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">14 per regulation,</text>
+  <text x="456" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">each one thing a reader</text>
+  <text x="456" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">can find or not find</text>
+  <line x1="585" y1="166" x2="614" y2="166" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-compliance)"/>
+  <rect x="617" y="118" width="254" height="95" rx="5" fill="#c4931f"/>
+  <text x="744" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Hosted model, whole policy</text>
+  <text x="744" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">per item: disclosed or not found</text>
+  <text x="744" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">plus one verbatim passage</text>
+  <line x1="874" y1="166" x2="902" y2="166" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-compliance)"/>
+  <rect x="906" y="118" width="254" height="95" rx="5" fill="#2a1f14"/>
+  <text x="1033" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Passage in the policy?</text>
+  <text x="1033" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">checked in code;</text>
+  <text x="1033" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">an invented passage is thrown away</text>
+  <text x="40" y="243" font-size="13" font-weight="800" fill="#6f5f48">2 · JUDGE EACH PASSAGE TWICE</text>
+  <rect x="40" y="257" width="197" height="78" rx="5" fill="#c4931f"/>
+  <text x="138" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Check A</text>
+  <text x="138" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"Does this passage by itself</text>
+  <text x="138" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">state the item?"  yes / no</text>
+  <line x1="239" y1="296" x2="268" y2="296" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-compliance)"/>
+  <rect x="271" y="257" width="197" height="78" rx="5" fill="#c4931f"/>
+  <text x="369" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Check B</text>
+  <text x="369" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"Using only the passage, is this</text>
+  <text x="369" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">statement true?"  true / false</text>
+  <line x1="470" y1="296" x2="499" y2="296" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-compliance)"/>
+  <rect x="502" y="257" width="197" height="78" rx="5" fill="#2a1f14"/>
+  <text x="600" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Both agree yes</text>
+  <text x="600" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">verified</text>
+  <rect x="732" y="257" width="197" height="78" rx="5" fill="#2a1f14"/>
+  <text x="831" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">They disagree</text>
+  <text x="831" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">unclear: a person should look</text>
+  <rect x="963" y="257" width="197" height="78" rx="5" fill="#2a1f14"/>
+  <text x="1062" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Both no</text>
+  <text x="1062" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">rejected: kept apart, shown greyed</text>
+  <text x="40" y="365" font-size="13" font-weight="800" fill="#6f5f48">3 · TARGETED RETRY (only for items not verified)</text>
+  <rect x="40" y="379" width="254" height="95" rx="5" fill="#5f6d1f"/>
+  <text x="167" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Search the policy</text>
+  <text x="167" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">BM25 + dense + rerank,</text>
+  <text x="167" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">the 4 closest passages</text>
+  <text x="167" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">for each item</text>
+  <line x1="296" y1="426" x2="326" y2="426" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-compliance)"/>
+  <rect x="328" y="379" width="254" height="95" rx="5" fill="#c4931f"/>
+  <text x="456" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Ask again</text>
+  <text x="456" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">answer from only those</text>
+  <text x="456" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">passages, with a quote</text>
+  <line x1="585" y1="426" x2="614" y2="426" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-compliance)"/>
+  <rect x="617" y="379" width="254" height="95" rx="5" fill="#2a1f14"/>
+  <text x="744" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Same checks</text>
+  <text x="744" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">quote in the policy, then</text>
+  <text x="744" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">checks A and B</text>
+  <line x1="874" y1="426" x2="902" y2="426" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-compliance)"/>
+  <rect x="906" y="379" width="254" height="95" rx="5" fill="#ece1c8"/>
+  <text x="1033" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Replace or keep</text>
+  <text x="1033" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">verified → replaces the answer</text>
+  <text x="1033" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">never makes a verified item worse</text>
+  <text x="40" y="504" font-size="13" font-weight="800" fill="#6f5f48">4 · RESULT</text>
+  <rect x="40" y="518" width="254" height="78" rx="5" fill="#5f6d1f"/>
+  <text x="167" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Disclosed</text>
+  <text x="167" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">both checks passed</text>
+  <text x="167" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">the quote is shown</text>
+  <rect x="328" y="518" width="254" height="78" rx="5" fill="#c4931f"/>
+  <text x="456" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Needs review</text>
+  <text x="456" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">the two checks disagreed</text>
+  <text x="456" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">the passage is shown</text>
+  <rect x="617" y="518" width="254" height="78" rx="5" fill="#ece1c8"/>
+  <text x="744" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Not found</text>
+  <text x="744" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">nothing in the policy proves it</text>
+  <text x="744" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">a rejected passage is shown greyed</text>
+  <line x1="874" y1="557" x2="902" y2="557" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-compliance)"/>
+  <rect x="906" y="518" width="254" height="78" rx="5" fill="#6b4423"/>
+  <text x="1033" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Saved run</text>
+  <text x="1033" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">every check is kept on the page;</text>
+  <text x="1033" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">open or delete it later</text>
+</svg><span class="hint">The pipeline today. Click to enlarge.</span></button>
+    <div class="grid g3">
+      <div class="finding fade"><div data-chart="oldPolicy"></div><dl class="how"><dt>Metric</dt><dd>Precision of a verdict: when the tool says "violation" or "compliant", how often that is right.</dd><dt>How it was measured</dt><dd>First on 54 hand-written short snippets. Then on 7 real policies, where I read every finding and the sentence it quoted.</dd></dl><p>The old checker's score came from snippets worded like its own rules. Real policies spread one requirement over pages and tables.</p></div>
+      <div class="finding fade"><div data-chart="weak"></div><dl class="how"><dt>Metric</dt><dd>Weak quote rate: of the quotes the tool accepted, the share that did not actually prove their item.</dd><dt>How it was measured</dt><dd>I read each accepted quote on the GDPR items: 36 checked after the first design, 74 after the final one. Not the same set of quotes, and one reviewer.</dd></dl><p>A quote existing is not a quote proving. Judging the quote on its own, twice, cut the weak ones sharply.</p></div>
+      <div class="finding fade"><div data-chart="unseen"></div><dl class="how"><dt>Metric</dt><dd>Precision: of the items marked disclosed, how many the policy really states. Recall: of the items the policy states, how many were marked disclosed. "Needs review" counts as not disclosed.</dd><dt>How it was measured</dt><dd>Four policies downloaded after the prompts were frozen, 108 policy-and-item pairs, against an answer key I made by reading each quote and searching for anything missed.</dd></dl><p>Precision held on unseen policies. Recall is lower for the GDPR items. One person made the answer key and four policies is a small sample.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band b-green" id="diligence">
+  <div class="wrap">
+    <div class="kicker">Due diligence</div>
+    <h2>The tool that read the cover page</h2>
+    <ol class="story">
+      <li class="fade"><b>A perfect score</b><p>On paragraphs I generated myself, amount extraction scored an F1 of 1.00. F1 combines how many of the amounts it found with how many of its finds were right.</p></li>
+      <li class="fade"><b>Real filings</b><p>I checked every figure for three companies. 1 of 15 headline figures was right. One net loss of $1.93M came out as $14.2M. All three got "Decline" at 100% confidence.</p></li>
+      <li class="fade"><b>The cause</b><p>It sent the model only the first four chunks, about 4% of each filing, and the model filled in the rest. The verdict came from counting risks.</p></li>
+      <li class="fade"><b>Rebuilding</b><p>The filing is now searched topic by topic. Every figure and risk needs a quote that is checked against the filing, with the figure inside it. Rules, not the model, write the summary and verdict.</p></li>
+      <li class="fade"><b>My checks were wrong too</b><p>One accepted "$101 million" because any small number could be read as millions. A food-safety sentence raised a debt-covenant alarm. A real table row was rejected for being short. Each became a test.</p></li>
+    </ol>
+    <button type="button" class="pipe fade" aria-label="Due diligence pipeline, click to enlarge"><svg role="img" aria-label="Due diligence pipeline" xmlns="http://www.w3.org/2000/svg" viewBox="24 84 1152 544" font-family="Work Sans, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-diligence" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a1f14"/></marker>
+  </defs>
+  <rect width="1200" height="660" fill="#f4ecdc"/>
+  <text x="40" y="46" font-size="24" font-weight="800" fill="#2a1f14">Due Diligence: every figure carries a quote that is checked</text>
+  <text x="40" y="68" font-size="13.5" font-weight="600" fill="#6f5f48">The model proposes, the filing decides. A claim the filing does not back up is dropped and counted.</text>
+  <text x="40" y="104" font-size="13" font-weight="800" fill="#6f5f48">1 · READ THE FILING</text>
+  <rect x="40" y="118" width="254" height="78" rx="5" fill="#6b4423"/>
+  <text x="167" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Upload</text>
+  <text x="167" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">annual report PDF</text>
+  <text x="167" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">+ what to focus on</text>
+  <line x1="296" y1="157" x2="326" y2="157" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="328" y="118" width="254" height="78" rx="5" fill="#ece1c8"/>
+  <text x="456" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Text layer</text>
+  <text x="456" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">page by page, OCR</text>
+  <text x="456" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">only on scanned pages</text>
+  <line x1="585" y1="157" x2="614" y2="157" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="617" y="118" width="254" height="78" rx="5" fill="#ece1c8"/>
+  <text x="744" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Sections</text>
+  <text x="744" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">passages of about 220 words,</text>
+  <text x="744" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">each knowing its section</text>
+  <line x1="874" y1="157" x2="902" y2="157" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="906" y="118" width="254" height="78" rx="5" fill="#5f6d1f"/>
+  <text x="1033" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Hybrid index</text>
+  <text x="1033" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">BM25 + dense vectors</text>
+  <text x="1033" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">built per filing</text>
+  <text x="40" y="226" font-size="13" font-weight="800" fill="#6f5f48">2 · ASK, ONE TOPIC AT A TIME</text>
+  <rect x="40" y="240" width="351" height="95" rx="5" fill="#5f6d1f"/>
+  <text x="215" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Retrieve</text>
+  <text x="215" y="284" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">6 topics: statements · debt and</text>
+  <text x="215" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">covenants · going concern ·</text>
+  <text x="215" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#f4ecdc">legal · business risks · focus</text>
+  <line x1="393" y1="288" x2="422" y2="288" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="425" y="240" width="351" height="95" rx="5" fill="#c4931f"/>
+  <text x="600" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Hosted model</text>
+  <text x="600" y="284" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">facts and risks as JSON,</text>
+  <text x="600" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">each with a verbatim quote</text>
+  <text x="600" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">copied from the passages</text>
+  <line x1="777" y1="288" x2="806" y2="288" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="809" y="240" width="351" height="95" rx="5" fill="#ece1c8"/>
+  <text x="985" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Core figure missing?</text>
+  <text x="985" y="284" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">net loss · cash · equity ·</text>
+  <text x="985" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">accumulated deficit · operating</text>
+  <text x="985" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">cash flow · revenue → search again</text>
+  <text x="40" y="365" font-size="13" font-weight="800" fill="#6f5f48">3 · CHECK EVERY CLAIM</text>
+  <rect x="40" y="379" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="138" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Quote in the filing?</text>
+  <text x="138" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">exact, or most of its</text>
+  <text x="138" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">5-word runs match</text>
+  <line x1="239" y1="426" x2="268" y2="426" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="271" y="379" width="197" height="95" rx="5" fill="#2a1f14"/>
+  <text x="369" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Figures in the quote?</text>
+  <text x="369" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">value matches within rounding;</text>
+  <text x="369" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">scaled only if the filing says</text>
+  <text x="369" y="457" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">"in thousands / millions"</text>
+  <line x1="470" y1="426" x2="499" y2="426" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="502" y="379" width="197" height="95" rx="5" fill="#ece1c8"/>
+  <text x="600" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Failed → dropped</text>
+  <text x="600" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">counted and shown:</text>
+  <text x="600" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"76 of 90 claims verified"</text>
+  <line x1="700" y1="426" x2="729" y2="426" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="732" y="379" width="197" height="95" rx="5" fill="#ece1c8"/>
+  <text x="831" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Severity from the quote</text>
+  <text x="831" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">a stated event can be CRITICAL;</text>
+  <text x="831" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">"could" caps at MEDIUM</text>
+  <line x1="931" y1="426" x2="960" y2="426" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="963" y="379" width="197" height="95" rx="5" fill="#ece1c8"/>
+  <text x="1062" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Tidy</text>
+  <text x="1062" y="423" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">merge repeated risks</text>
+  <text x="1062" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">by meaning, keep 10</text>
+  <text x="40" y="504" font-size="13" font-weight="800" fill="#6f5f48">4 · DECIDE (rules, not model prose)</text>
+  <rect x="40" y="518" width="254" height="95" rx="5" fill="#ece1c8"/>
+  <text x="167" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Signals</text>
+  <text x="167" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">going-concern doubt · cash</text>
+  <text x="167" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">runway · covenant status ·</text>
+  <text x="167" y="596" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">sign of equity</text>
+  <line x1="296" y1="566" x2="326" y2="566" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="328" y="518" width="254" height="95" rx="5" fill="#2a1f14"/>
+  <text x="456" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Verdict</text>
+  <text x="456" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">Proceed · Caution · Decline</text>
+  <text x="456" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cdbd9a">built from the signals</text>
+  <line x1="585" y1="566" x2="614" y2="566" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="617" y="518" width="254" height="95" rx="5" fill="#ece1c8"/>
+  <text x="744" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1f14">Summary</text>
+  <text x="744" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">written from the verified</text>
+  <text x="744" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2a1f14">figures by a template</text>
+  <line x1="874" y1="566" x2="902" y2="566" stroke="#2a1f14" stroke-width="2.5" marker-end="url(#arrow-diligence)"/>
+  <rect x="906" y="518" width="254" height="95" rx="5" fill="#6b4423"/>
+  <text x="1033" y="542" text-anchor="middle" font-size="13" font-weight="700" fill="#f4ecdc">Saved run</text>
+  <text x="1033" y="562" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">open it later, delete it</text>
+  <text x="1033" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e3d3ae">after a confirmation</text>
+</svg><span class="hint">The pipeline today. Click to enlarge.</span></button>
+    <div class="grid g2">
+      <div class="finding fade"><div data-chart="figures"></div><dl class="how"><dt>Metric</dt><dd>Key figures right: headline numbers such as net loss, cash and equity that match the filing.</dd><dt>How it was measured</dt><dd>Five per filing, each compared with the filing by hand. Three filings before the rebuild, four after, run twice.</dd></dl><p>After the rebuild, 20 of 20 key figures were right across four filings, with the same verdicts on two runs. The prompts were adjusted while looking at these filings, so a new one is the real test.</p></div>
+      <div class="finding fade"><div data-chart="critical"></div><dl class="how"><dt>Metric</dt><dd>A count, not a score: how many risks the tool labelled critical in each filing.</dd><dt>How it was measured</dt><dd>Read from the tool's own output before and after the rebuild. Fewer is only better because the old labels did not match what the filing said.</dd></dl><p>Severity now follows the wording: "could happen" is no longer critical. Some risks are still generic, and many are still rated high.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band b-page" id="surprises">
+  <div class="wrap">
+    <div class="kicker">Surprises</div>
+    <h2>Things I did not expect</h2>
+    <div class="grid g3">
+      <div class="card lift fade"><span class="from">Document chat</span><h3>My metric was wrong</h3><p>Plainly correct answers scored 0.08 for faithfulness, because the scoring model could not handle whole paragraphs. Fixed, it read 0.81 on 12 questions and then 0.60 on 40.</p></div>
+      <div class="card lift fade"><span class="from">Document chat</span><h3>Bigger did not route better</h3><p>The small models never sent a document question to small talk. The larger hosted one did once, on a question about two web redirect codes that a book I had uploaded answers.</p></div>
+      <div class="card lift fade"><span class="from">Document chat</span><h3>The fix aimed at an old problem</h3><p>I planned for refusals. With a better router the takeaways question was no longer refused. It was answered from only six excerpts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band b-sand" id="failed">
+  <div class="wrap">
+    <div class="kicker">Where I failed</div>
+    <h2>The mistakes worth telling</h2>
+    <div class="grid g3">
+      <div class="card fade"><span class="from">Document chat</span><h3>I called things fixed too early</h3><p>I patched each failing question by hand and checked only the questions I had picked. A new failure showed up every time. Now "fixed" means a pass rate on questions I did not choose.</p></div>
+      <div class="card fade"><span class="from">Document chat</span><h3>My test setup cost me points</h3><p>The first annual-report score was 30.4 because I told the answering step to drop units, which the scorer needs. It became 39.9 once fixed. I also quoted a retrieval figure from one easy report that did not hold across twenty.</p></div>
+      <div class="card fade"><span class="from">Document chat</span><h3>I never tried the obvious</h3><p>I shipped a chat with a strict relevance gate and never once said hello to it or asked it for a summary.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band b-sea" id="learnt">
+  <div class="wrap">
+    <div class="kicker">What I learnt</div>
+    <h2>Key takeaways</h2>
+    <div class="takeaways">
+      <div class="card fade"><span class="from">Document chat</span><h4>Books are a poor fit for RAG</h4><p class="small">Asking more questions showed passages lose their chapter. Putting the whole book in the prompt does as well or better.</p></div>
+      <div class="card fade"><span class="from">Document chat</span><h4>Failures led me to the research</h4><p class="small">Vague questions sent me to Adaptive-RAG and RAPTOR. I built a model router and section summaries in that spirit.</p></div>
+      <div class="card fade"><span class="from">Document chat</span><h4>Not every technique fits</h4><p class="small">Self-RAG needs a specially trained model and contextual retrieval costs a model call per chunk. I skipped both.</p></div>
+      <div class="card fade"><span class="from">Document chat</span><h4>The reranker beat fusion</h4><p class="small">Merging two searches only tied keyword search. Reranking gave the gain, for about 2 seconds a question.</p></div>
+      <div class="card fade"><span class="from">Document chat</span><h4>Benchmark against others</h4><p class="small">On published annual-report questions I scored 41.7 against 43.5 for GPT-4-Turbo, and found arithmetic was my weak spot.</p></div>
+      <div class="card fade"><span class="from">Document chat</span><h4>Local was close, just slow</h4><p class="small">The 4B local model answered nearly as well as the hosted one, but took about 31 seconds against 2.4.</p></div>
+      <div class="card fade"><span class="from">Knowledge graph</span><h4>Read the output line by line</h4><p class="small">My demo text looked fine. On a real annual report, 2 of 30 links were useful.</p></div>
+      <div class="card fade"><span class="from">Compliance</span><h4>A real quote is not proof</h4><p class="small">Check that the quote exists, then separately that it proves the point.</p></div>
+      <div class="card fade"><span class="from">Due diligence</span><h4>Models suggest, rules decide</h4><p class="small">Verdicts come from figures checked against the filing, never from the model's prose.</p></div>
+      <div class="card fade"><span class="from">All features</span><h4>Test on text you did not write</h4><p class="small">Scores on my own examples measured my wording. Wait for the bigger sample before quoting a number.</p></div>
+    </div>
+    <p style="margin-top:28px"><a class="btn" href="#dashboard">See all results</a><a class="btn ghost" href="https://github.com/pavithra2870/Consultancy-AI" target="_blank" rel="noopener">Read the code</a></p>
+  </div>
+</section>
+</div>
+
+<!-- ═════════════════════════════ DASHBOARD ═════════════════════════════ -->
+<div id="dashboard-view" hidden>
+<section class="band b-blue">
+  <div class="wrap">
+    <div class="kicker">Dashboard</div>
+    <h2>All final results</h2>
+    <p class="lede">Filter by feature or by the kind of evidence, and click a column heading to sort. "Sample" says how big the test was. Small samples deserve less trust.</p>
+    <div class="filters" id="f-feature"><span class="label">Feature</span></div>
+    <div class="filters" id="f-kind"><span class="label">Evidence</span></div>
+    <div class="filters"><span class="label">Search</span><input type="search" id="q" placeholder="recall, precision, speed" aria-label="Search results"></div>
+    <p class="small" id="shown" aria-live="polite"></p>
+    <div class="table-box">
+      <table>
+        <thead><tr id="head"></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="band b-page">
+  <div class="wrap">
+    <h2>Charts</h2>
+    <div class="grid g2">
+      <div data-chart="ablation" data-cap="The reranker gives the gain; merged search alone does not beat keyword search."></div>
+      <div data-chart="modes" data-cap="On the larger 48-question run, using both fixes did best on specific and whole-document questions."></div>
+      <div data-chart="ladder" data-cap="With the router switched off, the ladder is what stops the score collapsing."></div>
+      <div data-chart="speed" data-cap="The hosted model is about 13 times faster on my machine."></div>
+      <div data-chart="reports" data-cap="Arithmetic is the weak spot on annual reports."></div>
+      <div data-chart="kgFacts" data-cap="Only the held-back text was not used while fixing the graph."></div>
+      <div data-chart="kgUseful" data-cap="Useful edges rose most on clean text and least on dense report prose."></div>
+      <div data-chart="compliance" data-cap="Precision stays high on unseen policies; GDPR recall is the softest figure."></div>
+      <div data-chart="figures" data-cap="Key figures right before and after the due diligence rebuild."></div>
+      <div data-chart="critical" data-cap="Critical risks per filing fell once severity had to match the quoted wording."></div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+
+<dialog id="zoom" aria-label="Chart at full size">
+  <div id="zoom-body"></div>
+  <form method="dialog" style="margin-top:18px;text-align:right"><button class="tool">Close</button></form>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var root = document.documentElement;
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var C = {a:"var(--brown)", b:"var(--olive)", c:"var(--mustard)", d:"var(--stone)"};
+
+/* ---------- charts: one description each, drawn as responsive bars ---------- */
+var CHARTS = {
+  ablation:{title:"Ranking quality by search method (MRR, higher is better)", max:1, dec:3,
+    series:[["Public questions",C.a],["GDPR questions",C.c]],
+    rows:[["Keyword only",[0.864,0.796]],["Meaning only",[0.785,0.655]],["Both merged",[0.863,0.744]],["Merged, then reranked",[0.937,0.874]]]},
+  ladder:{title:"Whole-document questions, by fix", max:1, dec:2,
+    series:[["Router on",C.a],["Router off",C.c]],
+    rows:[["Neither",[0.51,0.47]],["Ladder",[0.49,0.65]],["Summaries",[0.74,0.45]],["Both",[0.72,0.63]]]},
+  modes:{title:"48-question run, router on", max:1, dec:2,
+    series:[["Specific facts",C.a],["Whole document",C.b]],
+    rows:[["Neither",[0.97,0.57]],["Ladder",[0.97,0.47]],["Summaries",[0.97,0.73]],["Both",[0.98,0.76]]]},
+  speed:{title:"Median seconds per answer", max:32, dec:1, unit:" s",
+    series:[["Seconds",C.a]],
+    rows:[["Local 4B model",[31.4]],["Hosted model",[2.4]]]},
+  reports:{title:"Annual-report questions, score out of 100", max:100, dec:1,
+    series:[["Score",C.a]],
+    rows:[["All 303 questions",[41.7]],["Single answer from text",[64.9]],["Several answers",[41.3]],["Arithmetic",[21.0]],["GPT-4-Turbo (paper)",[43.5]],["Llama-3-8B (paper)",[22.5]]]},
+  kgFacts:{title:"Share of written-in facts found", max:100, dec:0, unit:"%",
+    series:[["Before",C.d],["After",C.b]],
+    rows:[["Held-back text",[57,86],["8/14","12/14"]],["Press-release files",[80,89],["28/35","31/35"]]]},
+  kgUseful:{title:"Share of edges that are useful", max:100, dec:0, unit:"%",
+    series:[["Before",C.d],["After",C.b]],
+    rows:[["Held-back text",[53,100],["8/15","13/13"]],["Press-release files",[57,100],["27/47","31/31"]],["Annual report sample",[7,37],["2/30","11/30"]]]},
+  oldPolicy:{title:"Old checker: share that held up", max:100, dec:0, unit:"%",
+    series:[["Share",C.c]],
+    rows:[["Violation precision, snippets",[94],["0.94"]],["Violations real, 7 policies",[0],["0/12"]],["Compliant calls with right sentence",[72],["21/29"]]]},
+  weak:{title:"Accepted quotes that did not prove the item", max:25, dec:0, unit:"%",
+    series:[["Share",C.c]],
+    rows:[["Quote exists, nothing more",[19],["7/36"]],["Two checks and retry",[4],["3/74"]]]},
+  unseen:{title:"Four unseen policies", max:1, dec:3,
+    series:[["Precision",C.a],["Recall",C.b]],
+    rows:[["GDPR items",[0.975,0.867]],["Californian items",[1.0,0.957]],["Together",[0.988,0.913]]]},
+  compliance:{title:"Compliance: all policies and unseen ones", max:1, dec:3,
+    series:[["Precision",C.a],["Recall",C.b]],
+    rows:[["All 11 (296 cells)",[0.974,0.917]],["4 unseen (108 cells)",[0.988,0.913]],["GDPR, all",[0.957,0.917]],["Californian, all",[0.991,0.917]]]},
+  figures:{title:"Key financial figures stated correctly", max:100, dec:0, unit:"%",
+    series:[["Share right",C.b]],
+    rows:[["Before (3 filings)",[7],["1/15"]],["After (4 filings)",[100],["20/20"]]]},
+  critical:{title:"Risks marked critical, per filing", max:10, dec:0,
+    series:[["Before",C.d],["After",C.b]],
+    rows:[["Telkonet",[9,3],["9","2 to 3"]],["Chefs' Warehouse",[4,0],["4","0"]],["Brainstorm",[9,1],["9","1"]],["Resonant",[5,1],["5","1"]]]}
+};
+
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text !== undefined) n.textContent = text;
+  return n;
+}
+function drawChart(host){
+  var s = CHARTS[host.getAttribute("data-chart")];
+  if(!s) return;
+  var box = el("button","chart");
+  box.type = "button";
+  box.appendChild(el("span","c-title",s.title));
+  if(s.series.length > 1){
+    var lg = el("span","legend");
+    s.series.forEach(function(x){
+      var item = el("span"), dot = el("i");
+      dot.style.background = x[1]; item.appendChild(dot); item.appendChild(document.createTextNode(x[0])); lg.appendChild(item);
+    });
+    box.appendChild(lg);
+  }
+  s.rows.forEach(function(r){
+    var g = el("span","group");
+    g.appendChild(el("span","g-label",r[0]));
+    r[1].forEach(function(v,i){
+      var row = el("span","row"), track = el("span","track"), fill = el("span","fill");
+      fill.style.width = Math.max(0,Math.min(100,v/s.max*100)) + "%";
+      fill.style.background = s.series[i][1];
+      track.appendChild(fill);
+      var label = r[2] ? r[2][i] : v.toFixed(s.dec) + (s.unit || "");
+      row.setAttribute("title", s.series[i][0] + ": " + label);
+      row.appendChild(track); row.appendChild(el("span","val",label));
+      g.appendChild(row);
+    });
+    box.appendChild(g);
+  });
+  box.appendChild(el("span","hint","Click to enlarge"));
+  box.addEventListener("click", function(){
+    var body = document.getElementById("zoom-body"), copy = box.cloneNode(true);
+    body.innerHTML = ""; body.appendChild(copy);
+    var d = document.getElementById("zoom");
+    d.classList.remove("wide");
+    if(d.showModal) d.showModal();
+  });
+  host.appendChild(box);
+  var cap = host.getAttribute("data-cap");
+  if(cap) host.appendChild(el("p","cap",cap));
+}
+document.querySelectorAll("[data-chart]").forEach(drawChart);
+document.querySelectorAll("#story .pipe").forEach(function(pipe){
+  pipe.addEventListener("click", function(){
+    var body = document.getElementById("zoom-body"), d = document.getElementById("zoom"), copy = pipe.cloneNode(true);
+    copy.classList.remove("fade", "in");
+    body.innerHTML = ""; body.appendChild(copy); d.classList.add("wide");
+    if(d.showModal) d.showModal();
+  });
+});
+document.getElementById("zoom").addEventListener("click", function(e){ if(e.target === this) this.close(); });
+
+/* ---------- results table: [feature, test, measure, shown, sort value, sample, kind] ---------- */
+var R = [
+ ["Document chat","Public question set","Right passage in top 5","0.98",0.98,"300 questions","Public benchmark"],
+ ["Document chat","Public question set","Ranking quality (MRR)","0.94",0.937,"300 questions","Public benchmark"],
+ ["Document chat","GDPR questions","Right article in top 5","0.95",0.953,"300 questions","Public benchmark"],
+ ["Document chat","GDPR questions","Ranking quality (MRR)","0.87",0.874,"300 questions","Public benchmark"],
+ ["Document chat","Refusing unanswerable","AUROC","0.996",0.996,"120 questions","Public benchmark"],
+ ["Document chat","Refusing unanswerable","Balanced accuracy","0.95",0.95,"120 questions","Public benchmark"],
+ ["Document chat","Written answers, local model","Contains the right answer","0.90",0.90,"40 questions","Public benchmark"],
+ ["Document chat","Written answers, local model","Cites the right passage","0.83",0.833,"40 questions","Public benchmark"],
+ ["Document chat","Written answers, local model","Faithfulness","0.60",0.601,"40 questions","Public benchmark"],
+ ["Document chat","Both fixes, 3 documents","Specific facts","0.98",0.983,"48 questions","Hand-labelled"],
+ ["Document chat","Both fixes, 3 documents","Whole-document topics","0.76",0.755,"48 questions","Hand-labelled"],
+ ["Document chat","Both fixes, 3 documents","Median seconds","2.7 s",2.7,"48 questions","Hand-labelled"],
+ ["Document chat","Local model, 3 documents","Median seconds","31.4 s",31.4,"39 questions","Hand-labelled"],
+ ["Document chat","Annual reports","Benchmark score (of 100)","41.7",41.7,"303 questions","Public benchmark"],
+ ["Document chat","Annual reports","Arithmetic score (of 100)","21.0",21.0,"135 questions","Public benchmark"],
+ ["Knowledge graph","Labelled sentences","Triple F1","0.76",0.765,"30 sentences","Hand-labelled"],
+ ["Knowledge graph","Name merging","Accuracy","0.92",0.917,"12 pairs","Hand-labelled"],
+ ["Knowledge graph","Held-back text","Facts found","12/14",0.857,"14 facts","Hand-labelled"],
+ ["Knowledge graph","Held-back text","Useful edges","13/13",1,"13 edges","Hand-labelled"],
+ ["Knowledge graph","Press-release files","Facts found","31/35",0.886,"35 facts","Hand-labelled"],
+ ["Knowledge graph","Annual report","Useful edges","11/30",0.367,"30 edges","Real documents"],
+ ["Compliance","All policies","Precision","0.974",0.974,"296 cells","Real documents"],
+ ["Compliance","All policies","Recall","0.917",0.917,"296 cells","Real documents"],
+ ["Compliance","Unseen policies","Precision","0.988",0.988,"108 cells","Real documents"],
+ ["Compliance","Unseen policies","Recall","0.913",0.913,"108 cells","Real documents"],
+ ["Compliance","Unseen, GDPR items","Recall","0.867",0.867,"54 cells","Real documents"],
+ ["Compliance","All policies","Wrongly accepted","6",6,"296 cells","Real documents"],
+ ["Compliance","All policies","Missed","20",20,"296 cells","Real documents"],
+ ["Compliance","All policies","Sent for human review","14",14,"296 cells","Real documents"],
+ ["Due diligence","Four annual reports","Key figures right","20/20",1,"4 filings","Real documents"],
+ ["Due diligence","Four annual reports","Seconds per filing","59 to 83 s",71,"4 filings","Real documents"],
+ ["Due diligence","Generated paragraphs","Amount and category F1","1.00",1,"150 paragraphs","Synthetic"]
+];
+var COLS = [["Feature",0],["Test",1],["Measure",2],["Result",4],["Sample",5],["Evidence",6]];
+var state = {feature:"All", kind:"All", q:"", col:null, dir:1};
+
+function chips(id, key, index){
+  var box = document.getElementById(id);
+  ["All"].concat(R.map(function(r){return r[index];}).filter(function(v,i,a){return a.indexOf(v)===i;})).forEach(function(v){
+    var b = el("button","chip",v);
+    b.type = "button"; b.setAttribute("aria-pressed", v === "All");
+    b.addEventListener("click", function(){
+      state[key] = v;
+      box.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c === b); });
+      table();
+    });
+    box.appendChild(b);
+  });
+}
+function table(){
+  var rows = R.filter(function(r){
+    return (state.feature==="All"||r[0]===state.feature) && (state.kind==="All"||r[6]===state.kind) &&
+           (!state.q || r.join(" ").toLowerCase().indexOf(state.q) > -1);
+  });
+  if(state.col !== null){
+    var i = COLS[state.col][1];
+    rows.sort(function(a,b){
+      var x = a[i], y = b[i];
+      var out = (typeof x === "number") ? x - y : String(x).localeCompare(String(y), undefined, {numeric:true});
+      return out * state.dir;
+    });
+  }
+  var body = document.getElementById("rows");
+  body.innerHTML = "";
+  rows.forEach(function(r){
+    var tr = el("tr");
+    [r[0],r[1],r[2],r[3],r[5],r[6]].forEach(function(v,i){ var td = el("td", i===3 ? "num" : "", v); td.setAttribute("data-l", COLS[i][0]); tr.appendChild(td); });
+    body.appendChild(tr);
+  });
+  document.getElementById("shown").textContent = "Showing " + rows.length + " of " + R.length + " results.";
+  document.querySelectorAll("#head th").forEach(function(th,i){
+    th.setAttribute("aria-sort", state.col === i ? (state.dir === 1 ? "ascending" : "descending") : "none");
+  });
+}
+COLS.forEach(function(c,i){
+  var th = el("th"), b = el("button", "", c[0]);
+  b.type = "button";
+  b.addEventListener("click", function(){
+    state.dir = state.col === i ? -state.dir : 1;
+    state.col = i; table();
+  });
+  th.appendChild(b); document.getElementById("head").appendChild(th);
+});
+chips("f-feature","feature",0);
+chips("f-kind","kind",6);
+document.getElementById("q").addEventListener("input", function(){ state.q = this.value.trim().toLowerCase(); table(); });
+table();
+
+/* ---------- views: the story, one view per feature, and the dashboard ---------- */
+var story = document.getElementById("story"), dash = document.getElementById("dashboard-view");
+var FEATURES = ["chat","graph","compliance","diligence"], current = "story";
+// view switches jump straight to the top: a smooth scroll gets cancelled when the nav row scrolls sideways
+function toTop(){ window.scrollTo({top:0, left:0, behavior:"instant"}); }
+function show(view){
+  current = view;
+  story.hidden = view === "dashboard";
+  dash.hidden = view !== "dashboard";
+  Array.prototype.forEach.call(story.children, function(section){
+    section.hidden = view === "story" ? FEATURES.indexOf(section.id) > -1 : section.id !== view;
+  });
+  document.querySelectorAll("[data-view]").forEach(function(b){
+    var on = b.getAttribute("data-view") === view;
+    b.setAttribute("aria-pressed", on);
+    if(on && b.scrollIntoView && b.parentNode.scrollWidth > b.parentNode.clientWidth)
+      b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.offsetLeft - 12;
+  });
+}
+function route(){
+  var h = location.hash.slice(1);
+  if(h === "dashboard" || FEATURES.indexOf(h) > -1){ show(h); toTop(); return; }
+  var was = current !== "story";
+  show("story");
+  var target = h && document.getElementById(h);
+  if(was && target && h !== "top") target.scrollIntoView();
+  else if(was || h === "top") toTop();
+}
+document.querySelectorAll("[data-view]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var v = b.getAttribute("data-view");
+    location.hash = v === "story" ? "top" : v;
+    if(v === current) toTop();
+  });
+});
+window.addEventListener("hashchange", route);
+route();
+
+/* ---------- menu on narrow screens (without scripts the links simply stay visible) ---------- */
+root.classList.add("nav-ready");
+var burger = document.getElementById("burger"), menu = document.getElementById("menu");
+function setMenu(open){
+  menu.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", open);
+}
+burger.addEventListener("click", function(){ setMenu(!menu.classList.contains("open")); });
+menu.addEventListener("click", function(e){ if(e.target.closest("[data-view], a")) setMenu(false); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && menu.classList.contains("open")){ setMenu(false); burger.focus(); } });
+document.addEventListener("click", function(e){ if(!e.target.closest("header")) setMenu(false); });
+
+/* ---------- theme ---------- */
+var themeBtn = document.getElementById("theme");
+function theme(t){
+  if(t === "dark") root.setAttribute("data-theme","dark"); else root.removeAttribute("data-theme");
+  themeBtn.setAttribute("aria-pressed", t === "dark");
+  themeBtn.textContent = t === "dark" ? "Light" : "Dark";
+}
+try { theme(localStorage.getItem("nexus-theme")); } catch(e) {}
+themeBtn.addEventListener("click", function(){
+  var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  theme(next);
+  try { localStorage.setItem("nexus-theme", next); } catch(e) {}
+});
+
+/* ---------- motion: fade in on scroll, count up once ---------- */
+if(!reduce && "IntersectionObserver" in window){
+  root.classList.add("js");
+  var seen = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); seen.unobserve(en.target); } });
+  }, {rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".fade").forEach(function(n){ seen.observe(n); });
+
+  var counter = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var n = en.target, end = parseFloat(n.getAttribute("data-count")), dec = +n.getAttribute("data-dec"), t0 = null;
+      counter.unobserve(n);
+      function step(t){
+        if(t0 === null) t0 = t;
+        var p = Math.min(1,(t - t0)/900);
+        n.textContent = (end * (1 - Math.pow(1 - p, 3))).toFixed(dec);
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.6});
+  document.querySelectorAll("[data-count]").forEach(function(n){ counter.observe(n); });
+}
+window.addEventListener("beforeprint", function(){ root.classList.remove("js"); });
+})();
+</script>
+</body>
+</html>
